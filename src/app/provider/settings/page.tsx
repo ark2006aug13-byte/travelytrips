@@ -6,7 +6,7 @@ import ProviderSettingsClient, {
 } from "@/components/provider/ProviderSettingsClient"
 
 export const metadata = {
-  title: "Provider Settings & KYC | Travelytrip",
+  title: "Provider Settings & KYC | Travelytrips",
 }
 
 export default async function ProviderSettingsPage() {

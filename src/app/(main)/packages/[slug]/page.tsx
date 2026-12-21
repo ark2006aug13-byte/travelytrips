@@ -44,7 +44,7 @@ export async function generateMetadata({
   const imageUrl = pkg.images?.[0] || `${baseUrl}/og-fallback.png`
 
   return {
-    title: `${pkg.title} | Travelytrip`,
+    title: `${pkg.title} | Travelytrips`,
     description: pkg.description,
     alternates: {
       canonical: `/packages/${slug}`,

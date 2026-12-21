@@ -18,7 +18,7 @@ import {
 import { PrintVoucherButton } from "@/components/bookings/BookingActionsClient"
 
 export const metadata = {
-  title: "Booking E-Ticket & Voucher | Travelytrip",
+  title: "Booking E-Ticket & Voucher | Travelytrips",
 }
 
 export default async function BookingVoucherPage({
@@ -139,7 +139,7 @@ export default async function BookingVoucherPage({
                 }`}
               >
                 {isVerifiedTicket
-                  ? "Travelytrip Verified E-Ticket & Receipt"
+                  ? "Travelytrips Verified E-Ticket & Receipt"
                   : `Booking Summary (${booking.status})`}
               </p>
               <h1 className="text-2xl font-extrabold font-heading mt-1">
@@ -316,7 +316,7 @@ export default async function BookingVoucherPage({
                 )}
                 {walletApplied > 0 && (
                   <div className="flex justify-between text-[var(--success)]">
-                    <span>Travelytrip Wallet Applied</span>
+                    <span>Travelytrips Wallet Applied</span>
                     <span>-{formatPrice(walletApplied)}</span>
                   </div>
                 )}

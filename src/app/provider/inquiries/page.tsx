@@ -8,7 +8,7 @@ import ProviderInquiriesClient, {
 } from "@/components/provider/ProviderInquiriesClient"
 
 export const metadata = {
-  title: "Provider Inquiries | Travelytrip",
+  title: "Provider Inquiries | Travelytrips",
 }
 
 export default async function ProviderInquiriesPage() {

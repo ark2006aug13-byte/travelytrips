@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma"
 import AdminPayoutsClient, { type AdminPayoutItem } from "@/components/admin/AdminPayoutsClient"
 
 export const metadata = {
-  title: "Payouts Console | Admin | Travelytrip",
+  title: "Payouts Console | Admin | Travelytrips",
 }
 
 function maskAccount(acct: string | null): string | null {

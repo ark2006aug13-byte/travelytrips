@@ -3,9 +3,9 @@ import Link from "next/link"
 import { ShieldCheck, Clock, RefreshCw, CheckCircle2 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Cancellation & Refund Policy | Travelytrip",
+  title: "Cancellation & Refund Policy | Travelytrips",
   description:
-    "Free cancellation up to 7 days before departure. Transparent ₹999 Seat Lock and full-payment refund timelines on Travelytrip.",
+    "Free cancellation up to 7 days before departure. Transparent ₹999 Seat Lock and full-payment refund timelines on Travelytrips.",
   alternates: { canonical: "/refund" },
 }
 
@@ -29,7 +29,7 @@ export default function RefundPolicyPage() {
             Cancellation &amp; Refund Policy
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-            Every verified trip on Travelytrip comes with clear, upfront terms and zero hidden cancellation fees.
+            Every verified trip on Travelytrips comes with clear, upfront terms and zero hidden cancellation fees.
           </p>
         </div>
 

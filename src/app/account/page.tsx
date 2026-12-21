@@ -5,8 +5,8 @@ import { fetchCommunityStories } from "@/lib/communityStories"
 import AccountDashboardClient from "@/components/account/AccountDashboardClient"
 
 export const metadata = {
-  title: "My Account | Travelytrip",
-  description: "Manage your bookings, saved trips, travel stories, and profile settings on Travelytrip.",
+  title: "My Account | Travelytrips",
+  description: "Manage your bookings, saved trips, travel stories, and profile settings on Travelytrips.",
 }
 
 export default async function AccountPage({

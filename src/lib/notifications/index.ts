@@ -58,7 +58,7 @@ export async function sendEmailNotification(params: {
   }
 
   try {
-    const from = process.env.RESEND_FROM_EMAIL?.trim() || "Travelytrip <noreply@travely.com>"
+    const from = process.env.RESEND_FROM_EMAIL?.trim() || "Travelytrips <noreply@travely.com>"
     await resend.emails.send({
       from,
       to: params.to,
@@ -123,11 +123,11 @@ export async function sendBookingNotification(params: {
         subject: `Booking Confirmed: ${params.packageTitle} (#${params.bookingId.slice(-6).toUpperCase()})`,
         html: `
           <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0d1b2f">
-            <h2 style="margin:0 0 12px">Your Travelytrip Trip is Reserved!</h2>
+            <h2 style="margin:0 0 12px">Your Travelytrips Trip is Reserved!</h2>
             <p>Hi ${escapeHtml(name)},</p>
             <p>We've received <strong>${escapeHtml(formattedPaid)}</strong> for <strong>${escapeHtml(params.packageTitle)}</strong> (Booking ID: <span>${escapeHtml(params.bookingId)}</span>).</p>
             ${balanceText ? `<p>${escapeHtml(balanceText)}</p>` : ""}
-            <p style="margin-top:20px;color:#51647d;font-size:13px">Thank you for traveling with Travelytrip.</p>
+            <p style="margin-top:20px;color:#51647d;font-size:13px">Thank you for traveling with Travelytrips.</p>
           </div>
         `,
         text: `Hi ${name}, we received ${formattedPaid} for ${params.packageTitle} (Booking ID: ${params.bookingId}).${balanceText}`,
@@ -137,7 +137,7 @@ export async function sendBookingNotification(params: {
   const smsResult = params.toPhone
     ? await sendSmsNotification({
         to: params.toPhone,
-        body: `Travelytrip: Booking ${params.bookingId.slice(-6).toUpperCase()} confirmed for ${params.packageTitle}. Paid ${formattedPaid}.${balanceText}`,
+        body: `Travelytrips: Booking ${params.bookingId.slice(-6).toUpperCase()} confirmed for ${params.packageTitle}. Paid ${formattedPaid}.${balanceText}`,
       })
     : null
 
@@ -167,7 +167,7 @@ export async function sendInquiryNotification(params: {
   const emailResult = params.email
     ? await sendEmailNotification({
         to: params.email,
-        subject: `Travelytrip Request Received (${params.referenceCode})`,
+        subject: `Travelytrips Request Received (${params.referenceCode})`,
         html: `
           <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0d1b2f">
             <h2 style="margin:0 0 12px">We received your ${safeType} request</h2>
@@ -178,14 +178,14 @@ export async function sendInquiryNotification(params: {
             <p>Reference Code: <strong>${safeRef}</strong></p>
           </div>
         `,
-        text: `Hi ${params.name}, your Travelytrip request (${params.referenceCode}) for ${pkgLabel} has been received.`,
+        text: `Hi ${params.name}, your Travelytrips request (${params.referenceCode}) for ${pkgLabel} has been received.`,
       })
     : null
 
   const smsResult = params.phone
     ? await sendSmsNotification({
         to: params.phone,
-        body: `Travelytrip: Request ${params.referenceCode} received for ${pkgLabel}. A destination specialist will contact you shortly.`,
+        body: `Travelytrips: Request ${params.referenceCode} received for ${pkgLabel}. A destination specialist will contact you shortly.`,
       })
     : null
 
@@ -198,6 +198,6 @@ export async function sendOtpSms(params: {
 }): Promise<NotificationResult> {
   return sendSmsNotification({
     to: params.phone,
-    body: `Your Travelytrip verification code is ${params.otp}. It expires in 10 minutes. Do not share this code with anyone.`,
+    body: `Your Travelytrips verification code is ${params.otp}. It expires in 10 minutes. Do not share this code with anyone.`,
   })
 }

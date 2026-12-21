@@ -185,7 +185,7 @@ function mapStoryRecord(
     id: row.id,
     slug: row.slug,
     userId: row.authorId || row.provider?.userId || row.providerId || undefined,
-    userName: row.author?.name || row.provider?.businessName || "Travelytrip Explorer",
+    userName: row.author?.name || row.provider?.businessName || "Travelytrips Explorer",
     userAvatar: row.author?.image || row.provider?.logo || DEFAULT_AVATAR,
     userBio: row.author?.bio || undefined,
     userBadge: row.userBadge === "Local Guide" ? "Local Guide" : "Verified Traveler",
@@ -208,7 +208,7 @@ function mapStoryRecord(
 }
 
 /**
- * Match location string to an existing Travelytrip Package in PostgreSQL
+ * Match location string to an existing Travelytrips Package in PostgreSQL
  */
 export async function matchPackageToLocation(location: string): Promise<{
   packageRefId?: string
@@ -709,11 +709,11 @@ export async function getUserProfile(
 
   return {
     userId: targetUser.id,
-    userName: targetUser.name || "Travelytrip Explorer",
+    userName: targetUser.name || "Travelytrips Explorer",
     userAvatar: targetUser.image || DEFAULT_AVATAR,
     userBio:
       targetUser.bio ||
-      "Passionate traveler sharing community journeys on Travelytrip.",
+      "Passionate traveler sharing community journeys on Travelytrips.",
     userBadge: stories[0]?.userBadge || "Verified Traveler",
     stats: {
       storiesCount: stories.length,

@@ -157,7 +157,7 @@ export default function PriceSummarySidebar({
 
             {breakdown.walletOffset > 0 && (
               <div className="flex justify-between gap-2 text-[var(--success)]">
-                <span>Travelytrip Wallet applied</span>
+                <span>Travelytrips Wallet applied</span>
                 <span className="font-medium tabular-nums">
                   −{formatInr(breakdown.walletOffset)}
                 </span>
