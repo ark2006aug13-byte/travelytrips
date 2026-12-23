@@ -303,7 +303,7 @@ export default function ProviderDashboardClient({
   }
 
   const handleCopyPromoLink = (pkg: ProviderPackageItem) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://travely.com"
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://travelytrips.com"
     const promoUrl = `${origin}/packages/${pkg.slug}?ref=provider-promo&deal=weekend10`
 
     if (navigator.clipboard) {

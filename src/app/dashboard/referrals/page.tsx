@@ -82,7 +82,7 @@ export default function ReferralDashboard() {
     referralCode && typeof window !== "undefined"
       ? `${window.location.origin}/signup?ref=${referralCode}`
       : referralCode
-        ? `https://travely.com/signup?ref=${referralCode}`
+        ? `https://travelytrips.com/signup?ref=${referralCode}`
         : ""
 
   const showToast = (msg: string) => {

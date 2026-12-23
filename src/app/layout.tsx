@@ -9,13 +9,14 @@ import MobileBottomNav from "@/components/layout/MobileBottomNav"
 import AiPlannerDrawer from "@/components/layout/AiPlannerDrawer"
 import LockPriceModal from "@/components/ui/LockPriceModal"
 import ChatWidget from "@/components/ChatWidget"
+import { getAppBaseUrl } from "@/lib/appUrl"
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
 })
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://travely.com"
+const appUrl = getAppBaseUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),

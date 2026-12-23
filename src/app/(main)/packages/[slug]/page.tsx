@@ -5,6 +5,7 @@ import { connection } from "next/server"
 import { Suspense } from "react"
 import { prisma } from "@/lib/prisma"
 import PackageDetailsClient from "@/components/PackageDetailsClient"
+import { getAppBaseUrl } from "@/lib/appUrl"
 
 export const unstable_instant = false
 
@@ -39,7 +40,7 @@ export async function generateMetadata({
     return {}
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://travely.com"
+  const baseUrl = getAppBaseUrl()
   const url = `${baseUrl}/packages/${slug}`
   const imageUrl = pkg.images?.[0] || `${baseUrl}/og-fallback.png`
 
@@ -175,7 +176,7 @@ export default async function PackageDetailPage({
   const serializedPkg = await getSerializedPackage(slug)
   if (!serializedPkg) notFound()
 
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://travely.com").replace(/\/$/, "")
+  const baseUrl = getAppBaseUrl()
   const canonicalUrl = `${baseUrl}/packages/${serializedPkg.slug}`
   const jsonLd = {
     "@context": "https://schema.org",
