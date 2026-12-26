@@ -73,10 +73,17 @@ const HD_HERO_IMAGES = [
   "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=2560&q=90",
 ]
 
+const APPROVED_PACKAGE_WHERE = {
+  isActive: true,
+  deletedAt: null,
+  moderationStatus: "APPROVED" as const,
+  provider: { status: "VERIFIED" as const },
+}
+
 async function getFeaturedPackages() {
   try {
     const packages = await prisma.package.findMany({
-      where: { isActive: true, deletedAt: null },
+      where: APPROVED_PACKAGE_WHERE,
       include: { provider: true },
       orderBy: { avgRating: "desc" },
       take: 30,
@@ -84,6 +91,17 @@ async function getFeaturedPackages() {
     return packages.length > 0 ? packages : null
   } catch (e) {
     console.error("Failed to fetch featured packages, falling back to mock data", e)
+    return null
+  }
+}
+
+async function getTotalApprovedPackagesCount() {
+  try {
+    return await prisma.package.count({
+      where: APPROVED_PACKAGE_WHERE,
+    })
+  } catch (e) {
+    console.error("Failed to count approved packages", e)
     return null
   }
 }
@@ -137,9 +155,10 @@ async function HomePageContent() {
   } catch (e) {
     console.warn("Auth session error on HomePage:", e)
   }
-  const [packages, allDestinations] = await Promise.all([
+  const [packages, allDestinations, totalApprovedCount] = await Promise.all([
     getFeaturedPackages(),
     getDestinations(),
+    getTotalApprovedPackagesCount(),
   ])
 
   // Format package Decimals to standard numbers for safe client serialization
@@ -168,6 +187,7 @@ async function HomePageContent() {
       packages={formattedPackages}
       allDestinations={allDestinations}
       heroImages={HD_HERO_IMAGES}
+      totalApprovedPackages={totalApprovedCount ?? formattedPackages.length}
     />
   )
 }

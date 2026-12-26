@@ -6,7 +6,14 @@ import ProviderBookingsClient, {
   SerializedProviderBooking,
 } from "@/components/provider/ProviderBookingsClient"
 
-export default async function ProviderBookingsPage() {
+export default async function ProviderBookingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>
+}) {
+  const resolvedSearchParams = await searchParams
+  const searchQuery = resolvedSearchParams.q?.trim().toLowerCase() || ""
+
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
@@ -58,5 +65,15 @@ export default async function ProviderBookingsPage() {
     bookingTravelers: b.bookingTravelers,
   }))
 
-  return <ProviderBookingsClient bookings={serializedBookings} />
+  const filteredBookings = searchQuery
+    ? serializedBookings.filter(
+        (b) =>
+          b.packageTitle.toLowerCase().includes(searchQuery) ||
+          b.packageDestination.toLowerCase().includes(searchQuery) ||
+          (b.travelerName ?? "").toLowerCase().includes(searchQuery) ||
+          b.id.toLowerCase().includes(searchQuery)
+      )
+    : serializedBookings
+
+  return <ProviderBookingsClient bookings={filteredBookings} />
 }

@@ -433,7 +433,7 @@ export default function BookingPageContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageId: pkg.id,
-          availableDateId: selectedDate ? selectedDate.id : "flexible",
+          availableDateId: isCustomDate || !selectedDate ? "flexible" : selectedDate.id,
           customDate: isCustomDate && customDate ? customDate : null,
           travelers,
           planType,

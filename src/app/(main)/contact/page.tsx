@@ -2,12 +2,26 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Phone, Mail, Clock, MapPin } from "lucide-react"
 import ContactFormClient from "@/components/contact/ContactFormClient"
+import { getAppBaseUrl } from "@/lib/appUrl"
+
+const appUrl = getAppBaseUrl()
 
 export const metadata: Metadata = {
-  title: "Contact & 24/7 Support | Travelytrips",
+  title: "Contact & 24/7 Support",
   description:
     "Reach Travelytrips's 24/7 travel support desk for custom quotes, booking assistance, cancellations, or provider partnerships.",
-  alternates: { canonical: "/contact" },
+  alternates: {
+    canonical: `${appUrl}/contact`,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Travelytrips",
+    title: "Contact & 24/7 Support | Travelytrips",
+    description:
+      "Reach Travelytrips's 24/7 travel support desk for custom quotes, booking assistance, cancellations, or provider partnerships.",
+    url: `${appUrl}/contact`,
+  },
 }
 
 export default function ContactPage() {

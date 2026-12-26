@@ -1,5 +1,27 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Shield, Star, Headphones, CreditCard, ArrowRight, Users, Package, Globe } from "lucide-react"
+import { getAppBaseUrl } from "@/lib/appUrl"
+
+const appUrl = getAppBaseUrl()
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn how Travelytrips curates verified tour operators, transparent pricing, ₹999 Seat Lock plans, and 24/7 traveler support across India and beyond.",
+  alternates: {
+    canonical: `${appUrl}/about`,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Travelytrips",
+    title: "About Us | Travelytrips",
+    description:
+      "Learn how Travelytrips curates verified tour operators, transparent pricing, ₹999 Seat Lock plans, and 24/7 traveler support across India and beyond.",
+    url: `${appUrl}/about`,
+  },
+}
 
 export default function AboutPage() {
   const team = [

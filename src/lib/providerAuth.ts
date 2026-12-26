@@ -63,7 +63,7 @@ export async function ensureVerifiedProvider(user: {
   return provider
 }
 
-export function getClientIp(req: NextRequest): string {
+export function getClientIp(req: NextRequest | Request): string {
   const forwarded = req.headers.get("x-forwarded-for")
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim()
@@ -75,7 +75,7 @@ export function getClientIp(req: NextRequest): string {
 }
 
 export async function checkIpRateLimit(
-  req: NextRequest,
+  req: NextRequest | Request,
   scope: string,
   maxRequests = 10,
   windowMs = 15 * 60 * 1000
@@ -126,8 +126,14 @@ export function normalizePhoneE164(rawPhone: string): string | null {
   return `+${digits}`
 }
 
+const devOtpSecretFallback = crypto.randomBytes(32).toString("hex")
+
 export function hashOtpHmac(phone: string, otp: string): string {
-  const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "travely-otp-secret"
+  const envSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET
+  if (!envSecret && process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET or NEXTAUTH_SECRET must be set in production")
+  }
+  const secret = envSecret || devOtpSecretFallback
   return crypto.createHmac("sha256", secret).update(`${phone}:${otp}`).digest("hex")
 }
 

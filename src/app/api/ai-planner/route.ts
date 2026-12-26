@@ -140,13 +140,14 @@ async function findMatchingPackage(dest: string, style: string) {
 
   // 1. Try DB lookup first
   try {
+    const hasDestinationFilter = Boolean(query && !query.startsWith("surprise me"))
     const dbPackages = await prisma.package.findMany({
       where: {
         isActive: true,
         deletedAt: null,
         moderationStatus: "APPROVED",
         provider: { status: "VERIFIED" },
-        OR: query
+        OR: hasDestinationFilter
           ? [
               { destination: { contains: query, mode: "insensitive" } },
               { country: { contains: query, mode: "insensitive" } },
@@ -365,14 +366,15 @@ export async function POST(req: NextRequest) {
     }
 
     const groq = new Groq({ apiKey })
-    const candidateModels = [
-      process.env.GROQ_MODEL,
-      "llama-3.3-70b-versatile",
-      "llama-3.1-8b-instant",
-      "openai/gpt-oss-120b",
-      "openai/gpt-oss-20b",
-      "qwen/qwen3.8-27b",
-    ].filter(Boolean) as string[]
+    const candidateModels = Array.from(
+      new Set(
+        [
+          process.env.GROQ_MODEL,
+          "llama-3.3-70b-versatile",
+          "llama-3.1-8b-instant",
+        ].filter(Boolean) as string[]
+      )
+    ).slice(0, 2)
 
     const promptText = `
 You are Travelytrips's Senior AI Travel Architect & Concierge.
@@ -471,9 +473,11 @@ Ensure the dailyItinerary has exactly the right number of days corresponding to 
 
     let parsedResult: ParsedPlannerJson | null = null
 
-    for (const model of candidateModels) {
+    for (let i = 0; i < candidateModels.length; i++) {
+      const model = candidateModels[i]
+      const timeoutMs = i === 0 ? 6_000 : 4_000
       const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 12_000)
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
       try {
         const response = await groq.chat.completions.create(
           {

@@ -56,6 +56,7 @@ type Props = {
   packages: Package[]
   allDestinations: Destination[]
   heroImages?: string[]
+  totalApprovedPackages?: number
 }
 
 const DEFAULT_FEATURED_PACKAGES = [
@@ -193,6 +194,7 @@ export default function LandingPageClient({
   packages,
   allDestinations = [],
   heroImages = [],
+  totalApprovedPackages,
 }: Props) {
   const [searchState, setSearchState] = useState<SmartSearchState>({
     category: "Packages",
@@ -249,7 +251,7 @@ export default function LandingPageClient({
           <span className="text-amber-500 tracking-wider" aria-hidden="true">
             ⭐⭐⭐⭐⭐
           </span>
-          <span>4.9/5 Rated by 50,000+ Happy Travelers</span>
+          <span>Rated by Verified Travelers • Curated Holiday Packages</span>
         </div>
       </div>
 
@@ -287,14 +289,18 @@ export default function LandingPageClient({
             <span>CURATED MULTI-DAY ITINERARIES</span>
           </div>
           <div className="flex items-center justify-between gap-2 mb-2">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
               Featured Holiday Packages
             </h2>
             <Link
               href="/packages"
               className="text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline shrink-0 flex items-center gap-0.5"
             >
-              <span>View all 120 packages</span>
+              <span>
+                {totalApprovedPackages && totalApprovedPackages > 0
+                  ? `View all ${totalApprovedPackages} packages`
+                  : "View all packages"}
+              </span>
               <span>→</span>
             </Link>
           </div>
@@ -317,10 +323,7 @@ export default function LandingPageClient({
                 "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"
               }
               price={Number(pkg.pricePerPerson)}
-              originalPrice={
-                pkg.originalPrice ??
-                Math.round(Number(pkg.pricePerPerson) * 1.25)
-              }
+              originalPrice={pkg.originalPrice}
               durationDays={pkg.durationDays}
               badge={pkg.badge}
               rating={pkg.avgRating}
@@ -352,7 +355,7 @@ export default function LandingPageClient({
             <div className="text-xs font-semibold tracking-wider uppercase text-amber-400 flex items-center gap-1.5 mb-1.5">
               <span>✨ ZERO-EFFORT VACATION PLANNING</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2 font-heading">
               AI Trip Planner
             </h2>
             <p className="text-sm text-slate-300 max-w-2xl font-normal leading-relaxed">

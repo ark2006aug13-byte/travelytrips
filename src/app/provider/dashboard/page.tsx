@@ -35,7 +35,13 @@ function computeExpiresIn(
   return "24h"
 }
 
-export default async function ProviderDashboardPage() {
+export default async function ProviderDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>
+}) {
+  const resolvedSearchParams = await searchParams
+  const searchQuery = resolvedSearchParams.q?.trim().toLowerCase() || ""
   const session = await auth()
   if (!session?.user?.id) {
     redirect("/login?callbackUrl=/provider/dashboard")
@@ -227,6 +233,7 @@ export default async function ProviderDashboardPage() {
           age: t.age ?? undefined,
           gender: t.gender ?? undefined,
           idType: t.idType ?? undefined,
+          idNumber: t.idNumber ?? undefined,
         })),
       }
     })
@@ -356,13 +363,32 @@ export default async function ProviderDashboardPage() {
     conversionRate,
   }
 
+  const filteredPackages = searchQuery
+    ? formattedDbPackages.filter(
+        (p) =>
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.destination.toLowerCase().includes(searchQuery) ||
+          p.id.toLowerCase().includes(searchQuery)
+      )
+    : formattedDbPackages
+
+  const filteredBookings = searchQuery
+    ? formattedDbBookings.filter(
+        (b) =>
+          b.packageTitle.toLowerCase().includes(searchQuery) ||
+          (b.destination ?? "").toLowerCase().includes(searchQuery) ||
+          b.travelerName.toLowerCase().includes(searchQuery) ||
+          b.id.toLowerCase().includes(searchQuery)
+      )
+    : formattedDbBookings
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
       <ProviderDashboardClient
         businessName={provider.businessName}
         metrics={finalMetrics}
-        packages={formattedDbPackages}
-        bookings={formattedDbBookings}
+        packages={filteredPackages}
+        bookings={filteredBookings}
         priorityLeads={priorityLeads}
       />
     </div>

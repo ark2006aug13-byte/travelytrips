@@ -608,7 +608,17 @@ export default function Navbar() {
           </nav>
 
           {/* ── Right Section: Actions & Profile ── */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+            {/* Mobile 1-Tap Search Icon Button (<768px, 44x44px touch target) */}
+            <button
+              type="button"
+              onClick={() => setIsMobileSearchOpen(true)}
+              aria-label="Open search"
+              className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition active:scale-95 cursor-pointer"
+            >
+              <Search className="w-[18px] h-[18px]" />
+            </button>
+
             {/* Notifications Icon with blue notification count badge pill */}
             <NotificationsDropdown />
 

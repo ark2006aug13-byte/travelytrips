@@ -11,6 +11,7 @@ import CredentialsProvider from "next-auth/providers/credentials"
 import bcrypt from "bcryptjs"
 import { z } from "zod"
 import { sanitizeCallbackUrl } from "@/lib/urlSecurity"
+import { checkIpRateLimit } from "@/lib/providerAuth"
 
 const credentialsSchema = z.object({
   email: z.string().trim().email(),
@@ -33,7 +34,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       authorization: {
         url: "https://accounts.google.com/o/oauth2/v2/auth",
         params: {
-          prompt: "consent",
+          prompt: "select_account",
           access_type: "offline",
           response_type: "code",
         },
@@ -48,12 +49,27 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const parsed = credentialsSchema.safeParse(credentials)
         if (!parsed.success) return null
 
+        const email = parsed.data.email.toLowerCase()
+        const rateLimitReq = request ?? new Request("http://localhost")
+        try {
+          const [ipLimit, emailLimit] = await Promise.all([
+            checkIpRateLimit(rateLimitReq, "credentials-login", 20, 15 * 60 * 1000),
+            checkIpRateLimit(rateLimitReq, `credentials-login:${email}`, 10, 15 * 60 * 1000),
+          ])
+          if (!ipLimit.allowed || !emailLimit.allowed) {
+            return null
+          }
+        } catch (error) {
+          console.error("Credentials rate limit check failed:", error)
+          return null
+        }
+
         const user = await prisma.user.findUnique({
-          where: { email: parsed.data.email.toLowerCase() },
+          where: { email },
         })
 
         if (!user || !user.password || user.deletedAt) return null
@@ -129,17 +145,23 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return baseUrl
     },
     async signIn({ user }) {
-      if (!user?.id) return true
+      if (!user?.id && !user?.email) return false
       try {
-        const dbUser = await prisma.user.findUnique({
-          where: { id: user.id },
-          select: { deletedAt: true },
-        })
+        const dbUser = user.id
+          ? await prisma.user.findUnique({
+              where: { id: user.id },
+              select: { deletedAt: true },
+            })
+          : await prisma.user.findUnique({
+              where: { email: user.email!.toLowerCase() },
+              select: { deletedAt: true },
+            })
         if (dbUser?.deletedAt) {
           return false
         }
-      } catch {
-        // Allow on transient lookup error if user wasn't created yet
+      } catch (error) {
+        console.error("signIn DB check failed:", error)
+        return false
       }
       return true
     },
@@ -200,7 +222,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           if (dbUser.email) token.email = dbUser.email
           if (dbUser.image) token.picture = dbUser.image
         } catch (error) {
-          console.warn("Could not refresh user role from DB in jwt callback:", error)
+          console.error("Failed to refresh user/session from DB in jwt callback:", error)
+          delete (token as { id?: string }).id
+          delete (token as { role?: string }).role
+          token.deleted = true
+          return token
         }
       }
       return token

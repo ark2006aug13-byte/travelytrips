@@ -30,7 +30,14 @@ const moderationBadgeMap: Record<string, { label: string; classes: string }> = {
   },
 }
 
-export default async function ProviderPackagesPage() {
+export default async function ProviderPackagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>
+}) {
+  const resolvedSearchParams = await searchParams
+  const searchQuery = resolvedSearchParams.q?.trim() || ""
+
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
@@ -38,7 +45,19 @@ export default async function ProviderPackagesPage() {
   if (!provider) redirect("/become-provider")
 
   const packages = await prisma.package.findMany({
-    where: { providerId: provider.id, deletedAt: null },
+    where: {
+      providerId: provider.id,
+      deletedAt: null,
+      ...(searchQuery
+        ? {
+            OR: [
+              { title: { contains: searchQuery, mode: "insensitive" } },
+              { destination: { contains: searchQuery, mode: "insensitive" } },
+              { id: { contains: searchQuery, mode: "insensitive" } },
+            ],
+          }
+        : {}),
+    },
     include: {
       bookings: { select: { id: true, status: true } },
       _count: { select: { reviews: true } },

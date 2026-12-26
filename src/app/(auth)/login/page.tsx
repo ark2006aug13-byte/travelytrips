@@ -19,6 +19,9 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>
 
 function getUrlAuthError(urlError: string | null): string {
+  if (urlError === "OAuthAccountNotLinked") {
+    return "An account with this email already exists. Please sign in with your original email and password."
+  }
   if (urlError === "Configuration") {
     return "Google authentication was temporarily interrupted. Please try again."
   }
@@ -38,6 +41,16 @@ function LoginFormContent() {
   const searchParams = useSearchParams()
   const rawCallbackUrl = searchParams.get("callbackUrl")
   const callbackUrl = rawCallbackUrl ? sanitizeCallbackUrl(rawCallbackUrl, "") : ""
+  const safeTargetCallback =
+    callbackUrl &&
+    !callbackUrl.startsWith("/login") &&
+    !callbackUrl.startsWith("/signup") &&
+    !callbackUrl.startsWith("/phone-login")
+      ? callbackUrl
+      : ""
+  const callbackQuery = safeTargetCallback
+    ? `?callbackUrl=${encodeURIComponent(safeTargetCallback)}`
+    : ""
   const urlError = searchParams.get("error")
 
   const [showPassword, setShowPassword] = useState(false)
@@ -81,14 +94,14 @@ function LoginFormContent() {
       }
 
       // Fetch session to determine role and target route
-      let target = "/"
+      let target = "/account"
       try {
         const res = await fetch("/api/auth/session")
         const session = await res.json()
         const role = session?.user?.role
 
-        if (callbackUrl && !callbackUrl.startsWith("/login") && !callbackUrl.startsWith("/signup")) {
-          target = callbackUrl
+        if (safeTargetCallback) {
+          target = safeTargetCallback
         } else if (role === "ADMIN" || role === "SUPER_ADMIN") {
           target = "/admin/overview"
         } else if (role === "PROVIDER") {
@@ -97,8 +110,8 @@ function LoginFormContent() {
           target = "/account"
         }
       } catch {
-        if (callbackUrl && !callbackUrl.startsWith("/login")) {
-          target = callbackUrl
+        if (safeTargetCallback) {
+          target = safeTargetCallback
         }
       }
 
@@ -109,10 +122,7 @@ function LoginFormContent() {
 
   const handleGoogleLogin = async () => {
     setIsGoogleLoading(true)
-    const target =
-      callbackUrl && !callbackUrl.startsWith("/login") && !callbackUrl.startsWith("/signup")
-        ? callbackUrl
-        : "/"
+    const target = safeTargetCallback || "/account"
     await signIn("google", { callbackUrl: target })
   }
 
@@ -208,7 +218,7 @@ function LoginFormContent() {
               Sign In
             </button>
             <Link
-              href="/signup"
+              href={`/signup${callbackQuery}`}
               className="flex-1 py-2 text-center text-xs font-medium rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
             >
               Create Account
@@ -239,7 +249,7 @@ function LoginFormContent() {
             
             {/* Phone Login */}
             <Link 
-              href="/phone-login"
+              href={`/phone-login${callbackQuery}`}
               className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] hover:border-[var(--border-strong)] transition-all duration-200 font-medium text-sm"
             >
               <Phone className="w-4 h-4" />
@@ -330,7 +340,7 @@ function LoginFormContent() {
           {/* Footer Link */}
           <p className="text-center text-[var(--text-secondary)] text-xs pt-0.5 pb-0.5">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors font-bold">
+            <Link href={`/signup${callbackQuery}`} className="text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors font-bold">
               Create one
             </Link>
           </p>

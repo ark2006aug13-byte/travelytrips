@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import AdminTopBar from "@/components/admin/AdminTopBar"
 import AdminSidebar from "@/components/admin/AdminSidebar"
 import { isAdminRole } from "@/lib/authRoles"
+import { prisma } from "@/lib/prisma"
 
 export default async function AdminLayout({
   children,
@@ -16,6 +17,47 @@ export default async function AdminLayout({
     redirect("/")
   }
 
+  let sidebarCounts = {
+    bookings: 0,
+    packages: 0,
+    providers: 0,
+    users: 0,
+    stories: 0,
+  }
+
+  try {
+    const [
+      pendingPackages,
+      totalPackages,
+      pendingProviders,
+      totalUsers,
+      pendingStories,
+      totalBookings,
+    ] = await Promise.all([
+      prisma.package.count({
+        where: {
+          deletedAt: null,
+          OR: [{ isActive: false }, { moderationStatus: "PENDING_REVIEW" }],
+        },
+      }),
+      prisma.package.count({ where: { deletedAt: null } }),
+      prisma.provider.count({ where: { status: "PENDING" } }),
+      prisma.user.count({ where: { deletedAt: null } }),
+      prisma.story.count({ where: { isActive: false } }),
+      prisma.booking.count(),
+    ])
+
+    sidebarCounts = {
+      bookings: totalBookings,
+      packages: pendingPackages > 0 ? pendingPackages : totalPackages,
+      providers: pendingProviders,
+      users: totalUsers,
+      stories: pendingStories,
+    }
+  } catch (error) {
+    console.error("AdminLayout sidebar counts error:", error)
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg)] flex flex-col font-sans antialiased text-[var(--text)] selection:bg-[var(--accent)] selection:text-white">
       {/* ── DEDICATED ADMIN TOP BAR (60px Sticky Header) ── */}
@@ -23,7 +65,7 @@ export default async function AdminLayout({
 
       <div className="flex flex-1 relative">
         {/* ── FIXED LEFT SIDEBAR (240px) & MOBILE RESPONSIVE STRIP ── */}
-        <AdminSidebar />
+        <AdminSidebar counts={sidebarCounts} />
 
         {/* ── MAIN CONTENT CONTAINER (High-craft Enterprise Surface) ── */}
         <main className="flex-1 md:ml-[240px] p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-60px)] bg-[var(--bg)]">

@@ -1,16 +1,29 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, Suspense } from "react"
 import { signIn } from "next-auth/react"
-import { useRouter } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft, Loader2, Phone, ShieldCheck } from "lucide-react"
+import { sanitizeCallbackUrl } from "@/lib/urlSecurity"
 
 type Step = "phone" | "otp"
 
-export default function PhoneLoginPage() {
-  const router = useRouter()
+function PhoneLoginContent() {
+  const searchParams = useSearchParams()
+  const rawCallbackUrl = searchParams.get("callbackUrl")
+  const callbackUrl = rawCallbackUrl ? sanitizeCallbackUrl(rawCallbackUrl, "") : ""
+  const safeTargetCallback =
+    callbackUrl &&
+    !callbackUrl.startsWith("/login") &&
+    !callbackUrl.startsWith("/signup") &&
+    !callbackUrl.startsWith("/phone-login")
+      ? callbackUrl
+      : ""
+  const callbackQuery = safeTargetCallback
+    ? `?callbackUrl=${encodeURIComponent(safeTargetCallback)}`
+    : ""
   const [step, setStep] = useState<Step>("phone")
   const [phone, setPhone] = useState("")
   const [name, setName] = useState("")
@@ -109,8 +122,28 @@ export default function PhoneLoginPage() {
         return
       }
 
-      router.push("/")
-      router.refresh()
+      let target = "/account"
+      try {
+        const sessionRes = await fetch("/api/auth/session")
+        const session = await sessionRes.json()
+        const role = session?.user?.role
+
+        if (safeTargetCallback) {
+          target = safeTargetCallback
+        } else if (role === "ADMIN" || role === "SUPER_ADMIN") {
+          target = "/admin/overview"
+        } else if (role === "PROVIDER") {
+          target = "/provider/dashboard"
+        } else {
+          target = "/account"
+        }
+      } catch {
+        if (safeTargetCallback) {
+          target = safeTargetCallback
+        }
+      }
+
+      window.location.assign(target)
     } catch {
       setError("Something went wrong. Please try again.")
     } finally {
@@ -123,7 +156,7 @@ export default function PhoneLoginPage() {
       <div className="w-full max-w-md space-y-8">
 
         <div>
-          <Link href="/login"
+          <Link href={`/login${callbackQuery}`}
             className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors text-sm mb-8">
             <ArrowLeft className="w-4 h-4" />
             Back to login
@@ -274,11 +307,25 @@ export default function PhoneLoginPage() {
 
         <p className="text-center text-[var(--text-secondary)] text-sm">
           Prefer email?{" "}
-          <Link href="/login" className="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
+          <Link href={`/login${callbackQuery}`} className="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
             Sign in with email
           </Link>
         </p>
       </div>
     </div>
+  )
+}
+
+export default function PhoneLoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center">
+          <Loader2 className="w-8 h-8 text-[var(--accent)] animate-spin" />
+        </div>
+      }
+    >
+      <PhoneLoginContent />
+    </Suspense>
   )
 }

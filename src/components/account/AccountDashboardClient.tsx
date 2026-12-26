@@ -38,6 +38,7 @@ export interface ProviderProfileSnapshot {
   status: string
   totalEarnings: number
   activeToursCount: number
+  totalBookingsCount?: number
 }
 
 export interface UserAccountData {
@@ -140,19 +141,29 @@ export default function AccountDashboardClient({
   // Invoice / Itinerary Modal State
   const [selectedInvoice, setSelectedInvoice] = useState<BookingItem | null>(null)
 
+  // Story delete inline confirmation & feedback state
+  const [pendingDeleteStoryId, setPendingDeleteStoryId] = useState<string | null>(null)
+  const [isDeletingStory, setIsDeletingStory] = useState(false)
+  const [storyFeedback, setStoryFeedback] = useState<{ text: string; type: "success" | "error" } | null>(null)
+
   // Delete story
-  const handleDeleteStory = async (storyId: string) => {
-    if (!confirm("Are you sure you want to delete this travel story?")) return
+  const handleConfirmDeleteStory = async (storyId: string) => {
+    setIsDeletingStory(true)
+    setStoryFeedback(null)
     try {
       const res = await fetch(`/api/stories/${storyId}`, { method: "DELETE" })
       if (res.ok) {
         setStories((prev) => prev.filter((s) => s.id !== storyId))
+        setPendingDeleteStoryId(null)
+        setStoryFeedback({ text: "Travel story deleted.", type: "success" })
       } else {
-        const data = await res.json()
-        alert(data.error || "Failed to delete story")
+        const data = await res.json().catch(() => ({}))
+        setStoryFeedback({ text: data.error || "Failed to delete story", type: "error" })
       }
     } catch {
-      alert("Error deleting story. Please try again.")
+      setStoryFeedback({ text: "Error deleting story. Please try again.", type: "error" })
+    } finally {
+      setIsDeletingStory(false)
     }
   }
 
@@ -253,10 +264,12 @@ export default function AccountDashboardClient({
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900 text-amber-400 border border-amber-400/40 text-xs font-bold shadow-xs">
                       <Zap className="w-3.5 h-3.5 fill-current text-amber-400" />
                       <span>Verified Tour Operator</span>
-                      <span className="flex items-center gap-0.5 text-white bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
-                        <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                        4.9
-                      </span>
+                      {user.providerProfile?.rating ? (
+                        <span className="flex items-center gap-0.5 text-white bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">
+                          <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                          {user.providerProfile.rating.toFixed(1)}
+                        </span>
+                      ) : null}
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 text-xs font-semibold">
@@ -380,7 +393,10 @@ export default function AccountDashboardClient({
                   <div>
                     <div className="flex items-center gap-1 text-amber-400 text-xs font-bold">
                       <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      <span>Active Tour Operator • 4.9★</span>
+                      <span>
+                        Active Tour Operator
+                        {user.providerProfile?.rating ? ` • ${user.providerProfile.rating.toFixed(1)}★` : ""}
+                      </span>
                     </div>
                     <h4 className="text-sm font-bold text-white mt-1 line-clamp-1">
                       {user.providerProfile?.businessName || `${user.name} Expeditions`}
@@ -391,13 +407,13 @@ export default function AccountDashboardClient({
                     <div>
                       <p className="text-[10px] text-slate-400 uppercase font-medium">Earnings</p>
                       <p className="text-xs font-bold text-emerald-400">
-                        ₹{Number(user.providerProfile?.totalEarnings || 148500).toLocaleString("en-IN")}
+                        ₹{Number(user.providerProfile?.totalEarnings ?? 0).toLocaleString("en-IN")}
                       </p>
                     </div>
                     <div>
                       <p className="text-[10px] text-slate-400 uppercase font-medium">Live Tours</p>
                       <p className="text-xs font-bold text-blue-400">
-                        {user.providerProfile?.activeToursCount || 3} Active
+                        {user.providerProfile?.activeToursCount ?? 0} Active
                       </p>
                     </div>
                   </div>
@@ -735,6 +751,65 @@ export default function AccountDashboardClient({
                   </Link>
                 </div>
 
+                {storyFeedback && (
+                  <div
+                    role="status"
+                    className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-xs font-semibold ${
+                      storyFeedback.type === "success"
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300"
+                        : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      {storyFeedback.type === "success" ? (
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                      )}
+                      {storyFeedback.text}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setStoryFeedback(null)}
+                      className="text-xs underline cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                )}
+
+                {pendingDeleteStoryId && (
+                  <div
+                    role="alertdialog"
+                    aria-label="Confirm story deletion"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs"
+                  >
+                    <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-semibold">
+                      <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                      <span>Are you sure you want to delete this travel story? This cannot be undone.</span>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setPendingDeleteStoryId(null)}
+                        disabled={isDeletingStory}
+                        className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer disabled:opacity-60"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmDeleteStory(pendingDeleteStoryId)}
+                        disabled={isDeletingStory}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition cursor-pointer disabled:opacity-60"
+                      >
+                        {isDeletingStory && <Loader2 className="w-3 h-3 animate-spin" />}
+                        <span>Delete Story</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {stories.length === 0 ? (
                   <div className="p-12 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
                     <BookOpen className="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
@@ -788,8 +863,12 @@ export default function AccountDashboardClient({
                                 <ExternalLink className="w-3.5 h-3.5" />
                               </Link>
                               <button
-                                onClick={() => handleDeleteStory(story.id)}
-                                className="p-2 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
+                                type="button"
+                                onClick={() => {
+                                  setStoryFeedback(null)
+                                  setPendingDeleteStoryId(story.id)
+                                }}
+                                className="p-2 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors cursor-pointer"
                                 title="Delete story"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1025,7 +1104,10 @@ export default function AccountDashboardClient({
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Verified Tour Operator
                             </span>
                             <span className="inline-flex items-center gap-1 text-amber-400 text-xs font-bold">
-                              <Star className="w-3.5 h-3.5 fill-amber-400" /> 4.9★ (28 Reviews)
+                              <Star className="w-3.5 h-3.5 fill-amber-400" />
+                              {user.providerProfile?.rating
+                                ? `${user.providerProfile.rating.toFixed(1)}★`
+                                : "Verified Partner"}
                             </span>
                           </div>
                           <h3 className="text-2xl font-black tracking-tight text-white">
@@ -1066,7 +1148,7 @@ export default function AccountDashboardClient({
                           </div>
                         </div>
                         <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">
-                          ₹{Number(user.providerProfile?.totalEarnings || 148500).toLocaleString("en-IN")}
+                          ₹{Number(user.providerProfile?.totalEarnings ?? 0).toLocaleString("en-IN")}
                         </p>
                         <p className="text-[11px] text-slate-400">Escrow &amp; Bank Settled</p>
                       </div>
@@ -1081,7 +1163,7 @@ export default function AccountDashboardClient({
                           </div>
                         </div>
                         <p className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400">
-                          {user.providerProfile?.activeToursCount || 3}
+                          {user.providerProfile?.activeToursCount ?? 0}
                         </p>
                         <p className="text-[11px] text-slate-400">Published Packages</p>
                       </div>
@@ -1096,7 +1178,7 @@ export default function AccountDashboardClient({
                           </div>
                         </div>
                         <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                          18
+                          {user.providerProfile?.totalBookingsCount ?? 0}
                         </p>
                         <p className="text-[11px] text-slate-400">Confirmed Travelers</p>
                       </div>
@@ -1111,9 +1193,13 @@ export default function AccountDashboardClient({
                           </div>
                         </div>
                         <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                          4.9★
+                          {user.providerProfile?.rating
+                            ? `${user.providerProfile.rating.toFixed(1)}★`
+                            : "—"}
                         </p>
-                        <p className="text-[11px] text-slate-400">Top Rated Operator</p>
+                        <p className="text-[11px] text-slate-400">
+                          {user.providerProfile?.rating ? "Verified Rating" : "No ratings yet"}
+                        </p>
                       </div>
                     </div>
 
@@ -1353,7 +1439,11 @@ export default function AccountDashboardClient({
               <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl text-blue-800 dark:text-blue-300 space-y-1">
                 <p className="font-bold">Need assistance with this trip?</p>
                 <p className="text-[11px] opacity-90">
-                  Contact our 24/7 travel specialist hotline at +91 98765 43210 or WhatsApp us for customized upgrades.
+                  Reach our travel support team via{" "}
+                  <Link href="/contact" className="underline font-semibold">
+                    Travelytrips Support
+                  </Link>{" "}
+                  for itinerary questions or custom upgrades.
                 </p>
               </div>
             </div>

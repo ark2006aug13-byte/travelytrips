@@ -1,9 +1,31 @@
+import type { Metadata } from "next"
 import { Suspense } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { connection } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { getAppBaseUrl } from "@/lib/appUrl"
 import { MapPin, Package, ArrowRight } from "lucide-react"
+
+const appUrl = getAppBaseUrl()
+
+export const metadata: Metadata = {
+  title: "Explore Destinations",
+  description:
+    "Browse curated travel destinations across India and worldwide on Travelytrips. Compare verified tour packages, itineraries, and seasonal batches.",
+  alternates: {
+    canonical: `${appUrl}/destinations`,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Travelytrips",
+    title: "Explore Destinations | Travelytrips",
+    description:
+      "Browse curated travel destinations across India and worldwide on Travelytrips. Compare verified tour packages, itineraries, and seasonal batches.",
+    url: `${appUrl}/destinations`,
+  },
+}
 
 const FALLBACK_DESTINATIONS = [
   {

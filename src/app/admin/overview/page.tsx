@@ -15,13 +15,32 @@ export const metadata = {
   description: "Platform KPIs, moderation queues, package approvals, and user governance.",
 }
 
+function resolveRangeStart(range?: string): Date | undefined {
+  if (!range) return undefined
+  const now = new Date()
+  if (range === "Today") {
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  }
+  const daysMap: Record<string, number> = {
+    "7D": 7,
+    "30D": 30,
+    "90D": 90,
+  }
+  const days = daysMap[range]
+  if (!days) return undefined
+  return new Date(now.getTime() - days * 24 * 60 * 60 * 1000)
+}
+
 export default async function AdminOverviewPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string; tab?: string; range?: string }>
 }) {
   const resolvedSearchParams = await searchParams
   const initialQuery = resolvedSearchParams.q?.trim() || ""
+  const activeTab = resolvedSearchParams.tab?.trim() || "overview"
+  const activeRange = resolvedSearchParams.range?.trim() || "30D"
+  const rangeStart = resolveRangeStart(resolvedSearchParams.range?.trim())
 
   const session = await auth()
   if (!session?.user?.id) {
@@ -52,6 +71,7 @@ export default async function AdminOverviewPage({
         take: 50,
       }),
       prisma.booking.findMany({
+        where: rangeStart ? { createdAt: { gte: rangeStart } } : undefined,
         select: { totalAmount: true, paidAmount: true, status: true },
       }),
       prisma.user.findMany({
@@ -62,7 +82,7 @@ export default async function AdminOverviewPage({
           role: true,
           deletedAt: true,
           createdAt: true,
-          provider: { select: { status: true } },
+          provider: { select: { id: true, status: true } },
         },
         orderBy: { createdAt: "desc" },
         take: 50,
@@ -97,7 +117,15 @@ export default async function AdminOverviewPage({
     pendingPackagesCount,
   }
 
-  const formattedPackages: AdminPackageItem[] = allPackages.map((p) => {
+  const formattedPackages: (AdminPackageItem & {
+    images: string[]
+    durationDays: number
+    inclusions: string[]
+    exclusions: string[]
+    moderationStatus: string
+    moderationNotes: string | null
+    providerId: string
+  })[] = allPackages.map((p) => {
     const rating = Number(p.avgRating)
     return {
       id: p.id,
@@ -106,9 +134,16 @@ export default async function AdminOverviewPage({
       destination: p.destination,
       pricePerPerson: Number(p.pricePerPerson),
       category: p.category,
+      providerId: p.providerId,
       providerName: p.provider?.businessName || "Verified Travel Partner",
       isActive: p.isActive,
       avgRating: rating > 0 ? rating : 4.8,
+      images: Array.isArray(p.images) ? p.images : [],
+      durationDays: typeof p.durationDays === "number" ? p.durationDays : 3,
+      inclusions: Array.isArray(p.inclusions) ? p.inclusions : [],
+      exclusions: Array.isArray(p.exclusions) ? p.exclusions : [],
+      moderationStatus: p.moderationStatus || (p.isActive ? "APPROVED" : "PENDING_REVIEW"),
+      moderationNotes: p.moderationNotes ?? null,
     }
   })
 
@@ -124,6 +159,7 @@ export default async function AdminOverviewPage({
 
   const formattedUsers: AdminUserItem[] = allUsers.map((u) => ({
     id: u.id,
+    providerId: u.provider?.id,
     name: u.name || "Traveler",
     email: u.email || "",
     role: u.role as "USER" | "PROVIDER" | "ADMIN",
@@ -136,7 +172,11 @@ export default async function AdminOverviewPage({
   }))
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div
+      className="max-w-7xl mx-auto space-y-6"
+      data-active-tab={activeTab}
+      data-date-range={activeRange}
+    >
       <AdminOverviewClient
         kpis={kpis}
         packages={formattedPackages}

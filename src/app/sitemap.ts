@@ -12,6 +12,7 @@ const STATIC_ROUTES: Array<{
 }> = [
   { path: "", changeFrequency: "daily", priority: 1.0 },
   { path: "/packages", changeFrequency: "daily", priority: 0.9 },
+  { path: "/destinations", changeFrequency: "daily", priority: 0.9 },
   { path: "/stories", changeFrequency: "daily", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
@@ -36,7 +37,12 @@ async function getDynamicSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const [packages, stories] = await Promise.all([
       prisma.package.findMany({
-        where: { isActive: true, deletedAt: null },
+        where: {
+          isActive: true,
+          deletedAt: null,
+          moderationStatus: "APPROVED",
+          provider: { status: "VERIFIED" },
+        },
         select: { slug: true, updatedAt: true },
         orderBy: { updatedAt: "desc" },
         take: 1000,

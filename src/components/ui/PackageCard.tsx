@@ -158,14 +158,14 @@ export function PackageCard({
           className={cn(
             "absolute bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-full text-slate-700 dark:text-slate-200 active:scale-90 transition z-10 cursor-pointer shadow-xs",
             variant === "carousel" ? "top-2 right-2 p-1.5" : "top-2.5 right-2.5 p-2",
-            isSaved && "bg-white dark:bg-slate-900 text-rose-500 ring-2 ring-rose-500/20"
+            isSaved && "bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 ring-2 ring-blue-600/20"
           )}
         >
           <Heart
             className={cn(
               "transition-transform duration-200",
               variant === "carousel" ? "w-3.5 h-3.5" : "w-4 h-4",
-              isSaved ? "fill-rose-500 text-rose-500 scale-110" : "scale-100"
+              isSaved ? "fill-blue-600 text-blue-600 dark:fill-blue-400 dark:text-blue-400 scale-110" : "scale-100"
             )}
           />
         </button>
