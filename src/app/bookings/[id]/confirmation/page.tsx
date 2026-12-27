@@ -196,8 +196,8 @@ export default async function ConfirmationPage({
           </div>
         </div>
 
-        {/* Direct Operator Contact + Balance Pay + Voucher Link */}
-        {isConfirmedOrCompleted && (
+        {/* Direct Operator Contact + Balance Pay + Complete Payment + Voucher Link */}
+        {(isConfirmedOrCompleted || booking.status === "PENDING") && (
           <div className="p-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
             <BookingActionsClient
               booking={{

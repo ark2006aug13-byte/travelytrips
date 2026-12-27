@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   Clock,
   Receipt,
+  CreditCard,
 } from "lucide-react"
 import { PrintVoucherButton } from "@/components/bookings/BookingActionsClient"
 
@@ -332,14 +333,27 @@ export default async function BookingVoucherPage({
                 </div>
 
                 {balanceDue > 0 && (
-                  <div className="flex justify-between text-sm font-bold text-[var(--warning)]">
-                    <span>
-                      Remaining Balance Due
-                      {booking.balanceDueDate
-                        ? ` (by ${formatDate(booking.balanceDueDate)})`
-                        : ""}
-                    </span>
-                    <span>{formatPrice(balanceDue)}</span>
+                  <div className="space-y-2.5">
+                    <div className="flex justify-between text-sm font-bold text-[var(--warning)]">
+                      <span>
+                        Remaining Balance Due
+                        {booking.balanceDueDate
+                          ? ` (by ${formatDate(booking.balanceDueDate)})`
+                          : ""}
+                      </span>
+                      <span>{formatPrice(balanceDue)}</span>
+                    </div>
+                    {booking.status === "CONFIRMED" && (
+                      <div className="flex justify-end print:hidden">
+                        <Link
+                          href={`/bookings/${booking.id}/confirmation`}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-xs font-bold transition-colors"
+                        >
+                          <CreditCard className="w-3.5 h-3.5" />
+                          <span>Pay Remaining Balance</span>
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 )}
 

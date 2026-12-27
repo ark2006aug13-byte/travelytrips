@@ -9,6 +9,8 @@ interface PaymentPlanSectionProps {
   basePrice: number
   isInternational: boolean
   hasAppliedCoupon: boolean
+  walletBalance: number
+  applyWallet: boolean
   onSelectPlan: (plan: CheckoutPlanType) => void
 }
 
@@ -18,6 +20,8 @@ export default function PaymentPlanSection({
   basePrice,
   isInternational,
   hasAppliedCoupon,
+  walletBalance,
+  applyWallet,
   onSelectPlan,
 }: PaymentPlanSectionProps) {
   // Compute clean non-double-counted previews for both options using exact server formula
@@ -30,10 +34,14 @@ export default function PaymentPlanSection({
   const estimatedFullTax =
     Math.round(estimatedFullSubtotal * 0.05) +
     (isInternational ? Math.round(estimatedFullSubtotal * 0.05) : 0)
+  const estimatedFullTotalBeforeWallet = estimatedFullSubtotal + estimatedFullTax + platformFee
+  const estimatedFullWalletOffset = applyWallet
+    ? Math.min(walletBalance, estimatedFullTotalBeforeWallet)
+    : 0
   const fullDisplayTotal =
-    planType === "full" && breakdown.grandTotal > 0
+    planType === "full" && breakdown.planType === "full"
       ? breakdown.grandTotal
-      : Math.max(0, estimatedFullSubtotal + estimatedFullTax + platformFee - breakdown.walletOffset)
+      : Math.max(0, estimatedFullTotalBeforeWallet - estimatedFullWalletOffset)
 
   const lockSubtotal = Math.max(
     0,

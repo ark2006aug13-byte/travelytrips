@@ -133,8 +133,9 @@ export async function POST(req: NextRequest) {
 
         let targetBookingId = paymentRecord?.bookingId
         if (!targetBookingId && orderEntity?.receipt) {
+          const receiptBookingId = String(orderEntity.receipt).replace(/_bal$/, "")
           const directBooking = await tx.booking.findUnique({
-            where: { id: String(orderEntity.receipt) },
+            where: { id: receiptBookingId },
             select: { id: true },
           })
           if (directBooking) {
@@ -178,6 +179,13 @@ export async function POST(req: NextRequest) {
         ) {
           if (Math.abs(Number(paymentRecord.amount) - Number(booking.balanceDue)) > 1) {
             return { duplicate: false, warning: "Balance amount mismatch", confirmedBookingId: null, notifyContext: null }
+          }
+
+          if (paymentEntity?.amount !== undefined && paymentEntity?.amount !== null) {
+            const capturedInRupees = Number(paymentEntity.amount) / 100
+            if (Math.abs(capturedInRupees - Number(paymentRecord.amount)) > 1) {
+              return { duplicate: false, warning: "Webhook balance payment amount mismatch", confirmedBookingId: null, notifyContext: null }
+            }
           }
 
           const claimedPayment = await tx.payment.updateMany({
@@ -261,6 +269,13 @@ export async function POST(req: NextRequest) {
               : Number(booking.totalAmount)
 
           if (paymentRecord) {
+            if (paymentEntity?.amount !== undefined && paymentEntity?.amount !== null) {
+              const capturedInRupees = Number(paymentEntity.amount) / 100
+              if (Math.abs(capturedInRupees - Number(paymentRecord.amount)) > 1) {
+                return { duplicate: false, warning: "Webhook payment amount mismatch", confirmedBookingId: null, notifyContext: null }
+              }
+            }
+
             const claimedPayment = await tx.payment.updateMany({
               where: { id: paymentRecord.id, status: "PENDING" },
               data: {
@@ -403,7 +418,36 @@ export async function POST(req: NextRequest) {
             },
           })
 
-          await ensureProviderPayoutsForBooking(tx, booking.id)
+          await ensureProviderPayoutsForBooking(tx, booking.id, {
+            commissionAmount: adjustedCommission,
+          })
+
+          const formattedPaid = `₹${Math.round(paidAmount).toLocaleString("en-IN")}`
+          await tx.appNotification.create({
+            data: {
+              userId: booking.userId,
+              category: "BOOKING",
+              title: `Booking Confirmed: ${booking.package.title}`,
+              body:
+                booking.planType === "lock999" && Number(booking.balanceDue) > 0
+                  ? `Your seat is locked with ${formattedPaid}. Remaining balance ₹${Math.round(Number(booking.balanceDue)).toLocaleString("en-IN")} is due before departure.`
+                  : `Payment of ${formattedPaid} confirmed for ${booking.travelers} traveler(s).`,
+              href: "/bookings",
+            },
+          })
+
+          const providerUserId = booking.package.provider?.userId
+          if (providerUserId && providerUserId !== booking.userId) {
+            await tx.appNotification.create({
+              data: {
+                userId: providerUserId,
+                category: "BOOKING",
+                title: `New Confirmed Booking: ${booking.package.title}`,
+                body: `${booking.user.name || "A traveler"} booked ${booking.travelers} spot(s) (${formattedPaid} captured).`,
+                href: "/provider/bookings",
+              },
+            })
+          }
 
           confirmedBookingId = booking.id
           notifyContext = {

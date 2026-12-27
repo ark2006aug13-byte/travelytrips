@@ -276,11 +276,29 @@ export async function POST(req: NextRequest) {
           })
         }
 
-        return { booking: updatedBooking, alreadyCaptured: false }
+        return {
+          booking: updatedBooking,
+          alreadyCaptured: false,
+          notifyContext: {
+            toEmail: booking.user.email,
+            toPhone: booking.user.phone,
+            travelerName: booking.user.name,
+            packageTitle: booking.package.title,
+            amountPaid: paidIncrement,
+            planType: booking.planType,
+            balanceDue: 0,
+          },
+        }
       })
 
       if (!balanceResult.alreadyCaptured) {
         await processReferralReward(bookingId)
+        if (balanceResult.notifyContext) {
+          sendBookingNotification({
+            ...balanceResult.notifyContext,
+            bookingId,
+          }).catch(() => null)
+        }
       }
 
       return NextResponse.json({
@@ -505,7 +523,9 @@ export async function POST(req: NextRequest) {
         },
       })
 
-      await ensureProviderPayoutsForBooking(tx, booking.id)
+      await ensureProviderPayoutsForBooking(tx, booking.id, {
+        commissionAmount: adjustedCommission,
+      })
 
       const formattedPaid = `₹${Math.round(paidIncrement).toLocaleString("en-IN")}`
       await tx.appNotification.create({

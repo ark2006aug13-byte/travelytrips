@@ -236,6 +236,11 @@ export default function PriceSummarySidebar({
 
           {/* Desktop / Tablet Primary CTA */}
           <div className="space-y-2.5">
+            <div className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--success-soft)] border border-[color:var(--success-border)] text-[11px] font-semibold text-[var(--success)]">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Free 100% cancellation up to 7 days before departure</span>
+            </div>
+
             <button
               type="button"
               onClick={onSubmitBooking}
@@ -265,34 +270,40 @@ export default function PriceSummarySidebar({
 
       {/* Mobile Sticky Bottom Payment Bar */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--elevated)] border-t border-[var(--border)] px-4 py-3 pb-safe shadow-lg">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] text-[var(--text-secondary)] font-medium">
-              {planType === "lock999" ? "Payable today" : "Total payable"}
-            </p>
-            <p className="text-lg font-bold text-[var(--text)] tabular-nums leading-tight">
-              {formatInr(displayPayableNow)}
-            </p>
+        <div className="max-w-5xl mx-auto space-y-2">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--success)]">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>Free 100% cancellation up to 7 days before departure</span>
           </div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] text-[var(--text-secondary)] font-medium">
+                {planType === "lock999" ? "Payable today" : "Total payable"}
+              </p>
+              <p className="text-lg font-bold text-[var(--text)] tabular-nums leading-tight">
+                {formatInr(displayPayableNow)}
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={onSubmitBooking}
-            disabled={isBooking || !canSubmit || isPlanSyncing}
-            className="flex-1 max-w-xs py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            {isBooking ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Processing...</span>
-              </>
-            ) : (
-              <>
-                {planType === "lock999" && <Lock className="w-3.5 h-3.5 shrink-0" />}
-                <span className="truncate">{ctaLabel}</span>
-              </>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={onSubmitBooking}
+              disabled={isBooking || !canSubmit || isPlanSyncing}
+              className="flex-1 max-w-xs py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              {isBooking ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Processing...</span>
+                </>
+              ) : (
+                <>
+                  {planType === "lock999" && <Lock className="w-3.5 h-3.5 shrink-0" />}
+                  <span className="truncate">{ctaLabel}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </>

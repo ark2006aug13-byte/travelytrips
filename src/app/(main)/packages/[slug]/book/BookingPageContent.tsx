@@ -643,6 +643,8 @@ export default function BookingPageContent() {
                 basePrice={basePrice}
                 isInternational={isInternational}
                 hasAppliedCoupon={Boolean(appliedCoupon)}
+                walletBalance={walletBalance}
+                applyWallet={applyWallet}
                 onSelectPlan={setPlanType}
               />
 

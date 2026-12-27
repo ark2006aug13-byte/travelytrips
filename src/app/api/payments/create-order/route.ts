@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { bookingId, amount, paymentStage } = parsed.data
-    const publicKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID
+    const publicKeyId = process.env.RAZORPAY_KEY_ID
 
     if (paymentStage === "BALANCE") {
       const booking = await prisma.booking.findFirst({
@@ -69,6 +69,31 @@ export async function POST(req: NextRequest) {
           { error: "Razorpay credentials not configured" },
           { status: 500 }
         )
+      }
+
+      const existingBalancePending = await prisma.payment.findFirst({
+        where: {
+          bookingId,
+          status: "PENDING",
+          isPartial: false,
+          gatewayOrderId: { not: null },
+        },
+        orderBy: { createdAt: "desc" },
+      })
+
+      if (
+        existingBalancePending?.gatewayOrderId &&
+        Math.abs(Number(existingBalancePending.amount) - chargeAmount) <= 1
+      ) {
+        return NextResponse.json({
+          zeroAmount: false,
+          orderId: existingBalancePending.gatewayOrderId,
+          amount: Math.round(chargeAmount * 100),
+          currency: existingBalancePending.currency || "INR",
+          keyId: process.env.RAZORPAY_KEY_ID,
+          paymentStage: "BALANCE",
+          reused: true,
+        })
       }
 
       const razorpay = new Razorpay({
@@ -173,6 +198,32 @@ export async function POST(req: NextRequest) {
         { error: "Razorpay credentials not configured" },
         { status: 500 }
       )
+    }
+
+    const expectedIsPartial = booking.planType === "lock999"
+    const existingInitialPending = await prisma.payment.findFirst({
+      where: {
+        bookingId,
+        status: "PENDING",
+        isPartial: expectedIsPartial,
+        gatewayOrderId: { not: null },
+      },
+      orderBy: { createdAt: "desc" },
+    })
+
+    if (
+      existingInitialPending?.gatewayOrderId &&
+      Math.abs(Number(existingInitialPending.amount) - chargeAmount) <= 1
+    ) {
+      return NextResponse.json({
+        zeroAmount: false,
+        orderId: existingInitialPending.gatewayOrderId,
+        amount: Math.round(chargeAmount * 100),
+        currency: existingInitialPending.currency || "INR",
+        keyId: process.env.RAZORPAY_KEY_ID,
+        paymentStage: "INITIAL",
+        reused: true,
+      })
     }
 
     const razorpay = new Razorpay({

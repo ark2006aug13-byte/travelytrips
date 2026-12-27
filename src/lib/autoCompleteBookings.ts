@@ -86,11 +86,13 @@ export async function syncCompletedBookingsForUser(userId?: string): Promise<{
 
 /**
  * Creates or updates the `ProviderPayout` escrow ledger row for a confirmed/completed booking.
- * Uses 10% platform commission and 1% TDS breakdown, with `eligibleAt` set to 24h after departure.
+ * Uses `CommissionAdjustment` (or explicit `override`) when present, otherwise falls back
+ * to 10% platform commission, plus 1% TDS, with `eligibleAt` set to 24h after departure.
  */
 export async function ensureProviderPayoutsForBooking(
   tx: Prisma.TransactionClient,
-  bookingId: string
+  bookingId: string,
+  override?: { commissionAmount?: number; netPayoutAmount?: number }
 ) {
   const booking = await tx.booking.findUnique({
     where: { id: bookingId },
@@ -118,9 +120,26 @@ export async function ensureProviderPayoutsForBooking(
     return null
   }
 
-  const commissionAmount = round2(grossAmount * 0.1)
+  const adjustment =
+    override?.commissionAmount === undefined
+      ? await tx.commissionAdjustment.findUnique({
+          where: { bookingId },
+          select: { adjustedCommission: true, isActive: true },
+        })
+      : null
+
+  const rawCommission =
+    override?.commissionAmount !== undefined
+      ? override.commissionAmount
+      : adjustment?.isActive
+        ? Number(adjustment.adjustedCommission)
+        : grossAmount * 0.1
+
+  const commissionAmount = round2(Math.max(0, rawCommission))
   const tdsAmount = round2(grossAmount * 0.01)
-  const netPayoutAmount = round2(Math.max(0, grossAmount - commissionAmount - tdsAmount))
+  const netPayoutAmount = round2(
+    Math.max(0, override?.netPayoutAmount ?? grossAmount - commissionAmount - tdsAmount)
+  )
 
   const departureStart = booking.customDate ?? booking.availableDate.startDate
   const eligibleAt = new Date(

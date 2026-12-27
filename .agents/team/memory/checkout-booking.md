@@ -11,3 +11,12 @@
 
 ## Work Log
 - **2026-12-11:** Completed modular checkout redesign and live browser verification (`1440x900` & `390x844`).
+- **2026-12-27:** Implemented Booking Recovery, Balance Settlement & Checkout Trust upgrades:
+  - **Files Touched:**
+    - `src/components/bookings/BookingActionsClient.tsx`: Extracted shared `processRazorpayPayment("INITIAL" | "BALANCE")` helper, added `"Complete Payment"` retry button for `PENDING` bookings (both `bookings` and `confirmation` variants), and rendered `balanceDueDate` countdown (`"Due by <date> · X days left"` / `"Due today"` / `"Overdue"`) beside `"Pay Remaining Balance"`.
+    - `src/app/bookings/[id]/confirmation/page.tsx`: Rendered `BookingActionsClient` for `PENDING` bookings in addition to `CONFIRMED`/`COMPLETED` so users can retry payment directly from confirmation.
+    - `src/app/bookings/[id]/voucher/page.tsx`: Added `"Pay Remaining Balance"` link to `/bookings/${booking.id}/confirmation` (with `print:hidden`) when `balanceDue > 0 && booking.status === "CONFIRMED"`.
+    - `src/components/checkout/PaymentPlanSection.tsx` & `src/app/(main)/packages/[slug]/book/BookingPageContent.tsx`: Passed `walletBalance` and `applyWallet` to `PaymentPlanSection` so `"Pay In Full"` preview total subtracts the eligible full-fare wallet offset when `planType === "lock999"` and wallet is toggled on.
+    - `src/components/checkout/PriceSummarySidebar.tsx`: Added `"Free 100% cancellation up to 7 days before departure"` trust badge above both desktop and mobile CTAs.
+  - **Verification Run:** `npx tsc --noEmit` (passed, exit code 0).
+  - **Known Issues / Next Notes:** None.

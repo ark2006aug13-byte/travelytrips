@@ -126,6 +126,8 @@ export default function BookingActionsClient({
   const [disputes, setDisputes] = useState<BookingDisputeSummary[]>(initialDisputes)
   const [payingBalance, setPayingBalance] = useState(false)
   const [balanceSuccess, setBalanceSuccess] = useState(false)
+  const [payingInitial, setPayingInitial] = useState(false)
+  const [initialSuccess, setInitialSuccess] = useState(false)
   const [actionError, setActionError] = useState("")
 
   const [disputeOpen, setDisputeOpen] = useState(false)
@@ -144,23 +146,66 @@ export default function BookingActionsClient({
     booking.balanceDue > 0 &&
     !balanceSuccess
 
-  const handlePayBalance = async () => {
+  const [nowMs] = useState(() => Date.now())
+
+  const formatBalanceDueLabel = (dueDateIso: string | null) => {
+    if (!dueDateIso) return null
+    const dueDate = new Date(dueDateIso)
+    if (Number.isNaN(dueDate.getTime())) return null
+
+    const formatted = dueDate.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+    const msPerDay = 24 * 60 * 60 * 1000
+    const daysLeft = Math.ceil((dueDate.getTime() - nowMs) / msPerDay)
+
+    if (daysLeft < 0) {
+      return {
+        text: `Due by ${formatted} · Overdue`,
+        isOverdue: true,
+      }
+    }
+    if (daysLeft === 0) {
+      return {
+        text: `Due by ${formatted} · Due today`,
+        isOverdue: true,
+      }
+    }
+    return {
+      text: `Due by ${formatted} · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left`,
+      isOverdue: false,
+    }
+  }
+
+  const balanceDueInfo = formatBalanceDueLabel(booking.balanceDueDate)
+
+  const processRazorpayPayment = async (paymentStage: "INITIAL" | "BALANCE") => {
+    const isBalance = paymentStage === "BALANCE"
+    const setLoading = isBalance ? setPayingBalance : setPayingInitial
     setActionError("")
-    setPayingBalance(true)
+    setLoading(true)
+
     try {
       const orderRes = await fetch("/api/payments/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           bookingId: booking.id,
-          paymentStage: "BALANCE",
+          paymentStage,
         }),
       })
 
       const orderData = await orderRes.json().catch(() => ({}))
       if (!orderRes.ok) {
-        setActionError(orderData.error || "Failed to initialize balance payment.")
-        setPayingBalance(false)
+        setActionError(
+          orderData.error ||
+            (isBalance
+              ? "Failed to initialize balance payment."
+              : "Failed to initialize payment.")
+        )
+        setLoading(false)
         return
       }
 
@@ -171,17 +216,21 @@ export default function BookingActionsClient({
           body: JSON.stringify({
             bookingId: booking.id,
             isZeroAmount: true,
-            paymentStage: "BALANCE",
+            paymentStage,
           }),
         })
         if (!verifyRes.ok) {
           const vErr = await verifyRes.json().catch(() => ({}))
-          setActionError(vErr.error || "Balance verification failed.")
-          setPayingBalance(false)
+          setActionError(vErr.error || "Payment verification failed.")
+          setLoading(false)
           return
         }
-        setBalanceSuccess(true)
-        setPayingBalance(false)
+        if (isBalance) {
+          setBalanceSuccess(true)
+        } else {
+          setInitialSuccess(true)
+        }
+        setLoading(false)
         router.refresh()
         return
       }
@@ -190,7 +239,7 @@ export default function BookingActionsClient({
       const RazorpayCtor = (window as WindowWithRazorpay).Razorpay
       if (!loaded || !RazorpayCtor) {
         setActionError("Razorpay checkout failed to load. Please retry.")
-        setPayingBalance(false)
+        setLoading(false)
         return
       }
 
@@ -202,7 +251,9 @@ export default function BookingActionsClient({
         amount: orderData.amount,
         currency: orderData.currency || "INR",
         name: "Travelytrips",
-        description: `${booking.packageTitle} (Remaining Balance)`,
+        description: isBalance
+          ? `${booking.packageTitle} (Remaining Balance)`
+          : booking.packageTitle,
         order_id: orderData.orderId,
         prefill: {
           name: user?.name ?? undefined,
@@ -215,7 +266,7 @@ export default function BookingActionsClient({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               bookingId: booking.id,
-              paymentStage: "BALANCE",
+              paymentStage,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
@@ -223,25 +274,32 @@ export default function BookingActionsClient({
             }),
           })
           if (verifyRes.ok) {
-            setBalanceSuccess(true)
+            if (isBalance) {
+              setBalanceSuccess(true)
+            } else {
+              setInitialSuccess(true)
+            }
             router.refresh()
           } else {
             const vErr = await verifyRes.json().catch(() => ({}))
             setActionError(vErr.error || "Payment verification failed. Contact support.")
           }
-          setPayingBalance(false)
+          setLoading(false)
         },
         modal: {
-          ondismiss: () => setPayingBalance(false),
+          ondismiss: () => setLoading(false),
         },
       })
 
       rzp.open()
     } catch {
-      setActionError("Network error while processing balance payment.")
-      setPayingBalance(false)
+      setActionError("Network error while processing payment.")
+      setLoading(false)
     }
   }
+
+  const handlePayBalance = () => processRazorpayPayment("BALANCE")
+  const handleCompletePayment = () => processRazorpayPayment("INITIAL")
 
   const handleSubmitDispute = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -388,21 +446,34 @@ export default function BookingActionsClient({
           </Link>
 
           {showBalanceButton && (
-            <button
-              type="button"
-              disabled={payingBalance}
-              onClick={handlePayBalance}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
-            >
-              {payingBalance ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <CreditCard className="w-3.5 h-3.5" />
+            <div className="inline-flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={payingBalance}
+                onClick={handlePayBalance}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                {payingBalance ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <CreditCard className="w-3.5 h-3.5" />
+                )}
+                <span>
+                  Pay Remaining Balance (₹{booking.balanceDue.toLocaleString("en-IN")})
+                </span>
+              </button>
+              {balanceDueInfo && (
+                <span
+                  className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${
+                    balanceDueInfo.isOverdue
+                      ? "bg-[var(--danger-soft)] text-[var(--danger)] border-[color:var(--danger-border)]"
+                      : "bg-[var(--warning-soft)] text-[var(--warning)] border-[color:var(--warning-border)]"
+                  }`}
+                >
+                  {balanceDueInfo.text}
+                </span>
               )}
-              <span>
-                Pay Remaining Balance (₹{booking.balanceDue.toLocaleString("en-IN")})
-              </span>
-            </button>
+            </div>
           )}
 
           {variant === "bookings" && (
@@ -432,22 +503,45 @@ export default function BookingActionsClient({
         </div>
       )}
 
-      {booking.status === "PENDING" && variant === "bookings" && (
-        <div className="flex items-center justify-between gap-2">
+      {booking.status === "PENDING" && !initialSuccess && (
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <p className="text-[var(--text-muted)] text-xs">
             Awaiting payment confirmation.
           </p>
-          <button
-            type="button"
-            onClick={() => setCancelConfirmOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--text-secondary)] hover:text-[var(--danger)] cursor-pointer"
-          >
-            Cancel Pending
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={payingInitial}
+              onClick={handleCompletePayment}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              {payingInitial ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <CreditCard className="w-3.5 h-3.5" />
+              )}
+              <span>Complete Payment</span>
+            </button>
+            {variant === "bookings" && (
+              <button
+                type="button"
+                onClick={() => setCancelConfirmOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--text-secondary)] hover:text-[var(--danger)] cursor-pointer"
+              >
+                Cancel Pending
+              </button>
+            )}
+          </div>
         </div>
       )}
 
       {/* Feedback Banners */}
+      {initialSuccess && (
+        <div className="p-3 rounded-xl bg-[var(--success-soft)] border border-[color:var(--success-border)] text-xs text-[var(--success)] font-medium flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>Payment confirmed! Your booking is now confirmed.</span>
+        </div>
+      )}
       {balanceSuccess && (
         <div className="p-3 rounded-xl bg-[var(--success-soft)] border border-[color:var(--success-border)] text-xs text-[var(--success)] font-medium flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
