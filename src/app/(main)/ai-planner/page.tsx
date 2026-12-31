@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState, useRef, useEffect } from "react"
-import { Sparkles, Compass, ShieldCheck, Zap, ArrowRight, MapPin } from "lucide-react"
+import { Sparkles, ArrowRight, MapPin } from "lucide-react"
+import TravelHeader from "@/components/ui/TravelHeader"
 import AiPlannerForm, { type AiPlannerTriggerRequest } from "@/components/AiPlannerForm"
 
 export default function AiPlannerPage() {
@@ -31,54 +32,21 @@ export default function AiPlannerPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans py-6 sm:py-10 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-[1200px] mx-auto space-y-6 sm:space-y-8">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans py-4 sm:py-6 px-3 sm:px-6 lg:px-12">
+      <div className="max-w-[1200px] mx-auto space-y-4">
         
-        {/* Header Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-10 shadow-xl border border-blue-900/40">
-          <div className="relative z-10 max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Travelytrips Intelligent Concierge</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black font-heading tracking-tight leading-tight">
-              AI Trip Planner.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300">
-                Customized for you.
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-              Tell our AI where you want to wander, your target days, and preferred travel vibe. We will design an instant custom itinerary with verified stays, transfers, and local hidden gems.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
-              <div className="flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
-                <span>Instant Itineraries</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Zero Hidden Costs</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Local Expert Grounding</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <TravelHeader title="AI Trip Planner" photo="1476514525535-07fb3b4ae5f1"
+          caption="Choose a destination, trip length and travel style to build a day-by-day itinerary." />
 
         {/* Unified AI Planner Form Card */}
         <div
           ref={formCardRef}
-          className="rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl"
+          className="relative sm:mx-6 sm:-mt-7 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-7 shadow-md"
         >
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3 mb-5">
-            <h2 className="text-lg sm:text-xl font-black font-heading tracking-tight flex items-center gap-2">
+            <h2 className="text-lg sm:text-xl font-black font-sans tracking-tight flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>Configure Your Adventure</span>
+              <span>Plan your trip</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Select your parameters below to generate a tailored day-by-day travel plan.

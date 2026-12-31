@@ -41,8 +41,8 @@ export default function OffersPromotionsSection({
   onToggleWallet,
 }: OffersPromotionsSectionProps) {
   return (
-    <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-4">
-      <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-heading flex items-center gap-2">
+    <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-4">
+      <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-sans flex items-center gap-2">
         <Tag className="w-4 h-4 text-[var(--accent)]" />
         <span>Offers &amp; Promotions</span>
       </h3>

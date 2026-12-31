@@ -99,7 +99,7 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
   return (
     <article
       className={cn(
-        "group bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md overflow-hidden flex flex-col justify-between transition-shadow duration-200",
+        "group bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md overflow-hidden flex flex-col justify-between transition-shadow duration-200",
         isCompared && "ring-2 ring-blue-600/80 border-blue-200 dark:border-blue-800",
         className
       )}
@@ -128,7 +128,7 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
         </Link>
 
         {/* Top-Left Duration Pill */}
-        <span className="pointer-events-none absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-white text-[10px] font-semibold px-2 py-0.5 rounded-full max-w-[70%] truncate">
+        <span className="pointer-events-none absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full max-w-[70%] truncate">
           ⚡ {durationLabel}
         </span>
 
@@ -171,7 +171,7 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
                 : "Add to compare"
           }
           className={cn(
-            "absolute bottom-2 left-2 z-10 text-[9px] font-medium px-2 py-0.5 rounded-full backdrop-blur-md transition active:scale-95 cursor-pointer",
+            "absolute bottom-2 left-2 z-10 text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full backdrop-blur-md transition active:scale-95 cursor-pointer",
             isCompared
               ? "bg-blue-600 text-white font-semibold shadow-sm"
               : "bg-black/55 hover:bg-black/75 text-white",
@@ -183,13 +183,13 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
       </div>
 
       {/* Card Body */}
-      <div className="p-2.5 flex-1 flex flex-col justify-between">
+      <div className="p-2.5 md:p-4 flex-1 flex flex-col justify-between">
         <Link href={packageHref} className="block min-w-0">
-          <h3 className="text-xs font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 min-h-[2.1rem] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          <h3 className="text-[13px] sm:text-lg font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 min-h-[2.1rem] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             {normalizedTitle}
           </h3>
 
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+          <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
             {highlight}
           </p>
 
@@ -198,7 +198,7 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
           </div>
 
           {socialProof.isNewLaunch ? (
-            <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/60 px-1.5 py-0.5 rounded-md mt-1.5 w-fit">
+            <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/60 px-1.5 py-0.5 rounded-md mt-1.5 w-fit">
               {socialProof.badgeText}
             </div>
           ) : (
@@ -216,22 +216,22 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
         <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800">
           <Link href={packageHref} className="block">
             <div className="flex items-baseline gap-1.5 flex-wrap">
-              <span className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              <span className="text-base sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                 ₹{pricing.price.toLocaleString("en-IN")}
               </span>
               {pricing.originalPrice > pricing.price && (
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 line-through">
+                <span className="text-[10px] sm:text-xs text-slate-400 dark:text-slate-500 line-through">
                   ₹{pricing.originalPrice.toLocaleString("en-IN")}
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">
                 {pricing.perDayText}
               </span>
               {pricing.discountPercent > 0 && (
-                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="text-[10px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   {pricing.discountPercent}% OFF
                 </span>
               )}
@@ -242,7 +242,7 @@ export function PackageGridCard<T extends CatalogPackage = CatalogPackage>({
             type="button"
             onClick={handleLockPriceClick}
             aria-label={`Lock price at ₹999 for ${normalizedTitle}`}
-            className="mt-1.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-100 dark:border-blue-900 px-2 py-0.5 rounded-md w-fit cursor-pointer transition active:scale-95"
+            className="mt-2 w-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 px-2 py-2 rounded-full cursor-pointer transition active:scale-95"
           >
             Lock @ ₹999 ⓘ
           </button>

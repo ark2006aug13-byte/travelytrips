@@ -1,12 +1,13 @@
 "use client"
 
 import { useCart } from "@/context/CartWishlistContext"
+import TravelHeader from "@/components/ui/TravelHeader"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { useEffect } from "react"
-import { ShoppingBag, ArrowRight, Trash2, Calendar, ShieldCheck, ArrowLeft } from "lucide-react"
+import { ShoppingBag, ArrowRight, Trash2, Calendar, ShieldCheck } from "lucide-react"
 
 export default function CartPage() {
   const { status } = useSession()
@@ -45,26 +46,20 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <div className="min-h-screen bg-[var(--bg)] pt-4 pb-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="mb-10 flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-extrabold text-[var(--text)] font-heading">Your Booking Cart</h1>
-            <p className="text-[var(--text-secondary)] text-sm mt-1">Review your planned packages and finalize bookings.</p>
-          </div>
-          <Link
-            href="/packages"
-            className="inline-flex items-center gap-2 text-sm text-[var(--accent)] hover:text-[var(--accent-hover)] font-bold transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Continue Browsing
-          </Link>
+        <div className="mb-5">
+          <TravelHeader title="Your booking cart" caption="Review your trips and traveller details before checkout." photo="1613395877344-13d4a8e0d49e">
+            <Link href="/packages" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
+              Explore packages <ArrowRight size={16} />
+            </Link>
+          </TravelHeader>
         </div>
 
         {cart.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             
             {/* Cart Items List */}
             <div className="lg:col-span-2 space-y-6">
@@ -87,7 +82,7 @@ export default function CartPage() {
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start gap-4">
-                          <h3 className="text-lg font-bold text-[var(--text)] font-heading leading-snug group-hover:text-[var(--accent)] transition-colors">
+                          <h3 className="text-lg font-bold text-[var(--text)] font-sans leading-snug group-hover:text-[var(--accent)] transition-colors">
                             <Link href={`/packages/${item.slug}`}>
                               {item.title}
                             </Link>
@@ -95,7 +90,7 @@ export default function CartPage() {
                           
                           <button
                             onClick={() => removeFromCart(item.id)}
-                            className="p-2 rounded-xl text-[var(--text-muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
+                            className="p-2 rounded-xl text-[var(--text-muted)] hover:text-blue-600 hover:bg-blue-500/10 transition-colors cursor-pointer"
                             title="Remove item"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -120,14 +115,14 @@ export default function CartPage() {
                           <button
                             disabled={item.travelers <= 1}
                             onClick={() => updateCartTravelers(item.id, item.travelers - 1)}
-                            className="w-7 h-7 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed select-none cursor-pointer"
+                            className="w-10 h-10 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed select-none cursor-pointer"
                           >
                             -
                           </button>
                           <span className="w-6 text-center text-xs font-bold text-[var(--text)]">{item.travelers}</span>
                           <button
                             onClick={() => updateCartTravelers(item.id, item.travelers + 1)}
-                            className="w-7 h-7 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs hover:bg-white transition-colors select-none cursor-pointer"
+                            className="w-10 h-10 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs hover:bg-white transition-colors select-none cursor-pointer"
                           >
                             +
                           </button>
@@ -161,7 +156,7 @@ export default function CartPage() {
             {/* Cart Summary Panel */}
             <div className="lg:col-span-1">
               <div className="p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)] space-y-6 sticky top-28">
-                <h3 className="text-lg font-bold text-[var(--text)] font-heading border-b border-[var(--border)] pb-3">Cart Summary</h3>
+                <h3 className="text-lg font-bold text-[var(--text)] font-sans border-b border-[var(--border)] pb-3">Cart Summary</h3>
 
                 {/* Calculations details */}
                 <div className="space-y-3.5 text-sm">
@@ -213,11 +208,11 @@ export default function CartPage() {
           </div>
         ) : (
           /* Empty Cart State */
-          <div className="max-w-md mx-auto text-center py-20 px-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+          <div className="mx-auto text-center py-9 px-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
             <div className="w-16 h-16 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mx-auto mb-6">
               <ShoppingBag className="w-8 h-8" />
             </div>
-            <h2 className="text-xl font-bold text-[var(--text)] font-heading">Your cart is empty</h2>
+            <h2 className="text-xl font-bold text-[var(--text)] font-sans">Your cart is empty</h2>
             <p className="text-[var(--text-secondary)] text-sm mt-2 max-w-xs mx-auto">
               Start planning your next adventure! Browse our handpicked, premium packages.
             </p>

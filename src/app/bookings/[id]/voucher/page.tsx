@@ -115,10 +115,10 @@ export default async function BookingVoucherPage({
   )
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24 pb-16 px-4 sm:px-6 print:pt-4 print:bg-white">
+    <div className="min-h-screen bg-[var(--bg)] pt-4 sm:pt-7 pb-10 px-3 sm:px-6 print:pt-4 print:bg-white">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Top Action Bar (hidden on print) */}
-        <div className="flex items-center justify-between gap-4 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           <Link
             href={isProviderOwner ? "/provider/bookings" : "/bookings"}
             className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors"
@@ -132,7 +132,7 @@ export default async function BookingVoucherPage({
         {/* Printable Voucher Sheet */}
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden print:border-slate-300 print:rounded-none">
           {/* Brand Header */}
-          <div className="p-6 sm:p-8 bg-slate-900 text-white flex flex-wrap items-start justify-between gap-4">
+          <div className="p-5 sm:p-8 bg-linear-to-br from-blue-700 to-slate-950 print:bg-none print:bg-slate-900 text-white flex flex-wrap items-start justify-between gap-4">
             <div>
               <p
                 className={`text-xs font-bold uppercase tracking-widest ${
@@ -143,16 +143,16 @@ export default async function BookingVoucherPage({
                   ? "Travelytrips Verified E-Ticket & Receipt"
                   : `Booking Summary (${booking.status})`}
               </p>
-              <h1 className="text-2xl font-extrabold font-heading mt-1">
+              <h1 className="text-2xl font-extrabold font-sans mt-1">
                 {booking.package.title}
               </h1>
-              <p className="text-xs text-slate-300 mt-1 flex items-center gap-1.5">
+              <p className="text-xs text-blue-50 mt-1 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-emerald-400" />
                 {booking.package.destination}, {booking.package.country} ·{" "}
                 {booking.package.durationDays} Days
               </p>
             </div>
-            <div className="text-left sm:text-right">
+            <div className="text-left sm:text-right min-w-0 wrap-anywhere">
               {isVerifiedTicket ? (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default async function BookingVoucherPage({
                   {booking.status}
                 </span>
               )}
-              <p className="text-xs text-slate-300 font-sans tabular-nums mt-2">Ref: {booking.id}</p>
+              <p className="text-xs text-blue-50 font-sans tabular-nums mt-2">Ref: {booking.id}</p>
               <p className="text-[11px] text-slate-400 mt-0.5">
                 Issued {formatDate(booking.createdAt)}
               </p>
@@ -182,7 +182,7 @@ export default async function BookingVoucherPage({
             </div>
           )}
 
-          <div className="p-6 sm:p-8 space-y-6">
+          <div className="p-4 sm:p-8 space-y-6">
             {/* Key Trip Schedule */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
@@ -219,7 +219,7 @@ export default async function BookingVoucherPage({
 
             {/* Lead Traveler & Manifest */}
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-[var(--text)] font-heading uppercase tracking-wider">
+              <h2 className="text-sm font-bold text-[var(--text)] font-sans uppercase tracking-wider">
                 Travelers Manifest
               </h2>
               <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-2">
@@ -232,7 +232,7 @@ export default async function BookingVoucherPage({
 
               {booking.bookingTravelers.length > 0 ? (
                 <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-xs tabular-nums">
                     <thead className="bg-[var(--surface-2)] border-b border-[var(--border)] text-[var(--text-muted)]">
                       <tr>
                         <th className="py-2.5 px-3">#</th>
@@ -269,12 +269,12 @@ export default async function BookingVoucherPage({
 
             {/* Payment, GST & Balance Summary */}
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-[var(--text)] font-heading uppercase tracking-wider flex items-center gap-2">
+              <h2 className="text-sm font-bold text-[var(--text)] font-sans uppercase tracking-wider flex items-center gap-2">
                 <Receipt className="w-4 h-4 text-[var(--accent)]" />
                 <span>Payment &amp; Tax Summary</span>
               </h2>
               <div className="p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] space-y-2 text-xs">
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-3">
                   <span className="text-[var(--text-secondary)]">
                     Base Package Fare ({booking.travelers} ×{" "}
                     {formatPrice(booking.package.pricePerPerson)})
@@ -282,59 +282,59 @@ export default async function BookingVoucherPage({
                   <span className="text-[var(--text)]">{formatPrice(baseFare)}</span>
                 </div>
                 {fullPaySavings > 0 && (
-                  <div className="flex justify-between text-[var(--success)]">
+                  <div className="flex justify-between gap-3 text-[var(--success)]">
                     <span>Full Payment Savings</span>
                     <span>-{formatPrice(fullPaySavings)}</span>
                   </div>
                 )}
                 {couponDiscount > 0 && (
-                  <div className="flex justify-between text-[var(--success)]">
+                  <div className="flex justify-between gap-3 text-[var(--success)]">
                     <span>Coupon Discount Applied</span>
                     <span>-{formatPrice(couponDiscount)}</span>
                   </div>
                 )}
                 {bankOfferDiscount > 0 && (
-                  <div className="flex justify-between text-[var(--success)]">
+                  <div className="flex justify-between gap-3 text-[var(--success)]">
                     <span>Bank Offer Discount</span>
                     <span>-{formatPrice(bankOfferDiscount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between">
+                <div className="flex justify-between gap-3">
                   <span className="text-[var(--text-muted)]">Platform Fee (2%)</span>
                   <span className="text-[var(--text-secondary)]">{formatPrice(platformFee)}</span>
                 </div>
                 {gstAmount > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-[var(--text-muted)]">GST (5%)</span>
                     <span className="text-[var(--text-secondary)]">{formatPrice(gstAmount)}</span>
                   </div>
                 )}
                 {tcsAmount > 0 && (
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-3">
                     <span className="text-[var(--text-muted)]">TCS (5%)</span>
                     <span className="text-[var(--text-secondary)]">{formatPrice(tcsAmount)}</span>
                   </div>
                 )}
                 {walletApplied > 0 && (
-                  <div className="flex justify-between text-[var(--success)]">
+                  <div className="flex justify-between gap-3 text-[var(--success)]">
                     <span>Travelytrips Wallet Applied</span>
                     <span>-{formatPrice(walletApplied)}</span>
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[var(--border)] flex justify-between font-semibold">
+                <div className="pt-2 border-t border-[var(--border)] flex justify-between gap-3 font-semibold">
                   <span className="text-[var(--text)]">Net Booking Total</span>
                   <span className="text-[var(--text)]">{formatPrice(totalAmount)}</span>
                 </div>
 
-                <div className="pt-2 border-t border-[var(--border)] flex justify-between text-sm font-bold">
+                <div className="pt-2 border-t border-[var(--border)] flex justify-between gap-3 text-sm font-bold">
                   <span className="text-[var(--text)]">Total Paid Online</span>
                   <span className="text-[var(--success)]">{formatPrice(paidAmount)}</span>
                 </div>
 
                 {balanceDue > 0 && (
                   <div className="space-y-2.5">
-                    <div className="flex justify-between text-sm font-bold text-[var(--warning)]">
+                    <div className="flex justify-between gap-3 text-sm font-bold text-[var(--warning)]">
                       <span>
                         Remaining Balance Due
                         {booking.balanceDueDate
@@ -365,7 +365,7 @@ export default async function BookingVoucherPage({
                     {booking.payments.map((p) => (
                       <div
                         key={p.id}
-                        className="flex justify-between text-[11px] text-[var(--text-secondary)] font-sans tabular-nums"
+                        className="flex justify-between gap-3 text-[11px] text-[var(--text-secondary)] font-sans tabular-nums"
                       >
                         <span>
                           {p.gateway} · {p.gatewayPaymentId || p.gatewayOrderId || p.id}
@@ -384,7 +384,7 @@ export default async function BookingVoucherPage({
                 <Building2 className="w-4 h-4 text-[var(--accent)]" />
                 <span>Direct Operator &amp; Emergency Contact</span>
               </div>
-              <p className="text-sm font-bold text-[var(--text)] font-heading">
+              <p className="text-sm font-bold text-[var(--text)] font-sans">
                 {booking.package.provider.businessName}
                 {booking.package.provider.baseCity
                   ? ` (${booking.package.provider.baseCity})`

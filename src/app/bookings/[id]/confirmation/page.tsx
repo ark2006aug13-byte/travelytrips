@@ -82,7 +82,7 @@ export default async function ConfirmationPage({
                 <Check className="w-10 h-10 text-[var(--accent)]" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-[var(--text)] font-heading mb-2">
+                <h1 className="text-3xl font-bold text-[var(--text)] font-sans mb-2">
                   Booking Confirmed!
                 </h1>
                 <p className="text-[var(--text-secondary)]">
@@ -96,7 +96,7 @@ export default async function ConfirmationPage({
                 <AlertCircle className="w-10 h-10 text-amber-500" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-[var(--text)] font-heading mb-2">
+                <h1 className="text-3xl font-bold text-[var(--text)] font-sans mb-2">
                   Booking Pending
                 </h1>
                 <p className="text-[var(--text-secondary)]">
@@ -110,7 +110,7 @@ export default async function ConfirmationPage({
                 <XCircle className="w-10 h-10 text-red-500" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-[var(--text)] font-heading mb-2">
+                <h1 className="text-3xl font-bold text-[var(--text)] font-sans mb-2">
                   Booking {booking.status === "CANCELLED" ? "Cancelled" : "Rejected"}
                 </h1>
                 <p className="text-[var(--text-secondary)]">
@@ -136,7 +136,7 @@ export default async function ConfirmationPage({
               />
             )}
             <div>
-              <h2 className="text-[var(--text)] font-semibold font-heading">
+              <h2 className="text-[var(--text)] font-semibold font-sans">
                 {booking.package.title}
               </h2>
               <div className="flex items-center gap-1 text-[var(--text-secondary)] text-xs mt-1">
@@ -235,7 +235,7 @@ export default async function ConfirmationPage({
           {isConfirmedOrCompleted && (
             <Link
               href={`/bookings/${booking.id}/voucher`}
-              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl border border-[color:var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold transition-colors hover:opacity-90"
+              className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full border border-[color:var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] font-semibold transition-colors hover:opacity-90"
             >
               <FileText className="w-4 h-4" />
               View E-Ticket &amp; Receipt
@@ -243,14 +243,14 @@ export default async function ConfirmationPage({
           )}
           <Link
             href="/bookings"
-            className="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-semibold transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-semibold transition-colors"
           >
             View My Bookings
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/packages"
-            className="flex items-center justify-center w-full py-3.5 rounded-2xl border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors text-sm"
+            className="flex items-center justify-center w-full py-3.5 rounded-full border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors text-sm"
           >
             Explore More Packages
           </Link>

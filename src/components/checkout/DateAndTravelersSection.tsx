@@ -37,9 +37,9 @@ export default function DateAndTravelersSection({
   return (
     <div className="space-y-5">
       {/* Travel Date Selection */}
-      <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-4">
+      <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-heading flex items-center gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-sans flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[var(--accent)]" />
             <span>Select Travel Date</span>
           </h3>
@@ -138,10 +138,10 @@ export default function DateAndTravelersSection({
       </section>
 
       {/* Number of Travelers */}
-      <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+      <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)]">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-heading flex items-center gap-2">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-sans flex items-center gap-2">
               <Users className="w-4 h-4 text-[var(--accent)]" />
               <span>Number of Travelers</span>
             </h3>

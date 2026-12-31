@@ -110,8 +110,7 @@ export default async function AdminProvidersPage({
 
   return (
     <div className="space-y-8">
-      <div className="h-5"></div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-[var(--text)] font-heading">Providers</h1>
           <p className="text-[var(--text-secondary)] mt-1 font-sans">
@@ -120,14 +119,14 @@ export default async function AdminProvidersPage({
         </div>
 
         <form method="GET" action="/admin/providers" className="flex items-center gap-2">
-          <div className="relative">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="q"
               defaultValue={q}
               placeholder="Search providers..."
-              className="pl-9 pr-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] font-sans w-56 sm:w-64"
+              className="pl-9 pr-4 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] font-sans w-full lg:w-64"
             />
           </div>
           <button

@@ -2,7 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
-import { Heart, Info, Star } from "lucide-react"
+import { Heart, LockKeyhole, MapPin, Star } from "lucide-react"
 import { useWishlist } from "@/context/CartWishlistContext"
 import { cn } from "@/lib/utils"
 
@@ -35,11 +35,6 @@ function formatReviewCount(count: number): string {
   return String(count)
 }
 
-/**
- * Reusable mobile-first Rule-of-3 PackageCard component.
- * Displays 1 badge + heart wishlist toggle on media, 2-line title + 1-line highlights,
- * rating, clean discount pricing, and clickable "Lock @ ₹999" modal trigger.
- */
 export function PackageCard({
   id,
   title,
@@ -52,7 +47,7 @@ export function PackageCard({
   durationLabel,
   subtitle,
   badge,
-  rating = 4.8,
+  rating,
   reviewsCount,
   variant = "grid",
   className,
@@ -62,10 +57,10 @@ export function PackageCard({
 
   const computedDurationLabel =
     durationLabel || `${durationDays}D / ${Math.max(1, durationDays - 1)}N`
-  const displayBadge = badge || `⚡ ${computedDurationLabel}`
+  const displayBadge = badge || computedDurationLabel
   const displaySubtitle = subtitle
     ? `${destination} • ${subtitle}`
-    : `${destination} • ${computedDurationLabel}`
+    : badge ? `${destination} • ${computedDurationLabel}` : destination
 
   const numericPrice = Number(price) || 0
   const numericOriginal = originalPrice ? Number(originalPrice) : 0
@@ -108,27 +103,23 @@ export function PackageCard({
   }
 
   return (
-    <Link
-      href={`/packages/${slug}`}
+    <article
       className={cn(
+        "group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900",
         variant === "carousel"
-          ? "w-[calc(50%-6px)] min-w-[165px] shrink-0 snap-start rounded-2xl"
-          : "w-full rounded-[20px]",
-        "group border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md bg-white dark:bg-slate-900 overflow-hidden transition-all duration-300 flex flex-col justify-between",
+          ? "w-[calc(50%-6px)] min-w-[165px] shrink-0 snap-start"
+          : "min-w-0 w-full",
         className
       )}
     >
-      {/* Media Header */}
-      <div
-        className={cn(
-          "relative w-full overflow-hidden bg-slate-100 dark:bg-slate-800",
-          variant === "carousel" ? "aspect-[4/3]" : "aspect-[16/10]"
-        )}
-      >
+      <div className={cn(
+        "relative w-full overflow-hidden bg-slate-100 dark:bg-slate-800",
+        variant === "carousel" ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/10]"
+      )}>
         {/* eslint-disable-next-line @next/next/no-img-element -- Package images from DB/API can come from varied external hosts and rely on onError fallback */}
         <img
           src={image || FALLBACK_IMAGE}
-          alt={title}
+          alt=""
           loading="lazy"
           decoding="async"
           onError={(e) => {
@@ -136,147 +127,80 @@ export function PackageCard({
               e.currentTarget.src = FALLBACK_IMAGE
             }
           }}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover motion-safe:group-hover:scale-105 transition-transform duration-500"
         />
 
-        {/* Single Floating Top-Left Badge */}
-        <span
-          className={cn(
-            "absolute bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold rounded-full z-10 max-w-[70%] truncate",
-            variant === "carousel" ? "top-2 left-2 px-2 py-0.5" : "top-3 left-3 px-2.5 py-1"
-          )}
-        >
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-transparent to-slate-950/10" />
+        <span className="absolute top-2.5 left-2 max-w-[calc(100%-3.5rem)] truncate rounded-full bg-slate-950/75 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm sm:top-3 sm:left-3">
           {displayBadge}
         </span>
-
-        {/* Floating Top-Right Wishlist Heart Toggle */}
         <button
           type="button"
           onClick={handleToggleWishlist}
-          aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
+          aria-label={`${isSaved ? "Remove from wishlist" : "Add to wishlist"} — ${title}`}
           aria-pressed={isSaved}
           className={cn(
-            "absolute bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-full text-slate-700 dark:text-slate-200 active:scale-90 transition z-10 cursor-pointer shadow-xs",
-            variant === "carousel" ? "top-2 right-2 p-1.5" : "top-2.5 right-2.5 p-2",
-            isSaved && "bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 ring-2 ring-blue-600/20"
+            "absolute right-1.5 top-1.5 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-white/95 shadow-sm transition active:scale-95 sm:top-2 sm:right-2 sm:size-10",
+            isSaved ? "text-blue-600" : "text-slate-900 hover:text-blue-600"
           )}
         >
-          <Heart
-            className={cn(
-              "transition-transform duration-200",
-              variant === "carousel" ? "w-3.5 h-3.5" : "w-4 h-4",
-              isSaved ? "fill-blue-600 text-blue-600 dark:fill-blue-400 dark:text-blue-400 scale-110" : "scale-100"
-            )}
-          />
+          <Heart className={cn("size-[18px]", isSaved && "fill-current")} />
         </button>
       </div>
-
-      {/* Card Body & Footer */}
-      <div
-        className={cn(
-          "flex flex-col justify-between flex-1",
-          variant === "carousel" ? "p-2.5 sm:p-3.5" : "p-3.5 sm:p-4"
-        )}
-      >
+      <div className="flex flex-1 flex-col gap-2 p-3 sm:gap-3 sm:p-4">
         <div>
-          <h3
-            className={cn(
-              "font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors",
-              variant === "carousel" ? "text-xs sm:text-sm min-h-[2.1rem]" : "text-sm"
-            )}
-          >
-            {title}
+          <h3 className="text-sm font-bold leading-tight text-[var(--text)] transition-colors group-hover:text-blue-600 sm:text-lg dark:group-hover:text-blue-400">
+            <Link
+              href={`/packages/${slug}`}
+              className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-blue-500"
+            >
+              <span className="line-clamp-2">{title}</span>
+            </Link>
           </h3>
-          <p
-            className={cn(
-              "text-slate-500 dark:text-slate-400 truncate mt-0.5",
-              variant === "carousel" ? "text-[11px] sm:text-xs" : "text-xs"
-            )}
-          >
-            {displaySubtitle}
+          <p className="mt-1 flex items-center gap-1 text-[11px] text-[var(--text-secondary)] sm:text-sm">
+            <MapPin className="size-3.5 shrink-0 text-[var(--accent)]" />
+            <span className="truncate">{displaySubtitle}</span>
           </p>
         </div>
-
-        {/* Footer & Pricing */}
-        <div
-          className={cn(
-            "border-t border-slate-100 dark:border-slate-800",
-            variant === "carousel" ? "mt-1.5 pt-1.5" : "mt-3 pt-2.5"
+        <div className="mt-auto border-t border-[var(--border)] pt-2">
+          {typeof rating === "number" && rating > 0 && (
+            <div className="mb-1 flex items-center gap-1 text-xs font-semibold">
+              <Star className="size-3.5 fill-amber-400 text-amber-400" />
+              {rating.toFixed(1)}
+              {typeof reviewsCount === "number" && reviewsCount > 0 && (
+                <span className="font-normal text-[var(--text-secondary)]">
+                  ({formatReviewCount(reviewsCount)})
+                </span>
+              )}
+            </div>
           )}
-        >
-          <div
-            className={cn(
-              "flex items-center gap-1 text-slate-700 dark:text-slate-300 font-semibold",
-              variant === "carousel" ? "text-[11px]" : "text-xs mb-1"
-            )}
-          >
-            <Star
-              className={cn(
-                "fill-amber-400 text-amber-400 shrink-0",
-                variant === "carousel" ? "w-3 h-3" : "w-3.5 h-3.5"
-              )}
-            />
-            <span>{Number(rating || 4.8).toFixed(1)}</span>
-            {typeof reviewsCount === "number" && reviewsCount > 0 && (
-              <span className="text-slate-400 dark:text-slate-500 font-normal">
-                ({formatReviewCount(reviewsCount)})
-              </span>
-            )}
-          </div>
-
-          <div
-            className={cn(
-              "flex items-baseline flex-wrap",
-              variant === "carousel" ? "gap-x-1 gap-y-0.5 mt-1" : "gap-1.5"
-            )}
-          >
-            <span
-              className={cn(
-                "font-bold text-slate-900 dark:text-white tracking-tight",
-                variant === "carousel" ? "text-sm sm:text-base" : "text-base"
-              )}
-            >
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span className="text-base font-bold tracking-tight sm:text-xl">
               ₹{Math.round(numericPrice).toLocaleString("en-IN")}
             </span>
             {hasDiscount && (
               <>
-                <span
-                  className={cn(
-                    "text-slate-400 dark:text-slate-500 line-through shrink-0",
-                    variant === "carousel" ? "text-[10px] sm:text-[11px]" : "text-[11px]"
-                  )}
-                >
+                <s className="text-[11px] text-[var(--text-secondary)] sm:text-xs">
                   ₹{Math.round(numericOriginal).toLocaleString("en-IN")}
-                </span>
-                <span
-                  className={cn(
-                    "font-bold text-emerald-600 dark:text-emerald-400 shrink-0",
-                    variant === "carousel" ? "text-[10px] sm:text-[11px]" : "text-[11px]"
-                  )}
-                >
+                </s>
+                <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                   {discountPercent}% OFF
                 </span>
               </>
             )}
           </div>
-
           <button
             type="button"
             onClick={handleLockPriceClick}
             aria-label={`Lock price at ₹999 for ${title}`}
-            className={cn(
-              "inline-flex items-center gap-1 font-medium text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-full transition active:scale-95 cursor-pointer w-fit",
-              variant === "carousel"
-                ? "text-[10px] px-2 py-0.5 mt-1.5"
-                : "text-[11px] px-2.5 py-1 mt-2"
-            )}
+            className="relative z-10 mt-2 flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-blue-600 px-2 text-xs font-bold text-white transition hover:bg-blue-700 active:scale-95 sm:min-h-10 sm:text-sm"
           >
-            <span>Lock @ ₹999</span>
-            <Info className="w-3 h-3 shrink-0" />
+            <LockKeyhole className="size-3.5" />
+            Lock @ ₹999
           </button>
         </div>
       </div>
-    </Link>
+    </article>
   )
 }
 

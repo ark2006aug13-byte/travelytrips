@@ -34,7 +34,6 @@ export default async function EditPackagePage({
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div className="h-5"></div>
       <div>
         <Link href="/provider/packages"
           className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-secondary)] text-sm mb-4 transition-colors">

@@ -288,7 +288,7 @@ export function ProviderBusinessFields({
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div>
           <label className={labelClass}>Support Phone *</label>
           <input
@@ -494,7 +494,7 @@ export function ProviderKycFields({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div>
           <label className={labelClass}>PAN Number</label>
           <input
@@ -733,7 +733,6 @@ export default function ProviderSettingsClient({
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="h-5" />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -780,7 +779,7 @@ export default function ProviderSettingsClient({
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Section 1: Business Info & Capabilities */}
-        <section className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
+        <section className="p-4 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-[var(--border)]">
             <div className="p-2 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
               <Building2 className="w-4 h-4" />
@@ -804,7 +803,7 @@ export default function ProviderSettingsClient({
         </section>
 
         {/* Section 2: KYC & Tax Verification */}
-        <section className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
+        <section className="p-4 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-[var(--border)]">
             <div className="p-2 rounded-lg bg-[var(--info-soft)] text-[var(--info)]">
               <ShieldCheck className="w-4 h-4" />
@@ -828,7 +827,7 @@ export default function ProviderSettingsClient({
         </section>
 
         {/* Section 3: Bank & Payout Setup */}
-        <section className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
+        <section className="p-4 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-[var(--border)]">
             <div className="p-2 rounded-lg bg-[var(--success-soft)] text-[var(--success)]">
               <Landmark className="w-4 h-4" />

@@ -286,16 +286,16 @@ export default function AccountWorkspaceDropdown({
         </div>
 
         {/* User Full Name */}
-        <span className="hidden sm:inline-block text-xs md:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[120px] xl:max-w-[140px] text-left">
+        <span className="hidden xl:inline-block text-xs md:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[88px] text-left">
           {displayName}
         </span>
 
         {/* Subtle role badge */}
-        <span className="hidden sm:inline-flex">{renderTriggerBadge()}</span>
+        <span className="hidden 2xl:inline-flex">{renderTriggerBadge()}</span>
 
         {/* ChevronDown icon (rotates 180° when open) */}
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
+          className={`hidden sm:block w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0 ${
             isOpen ? "rotate-180 text-blue-600" : ""
           }`}
         />

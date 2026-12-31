@@ -100,7 +100,7 @@ export default function PackageDetailsClient({
   }
 
   return (
-    <div id="package-detail-root" className="w-full max-w-[430px] lg:max-w-7xl mx-auto lg:px-4 pb-28 lg:pb-16">
+    <div id="package-detail-root" className="w-full max-w-3xl lg:max-w-7xl mx-auto lg:px-4 pb-28 lg:pb-16">
       {/* Top Compact Back Bar, 16:11 Hero Card, 3x2 Spec Strip & Sticky Jump-Tabs */}
       <PackageDetailHero pkg={pkg} onOpenLightbox={handleOpenLightbox} />
 

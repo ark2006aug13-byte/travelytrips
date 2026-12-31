@@ -1,3 +1,4 @@
+import TravelHeader, { PolicyNav } from "@/components/ui/TravelHeader"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { FileText, ShieldCheck, CreditCard, AlertCircle, Scale } from "lucide-react"
@@ -39,9 +40,9 @@ const SECTIONS = [
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-6 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-6">
+    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-4 pb-10">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-3">
           <Link href="/" className="hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
             Home
           </Link>
@@ -49,17 +50,9 @@ export default function TermsPage() {
           <span className="text-slate-700 dark:text-slate-200 font-semibold">Terms of Service</span>
         </nav>
 
-        <div className="mb-10">
-          <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
-            Terms of Service
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">
-            Effective Date: January 1, 2026 · Travelytrips Technologies Inc.
-          </p>
-        </div>
+        <TravelHeader title="Terms of Service" photo="1506744038136-46273834b3fb"
+          caption="Effective Date: January 1, 2026 · Travelytrips Technologies Inc." />
+        <PolicyNav current="terms" />
 
         <div className="space-y-4">
           {SECTIONS.map((sec) => {
@@ -67,13 +60,13 @@ export default function TermsPage() {
             return (
               <section
                 key={sec.title}
-                className="p-6 sm:p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
+                className="p-4 sm:p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-100 dark:border-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading">
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-sans">
                     {sec.title}
                   </h2>
                 </div>
@@ -87,7 +80,7 @@ export default function TermsPage() {
 
         <div className="mt-10 p-6 rounded-2xl border border-blue-100 dark:border-slate-800 bg-gradient-to-r from-blue-50/60 to-white dark:from-slate-900 dark:to-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white font-heading">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white font-sans">
               Questions about these terms?
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -103,7 +96,7 @@ export default function TermsPage() {
             </Link>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-xs"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
             >
               Contact Support
             </Link>

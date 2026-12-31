@@ -12,14 +12,14 @@ export default function PackageSummaryCard({ pkg }: PackageSummaryCardProps) {
   const coverImage = pkg.images?.[0]
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs flex flex-col sm:flex-row sm:items-center gap-4">
-      <div className="relative w-full sm:w-24 h-36 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 bg-[var(--surface-2)]">
+    <div className="p-2.5 sm:p-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] flex items-center gap-3 sm:gap-5">
+      <div className="relative w-1/3 min-h-32 self-stretch rounded-2xl overflow-hidden flex-shrink-0 bg-[var(--surface-2)]">
         {coverImage ? (
           <Image
             src={coverImage}
             alt={pkg.title}
             fill
-            sizes="(max-width: 640px) 100vw, 96px"
+            sizes="(max-width: 1024px) 33vw, 210px"
             unoptimized
             className="object-cover"
           />
@@ -30,8 +30,8 @@ export default function PackageSummaryCard({ pkg }: PackageSummaryCardProps) {
         )}
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1.5">
-        <h2 className="text-lg font-bold text-[var(--text)] font-heading leading-snug line-clamp-2">
+      <div className="min-w-0 flex-1 py-2 pr-1 space-y-1.5 wrap-anywhere">
+        <h2 className="text-base sm:text-xl font-bold text-[var(--text)] font-sans leading-snug line-clamp-2">
           {pkg.title}
         </h2>
 

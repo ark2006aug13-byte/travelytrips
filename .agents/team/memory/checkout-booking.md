@@ -20,3 +20,8 @@
     - `src/components/checkout/PriceSummarySidebar.tsx`: Added `"Free 100% cancellation up to 7 days before departure"` trust badge above both desktop and mobile CTAs.
   - **Verification Run:** `npx tsc --noEmit` (passed, exit code 0).
   - **Known Issues / Next Notes:** None.
+
+- **2026-12-31 11:42 IST** Updated responsive checkout cards, mobile payment bar, step accessibility, My Trips and confirmation UI. Preserved booking and payment logic.
+  - **Files Touched** src/components/checkout/{CheckoutHeaderProgress,DateAndTravelersSection,OffersPromotionsSection,PackageSummaryCard,PaymentPlanSection,PriceSummarySidebar,TravelerManifestSection}.tsx, src/app/bookings/{page,[id]/confirmation/page}.tsx.
+  - **Verification Run** npx eslint src/components/checkout src/app/bookings and git diff --check passed. Authenticated visual QA pending.
+- 2026-12-31 12:06 | src/app/bookings/[id]/voucher/page.tsx. Responsive print-friendly spacing. Local booking and checkout width check. No personal booking available for voucher/confirmation verification. Final tsc, lint and diff checks passed.

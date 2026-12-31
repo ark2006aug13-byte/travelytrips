@@ -1,3 +1,6 @@
+import Image from "next/image"
+import { guides } from "../destinations/guides"
+import TravelHeader from "@/components/ui/TravelHeader"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Shield, Star, Headphones, CreditCard, ArrowRight, Users, Package, Globe } from "lucide-react"
@@ -85,56 +88,40 @@ export default function AboutPage() {
         </nav>
       </div>
 
-      {/* Hero */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-[120px]" />
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-3 inline-block">
-            Our Story
-          </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white font-heading leading-tight mb-4 sm:mb-6">
-            We believe travel<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">
-              changes lives.
-            </span>
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
-            Travelytrips was built to make quality travel accessible to everyone — by connecting travelers with trusted local providers who know their destinations best.
-          </p>
-        </div>
-      </section>
+      <div className="max-w-6xl mx-auto px-3 sm:px-8">
+        <TravelHeader title={<>We believe travel<br />changes lives.</>} photo="1469854523086-cc02fe5d8800"
+          caption="We connect travellers with local providers who know their destinations best, making it easier to plan a trip you’ll love." />
+      </div>
 
       {/* Stats */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-20 relative z-10">
-        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+      <section className="px-4 sm:px-6 pb-8 sm:pb-12 relative z-10 -mt-4">
+        <div className="max-w-5xl mx-auto grid grid-cols-4 gap-1 rounded-2xl p-2 bg-white dark:bg-slate-900 shadow-lg">
           {[
             { icon: <Package className="w-5 h-5" />, value: "500+", label: "Packages" },
             { icon: <Users className="w-5 h-5" />, value: "12,000+", label: "Happy travelers" },
             { icon: <Globe className="w-5 h-5" />, value: "50+", label: "Destinations" },
             { icon: <Star className="w-5 h-5" />, value: "4.8★", label: "Average rating" },
           ].map((stat) => (
-            <div key={stat.label} className="p-5 sm:p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-md transition-all duration-300 text-center group shadow-xs">
+            <div key={stat.label} className="py-3 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-md transition-all duration-300 text-center group shadow-xs">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center mx-auto mb-3 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300">
                 {stat.icon}
               </div>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-heading tracking-tight">{stat.value}</p>
-              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1 font-normal">{stat.label}</p>
+              <p className="text-base sm:text-2xl font-bold text-slate-900 dark:text-white font-sans tracking-tight">{stat.value}</p>
+              <p className="text-slate-500 dark:text-slate-400 text-[10px] sm:text-sm mt-1 font-normal">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Mission */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-20 relative z-10">
+      <section className="px-4 sm:px-6 pb-8 sm:pb-12 relative z-10 -mt-4">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div>
               <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
                 Our Mission
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading mb-4 sm:mb-6 leading-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-sans mb-4 sm:mb-6 leading-tight">
                 Making great travel experiences accessible to all
               </h2>
               <div className="space-y-3 sm:space-y-4 text-slate-500 dark:text-slate-400 text-xs sm:text-sm leading-relaxed font-normal">
@@ -147,13 +134,13 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {["Kerala Backwaters", "Rajasthan Forts", "Himalayan Trek", "Maldives Escape"].map((dest, i) => (
-                <div key={dest} className={`rounded-2xl overflow-hidden aspect-square border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow duration-300 ${i === 1 ? "mt-4 sm:mt-6" : ""} ${i === 2 ? "-mt-4 sm:-mt-6" : ""}`}>
-                  <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-800 dark:to-slate-900 flex items-end p-4 relative group cursor-default">
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80" />
-                    <p className="text-white text-xs sm:text-sm font-semibold tracking-wide relative z-10 group-hover:-translate-y-1 transition-transform duration-300">{dest}</p>
-                  </div>
-                </div>
+              {guides.filter(g => ["Kerala", "Jaipur", "Manali", "Maldives"].includes(g.destination)).map(({ destination, image }) => (
+                <Link key={destination} href={`/destinations/${destination.toLowerCase()}`}
+                  className="group relative isolate flex items-end rounded-2xl overflow-hidden aspect-[6/5] sm:aspect-square bg-slate-900 shadow-sm p-4">
+                  <Image fill src={image} alt="" unoptimized className="-z-20 object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <div className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950/90 to-transparent" />
+                  <span className="font-bold text-white">{destination} →</span>
+                </Link>
               ))}
             </div>
           </div>
@@ -161,13 +148,13 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-20 border-t border-slate-100 dark:border-slate-800 pt-16 sm:pt-20 relative z-10">
+      <section className="px-4 sm:px-6 pb-9 sm:pb-14 border-t border-slate-100 dark:border-slate-800 pt-9 sm:pt-14 relative z-10">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10 sm:mb-12">
             <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
               What We Stand For
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-sans">
               Our Values
             </h2>
           </div>
@@ -177,7 +164,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center mb-4 text-blue-600 dark:text-blue-400">
                   {val.icon}
                 </div>
-                <h3 className="text-slate-900 dark:text-white font-bold text-base sm:text-lg font-heading mb-2">{val.title}</h3>
+                <h3 className="text-slate-900 dark:text-white font-bold text-base sm:text-lg font-sans mb-2">{val.title}</h3>
                 <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm leading-relaxed font-normal">{val.desc}</p>
               </div>
             ))}
@@ -186,13 +173,13 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-20 relative z-10">
+      <section className="px-4 sm:px-6 pb-8 sm:pb-12 relative z-10 -mt-4">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10 sm:mb-12">
             <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
               The People
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-sans">
               Meet the Team
             </h2>
           </div>
@@ -200,10 +187,10 @@ export default function AboutPage() {
             {team.map((member) => (
               <div key={member.name} className="p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-md transition-shadow duration-300 text-center shadow-xs">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/50 dark:border-blue-800/50 flex items-center justify-center mx-auto mb-4 shadow-xs">
-                  <span className="text-blue-600 dark:text-blue-400 text-2xl sm:text-3xl font-bold font-heading">{member.initial}</span>
+                  <span className="text-blue-600 dark:text-blue-400 text-base sm:text-2xl font-bold font-sans">{member.initial}</span>
                 </div>
-                <h3 className="text-slate-900 dark:text-white font-bold text-base sm:text-lg font-heading">{member.name}</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1 font-normal">{member.role}</p>
+                <h3 className="text-slate-900 dark:text-white font-bold text-base sm:text-lg font-sans">{member.name}</h3>
+                <p className="text-slate-500 dark:text-slate-400 text-[10px] sm:text-sm mt-1 font-normal">{member.role}</p>
               </div>
             ))}
           </div>
@@ -217,7 +204,7 @@ export default function AboutPage() {
             <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
               Help &amp; Policies
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
+            <h2 className="text-base sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-sans">
               Frequently Asked Questions
             </h2>
           </div>
@@ -226,9 +213,9 @@ export default function AboutPage() {
             {faqs.map((item) => (
               <div
                 key={item.q}
-                className="p-5 sm:p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
+                className="py-3 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs"
               >
-                <h3 className="text-slate-900 dark:text-white font-bold text-sm sm:text-base font-heading mb-1.5">
+                <h3 className="text-slate-900 dark:text-white font-bold text-sm sm:text-base font-sans mb-1.5">
                   {item.q}
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
@@ -241,10 +228,10 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-20 relative z-10">
+      <section className="px-4 sm:px-6 pb-8 sm:pb-12 relative z-10 -mt-4">
         <div className="max-w-4xl mx-auto text-center p-8 sm:p-12 md:p-16 rounded-3xl border border-blue-100 dark:border-slate-800 bg-gradient-to-b from-blue-50/50 to-white dark:from-slate-900 dark:to-slate-950 shadow-sm relative overflow-hidden group">
           <div className="relative z-10">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading mb-3 sm:mb-4 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-sans mb-3 sm:mb-4 leading-tight">
               Ready to start your journey?
             </h2>
             <p className="text-slate-500 dark:text-slate-400 mb-6 sm:mb-8 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto">

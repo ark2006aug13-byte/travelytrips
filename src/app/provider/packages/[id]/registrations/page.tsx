@@ -70,7 +70,6 @@ export default async function PackageRegistrationsPage({
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="h-5"></div>
       {/* Header */}
       <div>
         <Link href="/provider/packages"
@@ -229,7 +228,7 @@ export default async function PackageRegistrationsPage({
                         Co-Traveler Passenger Manifest ({booking.bookingTravelers.length})
                       </p>
                       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] overflow-x-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="w-full min-w-[500px] text-left text-xs">
                           <thead>
                             <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
                               <th className="py-2 px-3 font-medium">#</th>

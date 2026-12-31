@@ -451,7 +451,7 @@ export default function AdminQualityClient({
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[640px] text-left text-xs">
                 <thead className="bg-[var(--surface-2)] border-b border-[var(--border)] text-[var(--text-muted)] uppercase">
                   <tr>
                     <th className="py-3 px-4">Action</th>

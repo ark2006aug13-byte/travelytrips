@@ -129,7 +129,6 @@ export default function EditDetailsClient({ initialData }: { initialData: EditPa
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div className="h-5"></div>
       <div>
         <Link href={`/provider/packages/${initialData.id}/edit`}
           className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-secondary)] text-sm mb-4 transition-colors">
@@ -205,7 +204,7 @@ export default function EditDetailsClient({ initialData }: { initialData: EditPa
         <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-4">
           <h2 className="text-[var(--text)] font-semibold font-heading">Pricing & Details</h2>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1">
               <label className="text-[var(--text-secondary)] text-sm">Price per Person (₹) *</label>
               <input {...register("pricePerPerson")} type="number" placeholder="15000"

@@ -27,9 +27,9 @@ export default function TravelerManifestSection({
   return (
     <div className="space-y-5">
       {/* Traveler Details */}
-      <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-4">
+      <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-          <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-heading flex items-center gap-2">
+          <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-sans flex items-center gap-2">
             <UserCheck className="w-4 h-4 text-[var(--accent)]" />
             <span>Traveler Details</span>
           </h3>
@@ -180,10 +180,10 @@ export default function TravelerManifestSection({
       </section>
 
       {/* Special Requests */}
-      <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-2.5">
+      <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-2.5">
         <label
           htmlFor="checkout-special-requests"
-          className="text-base sm:text-lg font-bold text-[var(--text)] font-heading flex items-center gap-2"
+          className="text-base sm:text-lg font-bold text-[var(--text)] font-sans flex items-center gap-2"
         >
           <MessageSquare className="w-4 h-4 text-[var(--accent)]" />
           <span>Special Requests</span>

@@ -107,7 +107,6 @@ export default function ProviderBookingsClient({
 
   return (
     <div className="space-y-6">
-      <div className="h-5" />
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -324,7 +323,7 @@ export default function ProviderBookingsClient({
 
                         {isManifestOpen && (
                           <div className="mt-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] overflow-x-auto">
-                            <table className="w-full text-left text-xs">
+                            <table className="w-full min-w-[500px] text-left text-xs">
                               <thead>
                                 <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
                                   <th className="py-2 px-3 font-medium">#</th>

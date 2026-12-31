@@ -1,3 +1,4 @@
+import TravelHeader, { PolicyNav } from "@/components/ui/TravelHeader"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ShieldCheck, Clock, RefreshCw, CheckCircle2 } from "lucide-react"
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-6 pb-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-6">
+    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-4 pb-10">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-3">
           <Link href="/" className="hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
             Home
           </Link>
@@ -21,17 +22,9 @@ export default function RefundPolicyPage() {
           <span className="text-slate-700 dark:text-slate-200 font-semibold">Cancellation &amp; Refund Policy</span>
         </nav>
 
-        <div className="mb-8">
-          <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
-            Traveler Protection Guarantee
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
-            Cancellation &amp; Refund Policy
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-            Every verified trip on Travelytrips comes with clear, upfront terms and zero hidden cancellation fees.
-          </p>
-        </div>
+        <TravelHeader title="Cancellation &amp; Refund Policy" photo="1514282401047-d79a71a590e8"
+          caption="Every verified trip on Travelytrips comes with clear, upfront terms and zero hidden cancellation fees." />
+        <PolicyNav current="refund" />
 
         {/* Highlight Banner */}
         <div className="mb-8 p-5 sm:p-6 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 flex items-start gap-3.5">
@@ -39,7 +32,7 @@ export default function RefundPolicyPage() {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-emerald-950 dark:text-emerald-200 font-heading">
+            <h2 className="text-base sm:text-lg font-bold text-emerald-950 dark:text-emerald-200 font-sans">
               Free cancellation up to 7 days before departure
             </h2>
             <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300/90 mt-1 leading-relaxed">
@@ -50,10 +43,10 @@ export default function RefundPolicyPage() {
 
         {/* Refund Tiers */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3">
+          <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white font-sans">
                 ₹999 Seat Lock Deposit
               </h3>
             </div>
@@ -73,10 +66,10 @@ export default function RefundPolicyPage() {
             </ul>
           </div>
 
-          <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3">
+          <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
             <div className="flex items-center gap-2.5">
               <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white font-sans">
                 Full-Payment Bookings
               </h3>
             </div>
@@ -95,10 +88,10 @@ export default function RefundPolicyPage() {
         </div>
 
         {/* Provider Cancellation & Timeline */}
-        <div className="p-6 sm:p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3">
+        <div className="p-4 sm:p-7 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
           <div className="flex items-center gap-2.5">
             <RefreshCw className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-sans">
               Refund Processing &amp; Provider Cancellations
             </h2>
           </div>
@@ -120,7 +113,7 @@ export default function RefundPolicyPage() {
             </Link>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-xs"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm"
             >
               Contact 24/7 Support
             </Link>

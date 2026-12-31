@@ -424,7 +424,7 @@ export default function ProviderDashboardClient({
   return (
     <div className="space-y-8 pb-16 font-sans">
       {/* ──────────────── FLOATING TOAST CONTAINER ──────────────── */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-3rem)] pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -473,7 +473,7 @@ export default function ProviderDashboardClient({
         </div>
 
         {/* PRIMARY CTA BUTTON */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/provider/packages/new"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-sm shadow-blue-500/20 hover:shadow-md transition-all cursor-pointer"
@@ -485,7 +485,7 @@ export default function ProviderDashboardClient({
       </div>
 
       {/* ──────────────── 1. ACTIONABLE KPI CARDS ──────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* KPI 1: Net Revenue */}
         <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between relative overflow-hidden group">
           <div className="flex items-start justify-between">
@@ -623,7 +623,7 @@ export default function ProviderDashboardClient({
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
             {priorityLeads.map((lead) => (
               <div
                 key={lead.id}
@@ -803,7 +803,7 @@ export default function ProviderDashboardClient({
           </div>
         ) : (
           <div className="overflow-x-auto border border-slate-100 dark:border-slate-800 rounded-2xl">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full min-w-[800px] text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 font-extrabold uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-4">Package</th>

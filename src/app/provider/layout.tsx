@@ -1,3 +1,4 @@
+import portal from "@/components/admin/Portal.module.css"
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
@@ -312,7 +313,7 @@ export default async function ProviderLayout({
         />
 
         {/* ── MAIN CONTENT CONTAINER ── */}
-        <main className="flex-1 md:ml-64 p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-4rem)] bg-slate-50/60 dark:bg-slate-950">
+        <main className={`${portal.workspace} min-w-0 flex-1 bg-linear-to-b from-blue-50/80 to-transparent to-[18rem] dark:from-blue-950/25 md:ml-64 p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-4rem)] bg-slate-50/60 dark:bg-slate-950`}>
           {children}
         </main>
       </div>

@@ -249,7 +249,7 @@ export default function PartnerTopBar({ user }: PartnerTopBarProps) {
           <span>
             travelytrips<span className="text-blue-600">.</span>
           </span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-900/60">
+          <span className="hidden sm:inline ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-900/60">
             Partner
           </span>
         </Link>
@@ -293,7 +293,7 @@ export default function PartnerTopBar({ user }: PartnerTopBarProps) {
 
           {/* Notifications Dropdown Panel */}
           {isNotifOpen && (
-            <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="fixed inset-x-3 top-16 mt-2 sm:absolute sm:top-full sm:left-auto sm:right-0 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Dropdown Header */}
               <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/40">
                 <div className="flex items-center gap-2">

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Check, Heart, Share2 } from "lucide-react"
+import { ArrowLeft, Check, Heart, Share2, MapPin, Images } from "lucide-react"
 import { useWishlist } from "@/context/WishlistContext"
 import {
   SECTION_IDS,
@@ -221,15 +221,6 @@ export function PackageDetailHero({
     }
   }
 
-  const dbUrgencySpots = (pkg.availableDates ?? [])
-    .filter((d) => d.isAvailable && d.spotsLeft > 0)
-    .reduce<number | null>(
-      (min, d) => (min === null ? d.spotsLeft : Math.min(min, d.spotsLeft)),
-      null
-    )
-  const urgencySpots =
-    dbUrgencySpots !== null && dbUrgencySpots <= 2 ? dbUrgencySpots : 3
-
   const jumpTabs: Array<{ id: SectionJumpId; label: string }> = [
     { id: SECTION_IDS.overview, label: "Overview" },
     { id: SECTION_IDS.itinerary, label: `Itinerary (${duration.days}D)` },
@@ -241,25 +232,7 @@ export function PackageDetailHero({
   return (
     <>
       <section className={cn("w-full", className)}>
-      {/* 1. Compact Back Bar */}
-      <div className="px-4 py-2.5 flex items-center justify-between gap-2 bg-white dark:bg-slate-950">
-        <Link
-          href="/packages"
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition shrink-0"
-        >
-          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Back to Packages</span>
-        </Link>
-
-        <nav aria-label="Breadcrumb" className="min-w-0 flex-1 text-right">
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate block">
-            Packages / {pkg.destination}
-          </span>
-        </nav>
-      </div>
-
-      {/* 2. Rounded Hero Image Card */}
-      <div className="mx-4 rounded-2xl overflow-hidden relative aspect-[16/11] lg:aspect-[21/9] lg:max-h-[460px] bg-slate-900 shadow-sm group">
+      <div className="lg:mx-4 lg:mt-5 lg:rounded-3xl overflow-hidden relative h-72 sm:h-96 lg:h-[420px] bg-slate-900 shadow-sm group">
         <button
           type="button"
           onClick={() => onOpenLightbox?.(0)}
@@ -275,10 +248,9 @@ export function PackageDetailHero({
           />
         </button>
 
-        {/* Top-Left Bestseller Badge */}
-        <span className="pointer-events-none absolute top-3 left-3 z-10 bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-wide px-2.5 py-1 rounded-full shadow-sm">
-          ✨ BESTSELLER
-        </span>
+        <Link href="/packages" aria-label="Back to Packages" className="absolute left-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-white text-slate-900 shadow-sm hover:bg-blue-50">
+          <ArrowLeft size={20}/>
+        </Link>
 
         {/* Top-Right Floating Quick Actions */}
         <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-1.5">
@@ -289,14 +261,14 @@ export function PackageDetailHero({
               aria-label={isSaved ? "Remove from saved packages" : "Save package to wishlist"}
               aria-pressed={isSaved}
               className={cn(
-                "w-8 h-8 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center hover:bg-black/70 transition active:scale-90 cursor-pointer",
-                isSaved ? "text-amber-400 ring-1 ring-amber-400/60" : "text-white"
+                "size-11 rounded-full bg-white shadow-sm flex items-center justify-center hover:bg-blue-50 transition active:scale-90 cursor-pointer",
+                isSaved ? "text-blue-600" : "text-slate-900"
               )}
             >
               <Heart
                 className={cn(
                   "w-4 h-4 transition-transform duration-200",
-                  isSaved ? "fill-amber-400 text-amber-400 scale-110" : "text-white"
+                  isSaved ? "fill-blue-600 text-blue-600 scale-110" : "text-slate-900"
                 )}
               />
             </button>
@@ -305,7 +277,7 @@ export function PackageDetailHero({
               type="button"
               onClick={handleShare}
               aria-label={shareCopied ? "Package link copied" : "Share this package"}
-              className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 transition active:scale-90 cursor-pointer"
+              className="size-11 rounded-full bg-white shadow-sm text-slate-900 flex items-center justify-center hover:bg-blue-50 transition active:scale-90 cursor-pointer"
             >
               {shareCopied ? (
                 <Check className="w-4 h-4 text-emerald-400" />
@@ -327,13 +299,13 @@ export function PackageDetailHero({
         </div>
 
         {/* Bottom Gradient Scrim: Title, Location & Non-overlapping Photo Pill */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3.5 pt-10 flex items-end justify-between gap-2">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 sm:p-9 pb-14 sm:pb-16 pt-20">
           <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-extrabold text-white leading-tight line-clamp-2">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-4xl text-white leading-tight line-clamp-3">
               {displayTitle}
             </h1>
-            <p className="text-[11px] text-slate-200 mt-1 truncate">
-              📍 {pkg.destination}, {pkg.country}
+            <p className="flex items-center gap-1 text-sm sm:text-lg text-white mt-2 pr-24">
+              <MapPin size={17} className="shrink-0" /> <span className="truncate">{pkg.destination}, {pkg.country}</span>
             </p>
           </div>
 
@@ -341,54 +313,38 @@ export function PackageDetailHero({
             type="button"
             onClick={() => onOpenLightbox?.(0)}
             aria-label={`View all ${gallery.images.length} photos`}
-            className="pointer-events-auto shrink-0 bg-black/65 backdrop-blur-md border border-white/20 text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-full whitespace-nowrap hover:bg-black/80 transition active:scale-95 cursor-pointer"
+            className="pointer-events-auto absolute right-4 sm:right-9 bottom-14 sm:bottom-16 inline-flex gap-1 items-center bg-black/65 backdrop-blur-md border border-white/20 text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-full whitespace-nowrap hover:bg-black/80 transition active:scale-95 cursor-pointer"
           >
-            📷 Photos ({gallery.images.length})
+            <Images size={15}/> {gallery.images.length} photos
           </button>
         </div>
       </div>
 
-      {/* 3. Rating & Scarcity Strip */}
-      <div className="px-4 pt-3 flex items-center justify-between gap-2 flex-wrap">
-        <button
-          type="button"
-          onClick={() => handleJumpToSection(SECTION_IDS.reviews)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer"
-        >
-          <span className="text-amber-400 text-sm leading-none" aria-hidden="true">
-            ★
-          </span>
-          <span className="font-extrabold">{reviewsData.avgRating.toFixed(1)}</span>
-          <span className="font-medium text-slate-600 dark:text-slate-300">
-            ({reviewsData.totalReviews} verified reviews)
-          </span>
-        </button>
 
-        <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/60 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-          🔥 Only {urgencySpots} {urgencySpots === 1 ? "slot" : "slots"} left this week
-        </span>
-      </div>
-
-      {/* 4. 3x2 Quick Specs Grid */}
-      <div className="mx-4 mt-3 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-3 grid grid-cols-3 gap-2.5 text-center">
+      <div className="relative z-10 mx-3 sm:mx-9 -mt-9 bg-white dark:bg-slate-900 shadow-[0_6px_24px_#143a731a] rounded-2xl p-4 sm:p-5 grid grid-cols-3 sm:grid-cols-6 gap-y-4 text-center">
         {quickSpecs.map((spec) => (
           <div
             key={spec.id}
-            className="flex flex-col items-center justify-start gap-0.5 min-w-0 px-0.5"
+            className="flex flex-col items-center justify-start gap-0.5 min-w-0 px-1 border-r border-slate-200 dark:border-slate-700 last:border-0 max-sm:nth-[3n]:border-r-0"
           >
             <span className="text-base leading-none" aria-hidden="true">
               {spec.emoji}
             </span>
-            <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-tight mt-1">
+            <span className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 leading-tight mt-1">
               {spec.label}
             </span>
-            <span className="text-[11px] font-bold text-slate-900 dark:text-slate-100 leading-tight break-words max-w-full">
+            <span className="text-xs lg:text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight break-words max-w-full">
               {spec.value}
             </span>
           </div>
         ))}
       </div>
 
+      {reviewsData.totalReviews > 0 && (
+        <button type="button" onClick={() => handleJumpToSection(SECTION_IDS.reviews)} className="mx-5 sm:mx-10 mt-4 text-sm font-semibold hover:text-blue-600 cursor-pointer">
+          <span className="text-amber-400">★</span> {reviewsData.avgRating.toFixed(1)} ({reviewsData.totalReviews} reviews)
+        </button>
+      )}
       {/* Close hero summary section so sibling Jump-Tabs remain sticky through the entire detail container */}
       </section>
 
@@ -412,9 +368,9 @@ export function PackageDetailHero({
               aria-selected={isActive}
               onClick={() => handleJumpToSection(tab.id)}
               className={cn(
-                "shrink-0 px-3 py-1.5 rounded-full text-xs transition cursor-pointer active:scale-95 whitespace-nowrap",
+                "shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm transition cursor-pointer active:scale-95 whitespace-nowrap",
                 isActive
-                  ? "bg-slate-900 dark:bg-blue-600 text-white font-semibold shadow-xs"
+                  ? "bg-blue-600 text-white font-semibold shadow-xs"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium"
               )}
             >

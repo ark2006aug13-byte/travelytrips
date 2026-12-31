@@ -66,19 +66,19 @@ export default async function BookingsPage() {
   const formatPrice = (price: unknown) => `₹${Number(price).toLocaleString("en-IN")}`
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24 pb-16">
+    <div className="min-h-screen bg-[var(--bg)] pt-20 pb-28 sm:pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text)] font-heading mb-2">
-            My Bookings
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text)] font-sans tracking-tight">
+            My <span className="text-[var(--accent)]">Trips</span>
           </h1>
-          <p className="text-[var(--text-secondary)]">
+          <p className="rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-sm font-bold py-2 px-4">
             {bookings.length} booking{bookings.length !== 1 ? "s" : ""}
           </p>
         </div>
 
         {bookings.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="text-center py-16 px-4 rounded-3xl bg-[var(--surface)] shadow-sm">
             <div className="w-16 h-16 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center mx-auto mb-4">
               <Package className="w-8 h-8 text-[var(--text-muted)]" />
             </div>
@@ -90,7 +90,7 @@ export default async function BookingsPage() {
             </p>
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors"
             >
               Browse Packages <ArrowRight className="w-4 h-4" />
             </Link>
@@ -115,17 +115,17 @@ export default async function BookingsPage() {
               return (
                 <div
                   key={booking.id}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+                  className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden"
                 >
                   <div className="p-5">
                     <div className="flex flex-col sm:flex-row gap-4">
-                      <div className="relative w-full sm:w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-[var(--surface-2)]">
+                      <div className="relative w-full sm:w-36 h-36 sm:h-28 rounded-2xl overflow-hidden flex-shrink-0 bg-[var(--surface-2)]">
                         {booking.package.images[0] && (
                           <Image
                             src={booking.package.images[0]}
                             alt={booking.package.title}
                             fill
-                            sizes="(max-width: 640px) 100vw, 96px"
+                            sizes="(max-width: 640px) 100vw, 144px"
                             unoptimized
                             className="object-cover"
                           />
@@ -133,7 +133,7 @@ export default async function BookingsPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-3 mb-2">
-                          <h3 className="text-[var(--text)] font-semibold font-heading line-clamp-1">
+                          <h3 className="text-[var(--text)] font-bold text-lg font-sans line-clamp-2">
                             {booking.package.title}
                           </h3>
                           <span

@@ -397,18 +397,18 @@ export default function NewPackagePage() {
   return (
     <div className="min-h-screen bg-slate-50/60 dark:bg-slate-950 pb-20">
       {/* Top Header Bar */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm md:sticky md:top-16 md:z-20">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex gap-2 flex-wrap items-center justify-between">
           <Link
             href="/provider/dashboard"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to Provider Dashboard</span>
+            <span>Dashboard</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-400 hidden sm:inline font-sans">
+            <span className="text-xs text-slate-400 hidden xl:inline font-sans">
               B2B2C Verified Provider Workflow • Package Publishing
             </span>
             <button
@@ -432,7 +432,7 @@ export default function NewPackagePage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="max-w-7xl mx-auto pt-6">
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight font-heading">
             Create New Tour Package
@@ -450,11 +450,11 @@ export default function NewPackagePage() {
         )}
 
         {/* 2-COLUMN LAYOUT: Form on Left, Live Traveler Card on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* ── LEFT COLUMN: FORM BUILDER (7 Cols) ── */}
-          <div className="lg:col-span-7 space-y-8 font-sans">
+          <div className="xl:col-span-7 min-w-0 space-y-6 font-sans">
             {/* 1. Basic Details */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center font-bold text-xs font-sans">
                   1
@@ -580,7 +580,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* 2. Media & Photo Upload */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center font-bold text-xs font-sans">
                   2
@@ -716,7 +716,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* 3. Pricing & ₹999 Price-Lock Settings */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center font-bold text-xs">
                   3
@@ -842,7 +842,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* 4. Departure Batches & Seat Inventory */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center font-bold text-xs font-sans">
@@ -930,7 +930,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* 5. Day-by-Day Itinerary Builder */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 font-sans">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 font-sans">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center font-bold text-xs font-sans">
@@ -1056,7 +1056,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* 6. Inclusions & Exclusions */}
-            <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 font-sans">
+            <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-5 font-sans">
               <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center font-bold text-xs font-sans">
                   6
@@ -1173,7 +1173,7 @@ export default function NewPackagePage() {
             </div>
 
             {/* Bottom Submit Banner */}
-            <div className="p-6 rounded-3xl bg-blue-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl font-sans">
+            <div className="p-4 sm:p-6 rounded-3xl bg-blue-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl font-sans">
               <div>
                 <h3 className="text-base font-extrabold font-heading">Ready to accept traveler bookings?</h3>
                 <p className="text-xs text-blue-100 mt-0.5 font-sans">
@@ -1203,7 +1203,7 @@ export default function NewPackagePage() {
           </div>
 
           {/* ── RIGHT COLUMN: LIVE TRAVELER PACKAGE CARD PREVIEW (5 Cols, Sticky) ── */}
-          <div className="lg:col-span-5 sticky top-24 space-y-4 font-sans">
+          <div className="xl:col-span-5 xl:sticky xl:top-36 space-y-4 font-sans">
             <div className="flex items-center justify-between px-1">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 font-sans">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

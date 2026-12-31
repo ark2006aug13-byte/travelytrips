@@ -81,10 +81,10 @@ export function PackageItinerarySection({
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Trip Overview</span>
           </div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+          <h2 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
             Experience {displayTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
             {overviewCopy}
           </p>
         </div>

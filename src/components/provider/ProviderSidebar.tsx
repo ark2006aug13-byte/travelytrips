@@ -170,7 +170,7 @@ export default function ProviderSidebar({
       {/* ── MOBILE SCROLLABLE NAV STRIP (md:hidden) ── */}
       <nav
         aria-label="Provider mobile navigation"
-        className="md:hidden sticky top-16 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        className="md:hidden sticky top-16 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar shadow-[0_4px_14px_rgba(17,55,120,0.05)]"
       >
         {NAV_ITEMS.map((item) => {
           const active = isItemActive(item)
@@ -180,9 +180,10 @@ export default function ProviderSidebar({
             <Link
               key={item.href}
               href={item.href}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+              aria-current={active ? "page" : undefined}
+              className={`shrink-0 inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                 active
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"
               }`}
             >
@@ -194,7 +195,7 @@ export default function ProviderSidebar({
         })}
         <Link
           href="/"
-          className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap"
+          className="shrink-0 inline-flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap"
         >
           <ArrowLeft className="w-3 h-3" />
           <span>Traveler</span>
@@ -248,10 +249,11 @@ export default function ProviderSidebar({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                   active
-                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-900/60 shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/60 border border-transparent"
+                    ? "bg-linear-to-r from-blue-100/80 to-sky-50 dark:from-blue-950 dark:to-slate-800 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-900/60 shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-blue-50/60 dark:hover:bg-blue-950/40 border border-transparent"
                 }`}
               >
                 <Icon

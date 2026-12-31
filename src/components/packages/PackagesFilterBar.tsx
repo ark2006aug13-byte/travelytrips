@@ -66,7 +66,6 @@ export function PackagesFilterBar({
   const isUnder15kActive = selectedBudget === 15000
   const isWeekendActive =
     isWeekendOnly || selectedCategory.toLowerCase() === "weekend"
-  const showFilterIndicator = activeFilterCount > 0 || hasActiveFilters
 
   const handleCustomizeClick = () => {
     if (onCustomizeWithAi) {
@@ -97,58 +96,10 @@ export function PackagesFilterBar({
 
   return (
     <div className={cn("w-full", className)}>
-      {/* 1. Unclipped Horizontal Category Strip */}
-      <div
-        role="tablist"
-        aria-label="Package categories"
-        className="flex items-center gap-3 overflow-x-auto no-scrollbar px-4 md:px-0 pt-3 pb-2"
-      >
-        {CATEGORY_TILES.map((cat) => {
-          const selectedLower = selectedCategory.toLowerCase()
-          const isActive =
-            selectedLower === cat.value.toLowerCase() ||
-            selectedLower === cat.label.toLowerCase() ||
-            (cat.value === "CULTURAL" && selectedLower === "heritage") ||
-            (cat.value === "WEEKEND" && isWeekendOnly)
-
-          return (
-            <button
-              key={cat.value}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => onCategoryChange(cat.value)}
-              className="shrink-0 flex flex-col items-center gap-1.5 min-w-[64px] cursor-pointer group focus:outline-none"
-            >
-              <span
-                className={cn(
-                  "w-11 h-11 rounded-full flex items-center justify-center text-lg transition active:scale-95",
-                  isActive
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 group-hover:bg-slate-200/80 dark:group-hover:bg-slate-700"
-                )}
-              >
-                <span aria-hidden="true">{cat.emoji}</span>
-              </span>
-              <span
-                className={cn(
-                  "text-[11px] font-semibold whitespace-nowrap transition-colors",
-                  isActive
-                    ? "text-blue-600 dark:text-blue-400"
-                    : "text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200"
-                )}
-              >
-                {cat.label}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
       {/* 2. Search + Filter Row */}
-      <div className="px-4 md:px-0 pt-1 flex items-center gap-2">
-        <div className="flex-1 min-w-0 bg-slate-100 dark:bg-slate-800 rounded-xl px-3.5 py-2.5 text-xs flex items-center gap-2 border border-transparent focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:ring-2 focus-within:ring-blue-500/15 transition">
-          <Search className="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" />
+      <div className="relative z-10 mx-3 md:mx-8 -mt-8 p-2 sm:p-3 flex items-center gap-2 rounded-3xl bg-white dark:bg-slate-900 shadow-[0_6px_28px_#143c7d21]">
+        <div className="flex-1 min-w-0 bg-blue-50/60 dark:bg-slate-800 rounded-2xl px-3.5 py-3 text-xs flex items-center gap-2 border border-transparent focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:ring-2 focus-within:ring-blue-500/15 transition">
+          <Search className="w-5 h-5 text-blue-600 shrink-0 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -174,25 +125,70 @@ export function PackagesFilterBar({
           onClick={onOpenFilterSheet}
           aria-label="Open package filters"
           className={cn(
-            "bg-white dark:bg-slate-900 border rounded-xl px-3 py-2.5 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition active:scale-95 cursor-pointer",
-            showFilterIndicator
-              ? "border-blue-500/60 text-blue-600 dark:text-blue-400 bg-blue-50/40 dark:bg-blue-950/30"
-              : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+            "bg-blue-600 hover:bg-blue-700 rounded-full px-4 sm:px-6 min-h-11 text-white text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
           )}
         >
           <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
           <span>Filter</span>
           {activeFilterCount > 0 ? (
-            <span className="inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[10px] font-bold leading-none">
+            <span className="inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-white text-blue-700 text-[10px] font-bold leading-none">
               {activeFilterCount}
             </span>
           ) : hasActiveFilters ? (
             <span
               aria-hidden="true"
-              className="w-2 h-2 rounded-full bg-blue-600 shrink-0"
+              className="w-2 h-2 rounded-full bg-white shrink-0"
             />
           ) : null}
         </button>
+      </div>
+
+      {/* 1. Unclipped Horizontal Category Strip */}
+      <div
+        role="tablist"
+        aria-label="Package categories"
+        className="flex items-center gap-3 lg:gap-5 overflow-x-auto no-scrollbar px-4 md:px-0 pt-5 pb-2"
+      >
+        {CATEGORY_TILES.map((cat) => {
+          const selectedLower = selectedCategory.toLowerCase()
+          const isActive =
+            selectedLower === cat.value.toLowerCase() ||
+            selectedLower === cat.label.toLowerCase() ||
+            (cat.value === "CULTURAL" && selectedLower === "heritage") ||
+            (cat.value === "WEEKEND" && isWeekendOnly)
+
+          return (
+            <button
+              key={cat.value}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => onCategoryChange(cat.value)}
+              className="shrink-0 flex flex-col items-center gap-1.5 min-w-[64px] lg:flex-1 cursor-pointer group focus:outline-none"
+            >
+              <span
+                className={cn(
+                  "w-full h-12 rounded-2xl flex items-center justify-center text-lg transition active:scale-95",
+                  isActive
+                    ? "bg-blue-600 text-white shadow-md shadow-blue-500/25"
+                    : "bg-blue-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 group-hover:bg-slate-200/80 dark:group-hover:bg-slate-700"
+                )}
+              >
+                <span aria-hidden="true">{cat.emoji}</span>
+              </span>
+              <span
+                className={cn(
+                  "text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-colors",
+                  isActive
+                    ? "text-blue-600 dark:text-blue-400"
+                    : "text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200"
+                )}
+              >
+                {cat.label}
+              </span>
+            </button>
+          )
+        })}
       </div>
 
       {/* 3. Non-Clipped Quick Filter Pills */}
@@ -240,7 +236,7 @@ export function PackagesFilterBar({
       {/* 4. Results Header & Interactive Sort Selector */}
       <div className="px-4 md:px-0 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+          <p className="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 truncate">
             {loading
               ? "Searching packages..."
               : `${totalCount} ${totalCount === 1 ? "package" : "packages"} found`}

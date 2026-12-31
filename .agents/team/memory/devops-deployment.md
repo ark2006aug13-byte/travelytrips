@@ -14,4 +14,5 @@
   - **Task / Change:** Implemented SEO metadata (`title`, `description`, `alternates.canonical`, `openGraph`) using `getAppBaseUrl()` and `Travelytrips` branding across 4 Server Component pages, and updated `sitemap.ts` to include `/destinations` and filter packages by `isActive: true`, `deletedAt: null`, `moderationStatus: "APPROVED"`, and `provider: { status: "VERIFIED" }`.
   - **Files Touched:** `src/app/sitemap.ts`, `src/app/(main)/destinations/page.tsx`, `src/app/(main)/stories/page.tsx`, `src/app/(main)/about/page.tsx`, `src/app/(main)/contact/page.tsx`
   - **Verification Run:** `npx tsc --noEmit` passed (exit code 0).
-  - **Known Issues / Next Notes:** None.
+  - **Known Issues / Next Notes:** None.- 2026-12-31 11:48 | Local preview | next.config.ts devIndicators disabled to avoid obscuring mobile Home tab. Verified local restart and browser capture. No deployment.
+- 2026-12-31 12:51 | User authorized publishing both responsive redesign passes to origin/main. Included src, next.config.ts and team notes. Cleaned trailing whitespace in destinations/guides.ts. TypeScript and lint passed. Remote base c5226d0. No separate deployment requested.

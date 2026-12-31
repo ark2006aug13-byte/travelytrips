@@ -52,7 +52,6 @@ export default async function AdminUsersPage({
 
   return (
     <div className="space-y-6">
-      <div className="h-5"></div>
       <div>
         <h1 className="text-3xl font-bold text-[var(--text)] font-heading">Users</h1>
         <p className="text-[var(--text-secondary)] mt-1">{users.length} registered users</p>
@@ -60,7 +59,7 @@ export default async function AdminUsersPage({
 
       <div className="space-y-3">
         {users.map((user) => (
-          <div key={user.id} className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border)] transition-all">
+          <div key={user.id} className="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-2 p-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border)] transition-all">
             <div className="relative w-10 h-10 rounded-full bg-[var(--accent-soft)] border border-[color:var(--accent-border)] flex items-center justify-center overflow-hidden flex-shrink-0">
               {user.image ? (
                 <Image src={user.image} alt="" fill unoptimized className="object-cover rounded-full" />
@@ -71,8 +70,8 @@ export default async function AdminUsersPage({
               )}
             </div>
 
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 wrap-anywhere">
+              <div className="flex flex-wrap items-center gap-2">
                 <p className="text-[var(--text)] font-medium text-sm">{user.name ?? "No name"}</p>
                 <span className={`px-2 py-0.5 rounded-full border text-xs ${roleColors[user.role]}`}>
                   {user.role.charAt(0) + user.role.slice(1).toLowerCase()}
@@ -84,7 +83,7 @@ export default async function AdminUsersPage({
               )}
             </div>
 
-            <div className="text-right flex-shrink-0">
+            <div className="col-start-2 sm:col-start-3 flex gap-3 sm:block sm:text-right">
               <p className="text-[var(--text-secondary)] text-xs">{user._count.bookings} bookings</p>
               <p className="text-[var(--text-muted)] text-xs">{formatDate(user.createdAt)}</p>
             </div>

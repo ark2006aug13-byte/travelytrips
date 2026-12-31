@@ -179,7 +179,7 @@ function AdminBreadcrumb() {
   }
 
   return (
-    <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+    <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs">
       <span className="text-slate-400 dark:text-slate-500 font-medium">Travelytrips Admin</span>
       <span className="text-slate-300 dark:text-slate-600 font-bold">/</span>
       <span className="text-slate-800 dark:text-slate-200 font-bold tracking-tight">
@@ -365,7 +365,7 @@ function AdminNotifications() {
         <div
           role="region"
           aria-label="Operational Notifications"
-          className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+          className="fixed inset-x-3 top-[60px] mt-2 sm:absolute sm:top-full sm:left-auto sm:right-0 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-800 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Header */}
           <div className="p-3.5 bg-slate-50/80 dark:bg-slate-850/80 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -497,7 +497,7 @@ export default function AdminTopBar({ user }: Props) {
             alt="Travelytrips Logo"
             className="h-6 w-auto object-contain group-hover:scale-105 transition-transform"
           />
-          <span className="font-black text-base tracking-tight text-slate-900 dark:text-white font-heading">
+          <span className="hidden sm:inline font-black text-base tracking-tight text-slate-900 dark:text-white font-heading">
             travelytrips<span className="text-blue-600">.</span>
           </span>
         </Link>
@@ -505,7 +505,7 @@ export default function AdminTopBar({ user }: Props) {
         {/* Clean Breadcrumb Pill */}
         <Suspense
           fallback={
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-xs">
               <span className="text-slate-400 font-medium">Travelytrips Admin</span>
               <span className="text-slate-300 font-bold">/</span>
               <span className="text-slate-800 font-bold">Overview</span>
@@ -516,7 +516,7 @@ export default function AdminTopBar({ user }: Props) {
         </Suspense>
 
         {/* Live Environment Pill */}
-        <div className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-semibold select-none tabular-nums">
+        <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-semibold select-none tabular-nums">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -526,7 +526,7 @@ export default function AdminTopBar({ user }: Props) {
       </div>
 
       {/* ── Center: Interactive ⌘K Command Search ── */}
-      <div className="flex-1 flex justify-center max-w-xl mx-auto px-2">
+      <div className="min-w-0 flex-1 flex justify-center max-w-xl mx-auto px-2">
         <Suspense
           fallback={
             <div className="relative flex items-center w-full max-w-[200px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[420px]">

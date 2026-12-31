@@ -12,3 +12,4 @@
   - **Files Touched:** `src/auth.ts`, `src/lib/providerAuth.ts`, `src/app/(auth)/login/page.tsx`, `src/app/(auth)/signup/page.tsx`, `src/app/(auth)/phone-login/page.tsx`.
   - **Verification Run:** `npx tsc --noEmit` and `npx eslint` on all 5 modified files passed with exit code 0.
   - **Known Issues / Next Notes:** None.
+- 2026-12-31 11:54 | Responsive auth layout and form accessibility. Files touched src/app/(auth)/layout.tsx and {login,signup,phone-login,forgot-password,reset-password}/page.tsx. Scoped ESLint and git diff --check passed. Browser QA by head. Auth and role behavior untouched.

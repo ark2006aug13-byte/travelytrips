@@ -61,6 +61,7 @@ export default function AdminOverviewClient({
 }: Props) {
   return (
     <div className="space-y-8 pb-24 font-sans max-w-[1440px] mx-auto">
+      <h1 className="font-heading font-bold">Platform overview</h1>
       {/* ──────────────── Top KPI & Growth Velocity Section ──────────────── */}
       <AdminKpiGrowthSection
         kpis={kpis}

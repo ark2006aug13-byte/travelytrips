@@ -51,7 +51,7 @@ const DESTINATION_STORY_RINGS = [
   {
     id: "all",
     label: "🔥 All",
-    image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=240&q=80",
+    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=240&q=80",
   },
   {
     id: "Rishikesh",
@@ -709,9 +709,9 @@ export default function StoriesFeedClient({ initialStories }: StoriesFeedClientP
 
         {/* ── High-Clarity Desktop Hero Banner (Hidden on mobile < md) ── */}
         <section
-          className="hidden md:flex relative w-full h-40 rounded-3xl overflow-hidden items-center justify-between px-8 bg-cover bg-center shadow-sm mb-6 border border-slate-200/80 dark:border-slate-800"
+          className="flex relative mx-3 sm:mx-0 min-h-32 md:min-h-52 rounded-3xl overflow-hidden items-center justify-between px-5 sm:px-9 bg-cover bg-center shadow-sm mb-3 sm:mb-6 border border-slate-200/80 dark:border-slate-800"
           style={{
-            backgroundImage: `url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=2000&q=80")`,
+            backgroundImage: `url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2000&q=80")`,
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-transparent pointer-events-none" />
@@ -720,18 +720,18 @@ export default function StoriesFeedClient({ initialStories }: StoriesFeedClientP
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>Real Traveler Journeys</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-heading tracking-tight drop-shadow-md">
-              Community Travel Stories 📸
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white font-sans tracking-tight drop-shadow-md">
+              Travel stories
             </h1>
             <p className="text-white/85 text-xs sm:text-sm font-normal drop-shadow-xs line-clamp-1">
-              Share your adventures, discover hidden gems, and book journeys inspired by fellow travelers.
+              Find ideas for your next trip from fellow travellers.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="relative z-10 flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide shadow-lg transition-all active:scale-95 cursor-pointer"
+            className="relative z-10 hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide shadow-lg transition-all active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Share Your Story</span>
@@ -746,7 +746,7 @@ export default function StoriesFeedClient({ initialStories }: StoriesFeedClientP
           <div className="lg:col-span-8 min-w-0">
             {/* ── 2. CLEAN SEARCH BAR + DEDICATED "+ Post" CTA ── */}
             <div className="flex items-center gap-2.5 px-4 sm:px-0 pt-1 pb-2">
-              <div className="flex-1 min-w-0 bg-slate-100/90 dark:bg-slate-800/90 rounded-full px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 flex items-center gap-2 border border-slate-200/60 dark:border-slate-700/60 focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:ring-2 focus-within:ring-blue-500/15 transition-all">
+              <div className="flex-1 min-w-0 bg-slate-100/90 dark:bg-slate-800/90 rounded-full px-3.5 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 flex items-center gap-2 border border-slate-200/60 dark:border-slate-700/60 focus-within:border-blue-500 focus-within:bg-white dark:focus-within:bg-slate-900 focus-within:ring-2 focus-within:ring-blue-500/15 transition-all">
                 <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <input
                   type="text"
@@ -1383,7 +1383,7 @@ export default function StoriesFeedClient({ initialStories }: StoriesFeedClientP
                     placeholder="e.g. Book the 7 AM morning rafting batch for calmer waters..."
                     value={localTipInput}
                     onChange={(e) => setLocalTipInput(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
                   />
                 </div>
                 <div className="space-y-1">
@@ -1400,7 +1400,7 @@ export default function StoriesFeedClient({ initialStories }: StoriesFeedClientP
                     placeholder="e.g. ₹7,999 (3D/2N)"
                     value={budgetInput}
                     onChange={(e) => setBudgetInput(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
+                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -2038,7 +2038,7 @@ function EditStoryModal({
               required
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
+              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
             />
           </div>
 
@@ -2071,7 +2071,7 @@ function EditStoryModal({
                 placeholder="e.g. ₹7,500 total"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
               />
             </div>
             <div className="space-y-1">
@@ -2084,7 +2084,7 @@ function EditStoryModal({
                 placeholder="e.g. Visit at dawn"
                 value={localTip}
                 onChange={(e) => setLocalTip(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -2593,28 +2593,28 @@ function HostContactModal({
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name *"
             required
-            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
           />
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone / WhatsApp number"
-            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
           />
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email address"
-            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500"
           />
           <textarea
             rows={2}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Dates, group size, or questions (optional)"
-            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500 resize-none"
+            className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm text-slate-800 dark:text-slate-200 outline-none focus:border-emerald-500 resize-none"
           />
           <button
             type="submit"

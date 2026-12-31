@@ -69,8 +69,7 @@ export default async function ProviderPackagesPage({
 
   return (
     <div className="space-y-6">
-      <div className="h-5"></div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-y-3">
         <div>
           <h1 className="text-3xl font-bold text-[var(--text)] font-heading">Packages</h1>
           <p className="text-[var(--text-secondary)] mt-1">{packages.length} package{packages.length !== 1 ? "s" : ""}</p>
@@ -106,8 +105,8 @@ export default async function ProviderPackagesPage({
 
             return (
               <div key={pkg.id} className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border)] transition-all">
-                <div className="flex gap-4">
-                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[var(--surface-2)] flex-shrink-0">
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="relative w-full h-36 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[var(--surface-2)] flex-shrink-0">
                     {pkg.images[0] && (
                       <Image src={pkg.images[0]} alt={pkg.title} fill unoptimized className="object-cover" />
                     )}
@@ -141,7 +140,7 @@ export default async function ProviderPackagesPage({
                     </div>
 
                     {showModerationAlert && (
-                      <div className={`mt-3 p-3 rounded-xl border text-xs flex items-start justify-between gap-3 ${
+                      <div className={`mt-3 p-3 rounded-xl border text-xs flex flex-wrap items-start justify-between gap-3 ${
                         pkg.moderationStatus === "SUSPENDED"
                           ? "bg-[var(--danger-soft)] border-[color:var(--danger-border)] text-[var(--danger)]"
                           : "bg-[var(--warning-soft)] border-[color:var(--warning-border)] text-[var(--warning)]"

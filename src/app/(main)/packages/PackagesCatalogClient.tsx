@@ -301,7 +301,7 @@ function PackagesContent({ initialPackages }: PackagesCatalogClientProps) {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-8 pt-1 sm:py-6">
+      <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-8 md:py-4">
         {/* Desktop Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -319,8 +319,15 @@ function PackagesContent({ initialPackages }: PackagesCatalogClientProps) {
           </span>
         </nav>
 
-        {/* 1. Compact h-[140px] Featured Hero Slider (Zero arrow/title overlap) */}
-        <PackagesHeroCarousel />
+        <PackagesHeroCarousel slides={rawCatalog.slice(0, 5).map(pkg => ({
+          title: pkg.title,
+          slug: pkg.slug,
+          image: pkg.images[0],
+          destination: pkg.destination,
+          duration: pkg.durationDays + (pkg.durationDays === 1 ? " day" : " days"),
+          price: Number(pkg.pricePerPerson),
+          originalPrice: Number(pkg.originalPrice ?? 0),
+        }))} />
 
         {/* 2 & 3. Unclipped Category Bar, Search + Filter Sheet Trigger, Quick Chips & Sort Header */}
         <PackagesFilterBar

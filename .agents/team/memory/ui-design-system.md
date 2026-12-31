@@ -9,3 +9,5 @@
 
 ## Work Log
 - **2026-12-21:** Created Travelytrips Figma design tokens and User + Partner Dashboard UI/UX mockups (not yet applied to `/account` codebase).
+- **2026-12-31 11:42 +05:30** Updated src/app/globals.css (shared navy, blue and pastel Tailwind palette, shadows, radii and heading spacing), src/components/ui/PackageCard.tsx (responsive media, independent links and controls, supplied ratings only). Verified targeted ESLint, PostCSS/Tailwind compile, git diff --check and npx tsc --noEmit --incremental false. Browser verification coordinated by head. Existing PriceDisplay fallback calculation untouched.
+- 2026-12-31 12:06 | src/components/ui/TravelHeader.tsx photo headers and accessible policy links. Public snapshots reviewed. Final tsc, lint and diff checks passed.

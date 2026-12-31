@@ -63,9 +63,9 @@ export default function PaymentPlanSection({
   const isLockRecommended = lockTotalBeforeWallet > 999
 
   return (
-    <section className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-4">
+    <section className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-4">
       <div>
-        <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-heading">
+        <h3 className="text-base sm:text-lg font-bold text-[var(--text)] font-sans">
           Choose Payment Plan
         </h3>
         <p className="text-xs text-[var(--text-secondary)] mt-1">

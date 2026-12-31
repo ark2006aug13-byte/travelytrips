@@ -1185,7 +1185,7 @@ export function AdminModerationWorkspace({
       {/* ─────────────────────────────────────────────────────────────────── */}
       <div className="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
         {/* Left: Search input */}
-        <div className="relative flex-1 min-w-[240px] max-w-md">
+        <div className="relative flex-1 min-w-0 basis-60 max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -1297,7 +1297,7 @@ export function AdminModerationWorkspace({
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full min-w-[740px] text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50/90 dark:bg-slate-850/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none">
                     {/* Col 1: Checkbox */}
@@ -1753,7 +1753,7 @@ export function AdminModerationWorkspace({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full min-w-[740px] text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50/80 dark:bg-slate-850/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider select-none">
                   <th className="py-3 px-4">Account & Email</th>
@@ -1874,7 +1874,7 @@ export function AdminModerationWorkspace({
       {/* 6. FLOATING BULK ACTION BAR (Bottom of Viewport) */}
       {/* ─────────────────────────────────────────────────────────────────── */}
       {selectedIds.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-slate-950/95 text-white backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-150">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-max max-w-[calc(100%-2rem)] flex-wrap justify-center z-40 bg-slate-900/95 dark:bg-slate-950/95 text-white backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-150">
           <span className="text-xs font-bold bg-blue-600 px-2.5 py-1 rounded-lg">
             {selectedIds.size} Selected
           </span>

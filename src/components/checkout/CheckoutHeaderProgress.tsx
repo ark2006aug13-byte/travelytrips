@@ -19,25 +19,25 @@ export default function CheckoutHeaderProgress({
   currentStep = 2,
 }: CheckoutHeaderProgressProps) {
   return (
-    <div className="space-y-5 mb-6 sm:mb-8">
+    <div className="space-y-4 mb-5 sm:mb-7">
       {/* Top Bar: Back Link + 3-Step Indicator */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <Link
           href={`/packages/${packageSlug}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit"
+          className="inline-flex items-center gap-2 text-sm font-bold rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-sm px-4 py-2.5 text-[var(--accent)] hover:text-[var(--text)] transition-colors w-fit"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to package</span>
         </Link>
 
         {/* 3-Step Booking Progress */}
-        <nav aria-label="Booking progress" className="flex items-center gap-2 sm:gap-3">
+        <nav aria-label="Booking progress" className="flex items-center justify-between gap-1 sm:gap-3">
           {STEPS.map((step, index) => {
             const isCompleted = step.id < currentStep
             const isCurrent = step.id === currentStep
 
             return (
-              <div key={step.id} className="flex items-center gap-2 sm:gap-3">
+              <div key={step.id} aria-current={isCurrent ? "step" : undefined} className="flex items-center gap-1 sm:gap-3">
                 <div className="flex items-center gap-2">
                   <span
                     className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
@@ -64,7 +64,7 @@ export default function CheckoutHeaderProgress({
                 </div>
                 {index < STEPS.length - 1 && (
                   <div
-                    className={`w-5 sm:w-8 h-[1px] ${
+                    className={`w-3 sm:w-8 h-0.5 ${
                       isCompleted ? "bg-[var(--success)]" : "bg-[var(--border-strong)]"
                     }`}
                   />
@@ -77,11 +77,11 @@ export default function CheckoutHeaderProgress({
 
       {/* Page Introduction */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-heading tracking-tight">
-          Complete your booking
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-sans tracking-tight">
+          Complete your <span className="text-[var(--accent)]">booking</span>
         </h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">
-          Your next adventure is just a few steps away.
+          Check your travel dates and traveller details before payment.
         </p>
       </div>
     </div>

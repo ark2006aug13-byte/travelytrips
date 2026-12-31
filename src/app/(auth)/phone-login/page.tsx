@@ -4,7 +4,6 @@ import { useState, useRef, useEffect, Suspense } from "react"
 import { signIn } from "next-auth/react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
-import Image from "next/image"
 import { ArrowLeft, Loader2, Phone, ShieldCheck } from "lucide-react"
 import { sanitizeCallbackUrl } from "@/lib/urlSecurity"
 
@@ -152,166 +151,157 @@ function PhoneLoginContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center p-6">
-      <div className="w-full max-w-md space-y-8">
+    <div className="w-full space-y-8">
 
-        <div>
-          <Link href={`/login${callbackQuery}`}
-            className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors text-sm mb-8">
-            <ArrowLeft className="w-4 h-4" />
-            Back to login
-          </Link>
+      <div>
+        <Link href={`/login${callbackQuery}`}
+          className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors text-sm">
+          <ArrowLeft className="w-4 h-4" />
+          Back to login
+        </Link>
 
-          <div className="flex items-center">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <Image src="/logo-icon.png" alt="travelytrips." width={32} height={32} className="h-8 w-auto object-contain group-hover:scale-105 transition-transform" />
-              <span className="text-2xl font-black font-heading tracking-tight text-[var(--text)]">
-                travelytrips<span className="text-[var(--accent)]">.</span>
-              </span>
-            </Link>
-          </div>
-        </div>
+      </div>
 
-        <div className="premium-panel rounded-3xl p-8 space-y-6">
+      <div className="space-y-5">
 
-          {step === "phone" ? (
-            <>
-              <div className="space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-[var(--accent)]" />
-                </div>
-                <h1 className="text-2xl font-bold text-[var(--text)] font-heading">
-                  Sign in with phone
-                </h1>
-                <p className="text-[var(--text-secondary)] text-sm">
-                  We&apos;ll send you a one-time verification code
-                </p>
+        {step === "phone" ? (
+          <>
+            <div className="space-y-2">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] flex items-center justify-center">
+                <Phone className="w-5 h-5 text-[var(--accent)]" />
               </div>
-
-              {error && (
-                <div className="px-4 py-3 rounded-xl bg-[var(--danger-soft)] border border-[var(--danger-border)] text-[var(--danger)] text-sm">
-                  {error}
-                </div>
-              )}
-
-              <div className="space-y-1">
-                <label className="text-[var(--text-secondary)] text-sm">Phone Number</label>
-                <div className="flex gap-2">
-                  <div className="flex items-center px-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-secondary)] text-sm">
-                    +91
-                  </div>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="98765 43210"
-                    maxLength={10}
-                    className="flex-1 px-4 py-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all text-sm"
-                  />
-                </div>
-              </div>
-
-              <button
-                onClick={sendOtp}
-                disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Sending...</> : "Send OTP"}
-              </button>
-
-              <p className="text-[var(--text-muted)] text-xs text-center">
-                By continuing, you agree to receive an SMS for verification.
+              <h1 className="text-2xl font-bold text-[var(--text)] font-sans tracking-tight">
+                Sign in with phone
+              </h1>
+              <p className="text-[var(--text-secondary)] text-sm">
+                We&apos;ll send you a one-time verification code
               </p>
-            </>
-          ) : (
-            <>
-              <div className="space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--success-soft)] flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5 text-[var(--success)]" />
-                </div>
-                <h1 className="text-2xl font-bold text-[var(--text)] font-heading">
-                  Enter verification code
-                </h1>
-                <p className="text-[var(--text-secondary)] text-sm">
-                  Sent to <span className="text-[var(--text)] font-medium">+91 {phone}</span>
-                </p>
+            </div>
+
+            {error && (
+              <div className="px-4 py-3 rounded-xl bg-[var(--danger-soft)] border border-[var(--danger-border)] text-[var(--danger)] text-sm">
+                {error}
               </div>
+            )}
 
-              {error && (
-                <div className="px-4 py-3 rounded-xl bg-[var(--danger-soft)] border border-[var(--danger-border)] text-[var(--danger)] text-sm">
-                  {error}
+            <div className="space-y-1">
+              <label htmlFor="phone" className="text-[var(--text-secondary)] text-sm">Phone Number</label>
+              <div className="flex gap-2">
+                <div className="flex items-center px-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-secondary)] text-sm">
+                  +91
                 </div>
-              )}
-
-              {/* OTP Input boxes */}
-              <div className="flex gap-2 justify-between">
-                {otp.map((digit, index) => (
-                  <input
-                    key={index}
-                    ref={(el) => { inputRefs.current[index] = el }}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleOtpChange(index, e.target.value)}
-                    onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                    className="w-12 h-14 text-center text-xl font-bold rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all"
-                  />
-                ))}
-              </div>
-
-              {/* New user name field */}
-              <div className="space-y-1">
-                <label className="text-[var(--text-secondary)] text-sm">Your Name (optional)</label>
                 <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="w-full px-4 py-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all text-sm"
+                  id="phone" autoComplete="tel-national" type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="98765 43210"
+                  maxLength={10}
+                  className="flex-1 px-4 py-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all text-sm"
                 />
               </div>
+            </div>
 
-              <button
-                onClick={verifyOtp}
-                disabled={loading}
-                className="w-full py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Verifying...</> : "Verify & Continue"}
-              </button>
+            <button
+              onClick={sendOtp}
+              disabled={loading}
+              className="w-full py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Sending...</> : "Send OTP"}
+            </button>
 
-              <div className="text-center">
-                {resendTimer > 0 ? (
-                  <p className="text-[var(--text-muted)] text-xs">
-                    Resend code in {resendTimer}s
-                  </p>
-                ) : (
-                  <button
-                    onClick={sendOtp}
-                    className="text-[var(--accent)] hover:text-[var(--accent-hover)] text-xs font-medium transition-colors"
-                  >
-                    Resend OTP
-                  </button>
-                )}
+            <p className="text-[var(--text-muted)] text-xs text-center">
+              By continuing, you agree to receive an SMS for verification.
+            </p>
+          </>
+        ) : (
+          <>
+            <div className="space-y-2">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--success-soft)] flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 text-[var(--success)]" />
               </div>
+              <h1 className="text-2xl font-bold text-[var(--text)] font-sans tracking-tight">
+                Enter verification code
+              </h1>
+              <p className="text-[var(--text-secondary)] text-sm">
+                Sent to <span className="text-[var(--text)] font-medium">+91 {phone}</span>
+              </p>
+            </div>
 
-              <button
-                onClick={() => { setStep("phone"); setOtp(["", "", "", "", "", ""]); setError("") }}
-                className="w-full text-[var(--text-secondary)] hover:text-[var(--text)] text-xs transition-colors"
-              >
-                Change phone number
-              </button>
-            </>
-          )}
-        </div>
+            {error && (
+              <div className="px-4 py-3 rounded-xl bg-[var(--danger-soft)] border border-[var(--danger-border)] text-[var(--danger)] text-sm">
+                {error}
+              </div>
+            )}
 
-        <p className="text-center text-[var(--text-secondary)] text-sm">
-          Prefer email?{" "}
-          <Link href={`/login${callbackQuery}`} className="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
-            Sign in with email
-          </Link>
-        </p>
+            {/* OTP Input boxes */}
+            <div className="flex gap-2 justify-between">
+              {otp.map((digit, index) => (
+                <input
+                  key={index}
+                  ref={(el) => { inputRefs.current[index] = el }}
+                  type="text"
+                  inputMode="numeric"
+                  aria-label={`Code digit ${index + 1}`}
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleOtpChange(index, e.target.value)}
+                  onKeyDown={(e) => handleOtpKeyDown(index, e)}
+                  className="min-w-0 flex-1 h-12 text-center text-xl font-bold rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all"
+                />
+              ))}
+            </div>
+
+            {/* New user name field */}
+            <div className="space-y-1">
+              <label htmlFor="name" className="text-[var(--text-secondary)] text-sm">Your Name (optional)</label>
+              <input
+                type="text"
+                id="name" autoComplete="name" value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full px-4 py-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-border-strong)] transition-all text-sm"
+              />
+            </div>
+
+            <button
+              onClick={verifyOtp}
+              disabled={loading}
+              className="w-full py-3.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-medium transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {loading ? <><Loader2 className="w-4 h-4 animate-spin" />Verifying...</> : "Verify & Continue"}
+            </button>
+
+            <div className="text-center">
+              {resendTimer > 0 ? (
+                <p className="text-[var(--text-muted)] text-xs">
+                  Resend code in {resendTimer}s
+                </p>
+              ) : (
+                <button
+                  onClick={sendOtp}
+                  className="text-[var(--accent)] hover:text-[var(--accent-hover)] text-xs font-medium transition-colors"
+                >
+                  Resend OTP
+                </button>
+              )}
+            </div>
+
+            <button
+              onClick={() => { setStep("phone"); setOtp(["", "", "", "", "", ""]); setError("") }}
+              className="w-full text-[var(--text-secondary)] hover:text-[var(--text)] text-xs transition-colors"
+            >
+              Change phone number
+            </button>
+          </>
+        )}
       </div>
+
+      <p className="text-center text-[var(--text-secondary)] text-sm">
+        Prefer email?{" "}
+        <Link href={`/login${callbackQuery}`} className="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
+          Sign in with email
+        </Link>
+      </p>
     </div>
   )
 }
@@ -320,7 +310,7 @@ export default function PhoneLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center">
+        <div className="min-h-36 flex items-center justify-center">
           <Loader2 className="w-8 h-8 text-[var(--accent)] animate-spin" />
         </div>
       }

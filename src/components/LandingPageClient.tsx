@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Sparkles } from "lucide-react"
+import { ArrowRight, ChevronRight, Heart, Headset, Leaf, MapPin, TreePalm, ShieldCheck, Sparkles, Star, Tickets, WandSparkles } from "lucide-react"
+import SavedDestination from "./SavedDestination"
+import { popularDestinations } from "./home/popular"
+import { useWishlist } from "@/context/CartWishlistContext"
 
 // Modular components fulfilling T3, T4, T7, T10
 import StatsStrip from "@/components/StatsStrip"
@@ -12,7 +15,7 @@ import VideoSection from "@/components/VideoModal"
 import ReviewsCarousel from "@/components/ReviewsCarousel"
 import DownloadAppCTA from "@/components/DownloadAppCTA"
 import WeekendGetaways from "@/components/WeekendGetaways"
-import DestinationsSection from "@/components/DestinationsSection"
+
 import AiPlannerForm from "@/components/AiPlannerForm"
 import PackageCard from "@/components/ui/PackageCard"
 import HeroSearchEngine from "@/components/home/HeroSearchEngine"
@@ -59,143 +62,20 @@ type Props = {
   totalApprovedPackages?: number
 }
 
-const DEFAULT_FEATURED_PACKAGES = [
-  {
-    id: "fp-1",
-    title: "Kashmir Paradise on Earth",
-    slug: "kashmir-paradise-on-earth",
-    description: "Srinagar Dal Lake Shikara ride, Gulmarg gondola, and pristine Pahalgam valleys.",
-    country: "India",
-    destination: "Kashmir",
-    category: "HONEYMOON",
-    durationDays: 6,
-    pricePerPerson: 26999,
-    originalPrice: 34999,
-    images: ["https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.9,
-    totalReviews: 320,
-    badge: "🔥 Most Booked",
-  },
-  {
-    id: "fp-2",
-    title: "Himalayan Adventure",
-    slug: "himalayan-adventure",
-    description: "Rohtang Pass snow trails, Solang paragliding, and Kasol pine riverside camps.",
-    country: "India",
-    destination: "Manali & Kasol",
-    category: "ADVENTURE",
-    durationDays: 7,
-    pricePerPerson: 22999,
-    originalPrice: 29999,
-    images: ["https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.9,
-    totalReviews: 290,
-    badge: "⚡ Selling Fast",
-  },
-  {
-    id: "fp-3",
-    title: "Spiti Valley & Chandra Taal Odyssey",
-    slug: "spiti-valley-chandra-taal",
-    description: "High altitude monasteries, Key Gompa, and starlit camping at Chandra Taal Lake.",
-    country: "India",
-    destination: "Spiti Valley",
-    category: "ADVENTURE",
-    durationDays: 8,
-    pricePerPerson: 28499,
-    originalPrice: 36999,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.8,
-    totalReviews: 185,
-    badge: "💎 Best Value",
-  },
-  {
-    id: "fp-4",
-    title: "Maldives Family Resort Vacation",
-    slug: "maldives-family-resort-vacation",
-    description: "Private beach villa with all-inclusive meals, water slides, and coral reef snorkeling.",
-    country: "Maldives",
-    destination: "North Malé Atoll",
-    category: "LUXURY",
-    durationDays: 5,
-    pricePerPerson: 64999,
-    originalPrice: 84999,
-    images: ["https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.9,
-    totalReviews: 210,
-    badge: "🔥 Most Booked",
-  },
-  {
-    id: "fp-5",
-    title: "Kerala Backwaters & Hill Station Escape",
-    slug: "kerala-backwaters-hill-station",
-    description: "Munnar tea mist, Periyar wildlife sanctuary, and premium Alleppey houseboat.",
-    country: "India",
-    destination: "Munnar & Alleppey",
-    category: "HONEYMOON",
-    durationDays: 6,
-    pricePerPerson: 24500,
-    originalPrice: 31999,
-    images: ["https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.9,
-    totalReviews: 440,
-    badge: "💎 Best Value",
-  },
-  {
-    id: "fp-6",
-    title: "Bali Tropical Explorer & Gili Island",
-    slug: "bali-tropical-explorer-gili",
-    description: "Ubud monkey forest, jungle swings, Nusa Penida Kelingking beach, and speedboats.",
-    country: "Indonesia",
-    destination: "Bali & Gili",
-    category: "INTERNATIONAL",
-    durationDays: 7,
-    pricePerPerson: 42999,
-    originalPrice: 54999,
-    images: ["https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.8,
-    totalReviews: 380,
-    badge: "⚡ Selling Fast",
-  },
-  {
-    id: "fp-7",
-    title: "Royal Rajasthan Forts & Palaces Tour",
-    slug: "royal-rajasthan-forts-palaces",
-    description: "Jaipur Amber Fort, Jodhpur Blue City, and romantic Lake Pichola in Udaipur.",
-    country: "India",
-    destination: "Jaipur, Jodhpur & Udaipur",
-    category: "HERITAGE",
-    durationDays: 8,
-    pricePerPerson: 36500,
-    originalPrice: 47999,
-    images: ["https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.9,
-    totalReviews: 295,
-    badge: "🔥 Most Booked",
-  },
-  {
-    id: "fp-8",
-    title: "Singapore & Malaysia Twin Delight Tour",
-    slug: "singapore-malaysia-twin-delight",
-    description: "Marina Bay Sands, Universal Studios, Sentosa cable car, and Kuala Lumpur Petronas.",
-    country: "Singapore & Malaysia",
-    destination: "Singapore & KL",
-    category: "INTERNATIONAL",
-    durationDays: 7,
-    pricePerPerson: 59999,
-    originalPrice: 76999,
-    images: ["https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80"],
-    avgRating: 4.8,
-    totalReviews: 260,
-    badge: "💎 Best Value",
-  },
+const benefits = [
+  { title: "Picked trips", icon: TreePalm, color: "bg-blue-50 text-emerald-600", href: "#featured-packages" },
+  { title: "Secure booking", icon: ShieldCheck, color: "bg-teal-50 text-teal-600", href: "/terms" },
+  { title: "Trip planner", icon: WandSparkles, color: "bg-indigo-50 text-blue-600", href: "#ai-trip-planner-section" },
+  { title: "24/7 support", icon: Headset, color: "bg-sky-50 text-blue-600", href: "/contact" },
+  { title: "Weekend trips", icon: Tickets, color: "bg-orange-50 text-orange-600", href: "/packages?weekend=true" },
 ]
-
 export default function LandingPageClient({
   packages,
   allDestinations = [],
   heroImages = [],
   totalApprovedPackages,
 }: Props) {
+  const {toggleWishlist, isWishlisted} = useWishlist()
   const [searchState, setSearchState] = useState<SmartSearchState>({
     category: "Packages",
     destination: "",
@@ -245,36 +125,85 @@ export default function LandingPageClient({
         heroImages={heroImages}
       />
 
-      {/* Trust Badge & Promotional Flash Sale Carousel */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-1">
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-          <span className="text-amber-500 tracking-wider" aria-hidden="true">
-            ⭐⭐⭐⭐⭐
-          </span>
-          <span>Rated by Verified Travelers • Curated Holiday Packages</span>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-5 gap-1.5 sm:gap-4 mt-4 md:mt-6">
+          {benefits.map(({title, icon: Icon, color, href}) => (
+            <Link href={href} key={title} className={`flex flex-col lg:flex-row items-center justify-center rounded-2xl py-2 sm:py-4 gap-1 lg:gap-3 hover:shadow-md transition-shadow ${color}`}>
+              <Icon className="size-5 sm:size-7" />
+              <span className="text-center max-w-14 lg:max-w-none text-slate-900 text-[10px] sm:text-xs lg:text-sm font-semibold leading-tight">{title}</span>
+            </Link>
+          ))}
         </div>
-      </div>
 
+        <section className="mt-5 md:mt-9">
+          <div className="flex items-center justify-between mb-2 md:mb-4">
+            <h2 className="flex items-center gap-1.5 font-sans font-bold tracking-tight text-lg md:text-3xl">
+              <MapPin className="size-5 md:size-7 text-blue-600"/>Popular Destinations
+            </h2>
+            <Link className="flex items-center gap-1 text-blue-600 dark:text-blue-300 font-semibold text-xs md:text-sm" href="/destinations">View all <ArrowRight size={15}/></Link>
+          </div>
+          <div className="flex overflow-x-auto no-scrollbar snap-x gap-2 md:gap-4 lg:grid lg:grid-cols-6">
+            {popularDestinations.map(dest => (
+              <article key={dest.name} className="relative snap-start shrink-0 w-[32%] sm:w-[22%] lg:w-auto">
+                <Link href={`/destinations/${encodeURIComponent(dest.name.toLowerCase())}`}
+                className="relative overflow-hidden group isolate flex flex-col justify-end aspect-[.84] rounded-2xl md:rounded-3xl p-2 md:p-4 text-white bg-slate-700">
+                <Image src={dest.image} fill unoptimized alt="" className="object-cover -z-20 motion-safe:group-hover:scale-105 transition-transform duration-500"/>
+                <span className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950/90 via-slate-950/10 to-transparent"/>
+                <strong className="text-sm md:text-xl tracking-tight">{dest.name}</strong>
+                <span className="text-[10px] md:text-xs">{dest.subtitle}</span>
+                <ChevronRight className="hidden xl:block absolute bottom-4 right-3 size-5 md:size-7 p-1 rounded-full bg-white/90 text-slate-900"/>
+                </Link>
+                <div className="absolute top-1 right-1"><SavedDestination name={dest.name}/></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {packages.length > 0 && (
+          <section className="mt-5 md:mt-9 mb-6">
+            <div className="flex items-center justify-between mb-2 md:mb-4">
+              <h2 className="flex items-center gap-1.5 font-sans font-bold tracking-tight text-lg md:text-3xl">
+                <Sparkles className="size-5 md:size-7 text-amber-400 fill-amber-400"/>Curated Trips
+              </h2>
+              <Link className="flex items-center gap-1 text-blue-600 dark:text-blue-300 font-semibold text-xs md:text-sm" href="/packages">View all <ArrowRight size={15}/></Link>
+            </div>
+            <div className="flex overflow-x-auto no-scrollbar snap-x gap-2 md:gap-4 lg:grid lg:grid-cols-4">
+              {packages.slice(0,4).map(pkg => {
+                const image = pkg.images[0] || heroImages[0]
+                const saved = isWishlisted(pkg.id)
+                return (
+                  <article key={pkg.id} className="relative isolate snap-start shrink-0 w-[48%] sm:w-[35%] lg:w-auto overflow-hidden rounded-2xl md:rounded-3xl bg-slate-700 text-white">
+                    <Link href={`/packages/${pkg.slug}`} className="relative group flex flex-col justify-end h-full min-h-40 md:min-h-56 p-3 md:p-5 pt-12 md:pt-14">
+                      <Image src={image} fill unoptimized alt="" className="object-cover -z-20 motion-safe:group-hover:scale-105 transition-transform duration-500"/>
+                      <span className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950/95 via-slate-950/45 to-transparent"/>
+                      <strong className="line-clamp-2 text-sm md:text-xl leading-tight">{pkg.title}</strong>
+                      <span className="text-xs mt-1 truncate">{pkg.destination}</span>
+                      <span className="text-[11px] md:text-sm mt-3 font-semibold">{pkg.durationDays} days · ₹{pkg.pricePerPerson.toLocaleString("en-IN")}</span>
+                      {pkg.totalReviews > 0 && <span className="flex gap-1 items-center absolute top-3 left-3 bg-slate-950/70 rounded-full px-2 py-1 text-xs"><Star size={12} className="fill-amber-400 text-amber-400"/>{pkg.avgRating.toFixed(1)}</span>}
+                    </Link>
+                    <button aria-label={`Save ${pkg.title}`} aria-pressed={saved} className="absolute top-1 right-1 size-11 grid place-items-center cursor-pointer" onClick={() => toggleWishlist({...pkg,image})}>
+                      <Heart size={21} className={saved ? "fill-blue-600" : "fill-black/30 drop-shadow-md"}/>
+                    </button>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        )}
+        <details className="rounded-2xl bg-linear-to-r from-teal-50 via-emerald-50 to-teal-100 px-3 py-3 sm:px-6 sm:py-4 text-slate-900">
+          <summary className="flex cursor-pointer items-center gap-2 sm:gap-4">
+            <Leaf className="size-6 sm:size-8 shrink-0 text-emerald-700 fill-emerald-200" />
+            <span className="text-xs sm:text-sm"><strong className="block text-sm sm:text-lg">Travel responsibly</strong>Small steps for greener trips</span>
+            <span className="ml-auto flex shrink-0 items-center gap-1 rounded-full bg-white/80 px-3 py-2 text-xs sm:text-sm font-bold ring-1 ring-teal-800/40">Learn more <ArrowRight size={14} /></span>
+          </summary>
+          <p className="mt-3 text-sm">Carry a refillable bottle, choose locally owned stays and use public transport when you can. On trails, stick to marked paths and take your waste back with you.</p>
+        </details>
+      </div>
       <div className="max-w-7xl mx-auto md:px-6 lg:px-8">
         <FlashSaleBanner />
       </div>
-
-
-      {/* ══════════════════════════════════════════════════════════════
-          2. FAVOURITE TRIPS (2-Up Horizontal Slider)
-      ══════════════════════════════════════════════════════════════ */}
       <FavouriteTrips />
-
-      {/* ══════════════════════════════════════════════════════════════
-          3. WEEKEND GETAWAYS (2-Up Horizontal Slider)
-      ══════════════════════════════════════════════════════════════ */}
       <WeekendGetaways />
-
-      {/* ══════════════════════════════════════════════════════════════
-          4. POPULAR DESTINATIONS (Domestic / International Grid)
-      ══════════════════════════════════════════════════════════════ */}
-      <DestinationsSection />
-
       {/* ══════════════════════════════════════════════════════════════
           5. FEATURED HOLIDAY PACKAGES (2-Up Mobile, 4-Card Desktop Grid)
       ══════════════════════════════════════════════════════════════ */}
@@ -311,7 +240,7 @@ export default function LandingPageClient({
 
         {/* 2 cards per screen on mobile, 4-col on desktop (2 rows of 4 = 8 total) */}
         <div className="flex items-stretch md:grid md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 overflow-x-auto no-scrollbar scrollbar-hide snap-x snap-mandatory px-4 sm:px-6 md:px-0 pb-2 md:pb-0 scroll-pl-4 sm:scroll-pl-6 md:scroll-pl-0">
-          {(packages && packages.length > 0 ? packages.slice(0, 8) : DEFAULT_FEATURED_PACKAGES).map((pkg: Package) => (
+          {packages.slice(0, 8).map((pkg: Package) => (
             <PackageCard
               key={pkg.id}
               id={pkg.id}

@@ -12,3 +12,4 @@
   - **Files Touched:** `src/app/api/ai-planner/route.ts`, `src/app/(main)/packages/[slug]/book/BookingPageContent.tsx`
   - **Verification Run:** `npx tsc --noEmit` and `npx eslint` on both files passed (exit code 0).
   - **Known Issues / Next Notes:** None.
+- 2026-12-31 12:06 | src/app/(main)/ai-planner/page.tsx and src/components/AiPlannerForm.tsx. Photo header and improved form contrast. No AI actions submitted. Final tsc, lint and diff checks passed.

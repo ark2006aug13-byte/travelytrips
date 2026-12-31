@@ -184,8 +184,8 @@ export default function ProviderCouponsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24 pb-20">
-      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
+    <div className="pb-10">
+      <div className="max-w-6xl mx-auto space-y-5 sm:space-y-8">
         
         {/* Header */}
         <div className="space-y-4">
@@ -229,15 +229,15 @@ export default function ProviderCouponsPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           
           {/* Create Form */}
-          <form onSubmit={handleCreateCoupon} className="lg:col-span-5 p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm space-y-4">
+          <form onSubmit={handleCreateCoupon} className="xl:col-span-5 p-4 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm space-y-4">
             <h2 className="text-base font-bold text-[var(--text)] font-heading flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--accent)]" /> Create Coupon
             </h2>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-[var(--text-secondary)] font-medium">Promo Code</label>
                 <input
@@ -287,7 +287,7 @@ export default function ProviderCouponsPage() {
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-[var(--text-secondary)] font-medium">Discount Type</label>
                 <select
@@ -312,7 +312,7 @@ export default function ProviderCouponsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-[var(--text-secondary)] font-medium">Min Booking Value (₹)</label>
                 <input
@@ -335,7 +335,7 @@ export default function ProviderCouponsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-[var(--text-secondary)] font-medium">Start Date</label>
                 <input
@@ -358,7 +358,7 @@ export default function ProviderCouponsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-[var(--text-secondary)] font-medium">Usage Limit Total</label>
                 <input
@@ -403,7 +403,7 @@ export default function ProviderCouponsPage() {
           </form>
 
           {/* List */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="xl:col-span-7 min-w-0 space-y-4">
             <h2 className="text-base font-bold text-[var(--text)] font-heading">My Scoped Coupons</h2>
             {coupons.length === 0 ? (
               <div className="p-12 text-center rounded-3xl border border-[var(--border)] bg-[var(--surface)]">

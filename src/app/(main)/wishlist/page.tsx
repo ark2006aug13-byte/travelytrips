@@ -1,58 +1,41 @@
 "use client"
 
 import { useWishlist } from "@/context/CartWishlistContext"
+import TravelHeader from "@/components/ui/TravelHeader"
 import Link from "next/link"
 import Image from "next/image"
-import { useRouter } from "next/navigation"
+import { SavedPlaces } from "@/components/SavedDestination"
 import { useSession } from "next-auth/react"
-import { useEffect } from "react"
-import { Heart, ArrowRight, Trash2, Star, ArrowLeft } from "lucide-react"
+
+import { Heart, ArrowRight, Trash2, Star } from "lucide-react"
 
 export default function WishlistPage() {
   const { status } = useSession()
-  const router = useRouter()
-
-  useEffect(() => {
-    if (status === "unauthenticated") {
-      router.push("/login?callbackUrl=" + encodeURIComponent(window.location.pathname))
-    }
-  }, [status, router])
-
   const { wishlist, removeFromWishlist } = useWishlist()
 
   const formatPrice = (price: number) =>
     `₹${price.toLocaleString("en-IN")}`
 
-  if (status === "loading" || status === "unauthenticated") {
-    return (
-      <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center pt-24">
-        <div className="text-[var(--text-secondary)] text-sm animate-pulse">
-          Verifying session status...
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <div className="min-h-screen bg-[var(--bg)] pt-4 pb-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="mb-10 flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-extrabold text-[var(--text)] font-heading">My Saved Trips</h1>
-            <p className="text-[var(--text-secondary)] text-sm mt-1">Keep track of your dream vacations and book whenever you are ready.</p>
-          </div>
-          <Link
-            href="/packages"
-            className="inline-flex items-center gap-2 text-sm text-[var(--accent)] hover:text-[var(--accent-hover)] font-bold transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Find More Packages
-          </Link>
+        <div className="mb-5">
+          <TravelHeader title="My saved trips" caption="Keep your favourite places and packages together." photo="1537996194471-e657df975ab4">
+            <Link href="/packages" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50">
+              Explore packages <ArrowRight size={16} />
+            </Link>
+          </TravelHeader>
         </div>
 
-        {wishlist.length > 0 ? (
+        <SavedPlaces />
+        {status === "loading" ? (
+          <div role="status" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <span className="sr-only">Loading saved packages</span>
+            {[1, 2, 3, 4].map(n => <div key={n} className="h-48 rounded-2xl bg-blue-100/60 dark:bg-slate-800 motion-safe:animate-pulse" />)}
+          </div>
+        ) : wishlist.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {wishlist.map((pkg) => (
               <div
@@ -74,7 +57,7 @@ export default function WishlistPage() {
                   {/* Remove Button Overlay */}
                   <button
                     onClick={() => removeFromWishlist(pkg.id)}
-                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-red-500 flex items-center justify-center shadow-md transition-all active:scale-95 cursor-pointer"
+                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-blue-600 flex items-center justify-center shadow-md transition-all active:scale-95 cursor-pointer"
                     title="Remove from Wishlist"
                   >
                     <Trash2 className="w-4.5 h-4.5" />
@@ -93,7 +76,7 @@ export default function WishlistPage() {
                     <p className="text-[var(--text-muted)] text-[10px] font-extrabold uppercase tracking-wider">
                       📍 {pkg.destination}
                     </p>
-                    <h3 className="text-[var(--text)] font-bold text-base line-clamp-2 font-heading leading-snug group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="text-[var(--text)] font-bold text-base line-clamp-2 font-sans leading-snug group-hover:text-[var(--accent)] transition-colors">
                       <Link href={`/packages/${pkg.slug}`}>
                         {pkg.title}
                       </Link>
@@ -122,19 +105,19 @@ export default function WishlistPage() {
           </div>
         ) : (
           /* Empty State */
-          <div className="max-w-md mx-auto text-center py-20 px-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
-            <div className="w-16 h-16 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-6">
-              <Heart className="w-8 h-8 fill-red-500" />
+          <div className="mx-auto text-center py-9 px-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+            <div className="w-16 h-16 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center mx-auto mb-6">
+              <Heart className="w-8 h-8 fill-blue-600" />
             </div>
-            <h2 className="text-xl font-bold text-[var(--text)] font-heading">Your wishlist is empty</h2>
+            <h2 className="text-xl font-bold text-[var(--text)] font-sans">No packages saved yet</h2>
             <p className="text-[var(--text-secondary)] text-sm mt-2 max-w-xs mx-auto">
-              Save your favorite trips here so you can find them easily later.
+              Use the heart on a package to save it here.
             </p>
             <Link
-              href="/packages"
+              href="/destinations"
               className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold transition-all shadow-[var(--shadow)] hover:-translate-y-0.5"
             >
-              Explore Packages
+              Discover destinations
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

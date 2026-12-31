@@ -309,8 +309,8 @@ export default function AiPlannerForm({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Destination Field */}
-          <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1">
               Destination
             </label>
             <div className="flex items-center gap-2">
@@ -320,14 +320,14 @@ export default function AiPlannerForm({
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
                 placeholder="Where to? (e.g. Bali, Swiss Alps)"
-                className="w-full bg-transparent text-sm font-medium text-white outline-none placeholder-slate-500"
+                className="min-w-0 w-full bg-transparent text-base sm:text-sm font-semibold text-slate-900 dark:text-white outline-none placeholder-slate-500"
               />
             </div>
           </div>
 
           {/* Duration Selector */}
-          <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1">
               Duration
             </label>
             <div className="flex items-center gap-2">
@@ -335,18 +335,18 @@ export default function AiPlannerForm({
               <select
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                className="w-full bg-transparent text-sm font-medium text-white outline-none cursor-pointer"
+                className="min-w-0 w-full bg-transparent text-base sm:text-sm font-semibold text-slate-900 dark:text-white outline-none cursor-pointer"
               >
-                <option value="3 Days / 2 Nights" className="bg-slate-900 text-white">
+                <option value="3 Days / 2 Nights" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   3 Days (Weekend Escape)
                 </option>
-                <option value="5 Days / 4 Nights" className="bg-slate-900 text-white">
+                <option value="5 Days / 4 Nights" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   5 Days (Popular Choice)
                 </option>
-                <option value="7 Days / 6 Nights" className="bg-slate-900 text-white">
+                <option value="7 Days / 6 Nights" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   7 Days (Full Holiday)
                 </option>
-                <option value="10+ Days" className="bg-slate-900 text-white">
+                <option value="10+ Days" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   10+ Days (Grand Tour)
                 </option>
               </select>
@@ -354,8 +354,8 @@ export default function AiPlannerForm({
           </div>
 
           {/* Travel Style Selector */}
-          <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 block mb-1">
               Travel Style
             </label>
             <div className="flex items-center gap-2">
@@ -363,21 +363,21 @@ export default function AiPlannerForm({
               <select
                 value={travelStyle}
                 onChange={(e) => setTravelStyle(e.target.value)}
-                className="w-full bg-transparent text-sm font-medium text-white outline-none cursor-pointer"
+                className="min-w-0 w-full bg-transparent text-base sm:text-sm font-semibold text-slate-900 dark:text-white outline-none cursor-pointer"
               >
-                <option value="Adventure & Sightseeing" className="bg-slate-900 text-white">
+                <option value="Adventure & Sightseeing" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   Adventure & Sightseeing
                 </option>
-                <option value="Romantic & Relaxing" className="bg-slate-900 text-white">
+                <option value="Romantic & Relaxing" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   Romantic & Relaxing
                 </option>
-                <option value="Family Friendly" className="bg-slate-900 text-white">
+                <option value="Family Friendly" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   Family Friendly
                 </option>
-                <option value="Budget Backpacker" className="bg-slate-900 text-white">
+                <option value="Budget Backpacker" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   Budget Backpacker
                 </option>
-                <option value="Luxury Retreat" className="bg-slate-900 text-white">
+                <option value="Luxury Retreat" className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
                   Luxury Retreat
                 </option>
               </select>

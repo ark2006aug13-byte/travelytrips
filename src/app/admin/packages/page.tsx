@@ -92,7 +92,6 @@ export default async function AdminPackagesPage({
 
   return (
     <div className="space-y-6">
-      <div className="h-2"></div>
       <div>
         <h1 className="text-3xl font-bold text-[var(--text)] font-heading">Packages &amp; Moderation</h1>
         <p className="text-[var(--text-secondary)] mt-1">

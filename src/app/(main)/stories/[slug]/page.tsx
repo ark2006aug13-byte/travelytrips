@@ -38,12 +38,11 @@ export default async function StoryDetailPage({
     story.userBadge === "Local Guide"
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-20">
-      <div className="h-10"></div>
+    <div className="min-h-screen bg-[var(--bg)] pb-10 max-w-7xl mx-auto sm:px-6 sm:pt-5">
       {/* Cover Image */}
-      <div className="relative h-[45vh] md:h-[55vh] overflow-hidden">
+      <div className="relative min-h-80 h-[45vh] md:h-[55vh] sm:rounded-3xl overflow-hidden">
         <Image src={story.coverImage} alt={story.title} fill sizes="100vw" unoptimized className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-black/30 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-black/40 to-black/20" />
 
         <Link
           href="/stories"
@@ -57,7 +56,7 @@ export default async function StoryDetailPage({
             <p className="text-white/70 text-sm font-medium mb-2 flex items-center gap-1.5">
               <MapPin className="w-4 h-4" /> {locationLabel}
             </p>
-            <h1 className="text-3xl md:text-5xl font-bold text-white font-heading leading-tight">
+            <h1 className="text-3xl md:text-5xl font-bold text-white font-sans leading-tight">
               {story.title}
             </h1>
           </div>
@@ -121,7 +120,7 @@ export default async function StoryDetailPage({
                 )}
               </div>
               <div className="flex-1">
-                <h3 className="text-[var(--text)] font-bold text-xl font-heading mb-2 group-hover:text-[var(--accent)] transition-colors">
+                <h3 className="text-[var(--text)] font-bold text-xl font-sans mb-2 group-hover:text-[var(--accent)] transition-colors">
                   {story.package.title}
                 </h3>
                 <div className="flex items-center gap-4 text-[var(--text-secondary)] text-sm mb-3">

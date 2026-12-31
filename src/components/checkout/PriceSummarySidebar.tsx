@@ -62,9 +62,9 @@ export default function PriceSummarySidebar({
   return (
     <>
       <div className="space-y-5">
-        <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-5">
+        <div className="p-5 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_rgba(24,58,112,0.06)] space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-lg font-bold text-[var(--text)] font-heading">
+            <h3 className="text-lg font-bold text-[var(--text)] font-sans">
               Price Summary
             </h3>
             {isUpdatingPricing && (
@@ -245,7 +245,7 @@ export default function PriceSummarySidebar({
               type="button"
               onClick={onSubmitBooking}
               disabled={isBooking || !canSubmit || isPlanSyncing}
-              className="w-full py-3.5 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full py-3.5 px-5 min-h-12 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
               {isBooking ? (
                 <>
@@ -269,7 +269,7 @@ export default function PriceSummarySidebar({
       </div>
 
       {/* Mobile Sticky Bottom Payment Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--elevated)] border-t border-[var(--border)] px-4 py-3 pb-safe shadow-lg">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 rounded-t-3xl bg-[var(--elevated)] border-t border-[var(--border)] px-4 py-3 pb-safe shadow-[0_-6px_24px_rgba(17,53,103,0.1)]">
         <div className="max-w-5xl mx-auto space-y-2">
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[var(--success)]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -289,7 +289,7 @@ export default function PriceSummarySidebar({
               type="button"
               onClick={onSubmitBooking}
               disabled={isBooking || !canSubmit || isPlanSyncing}
-              className="flex-1 max-w-xs py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 max-w-xs py-3 px-4 min-h-12 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] font-bold text-xs sm:text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 cursor-pointer"
             >
               {isBooking ? (
                 <>

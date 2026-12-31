@@ -147,7 +147,7 @@ export default function ReferralDashboard() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans pt-6 pb-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-8">
         
         {/* Top Back Navigation */}
         <div className="flex items-center justify-between">
@@ -169,7 +169,7 @@ export default function ReferralDashboard() {
         </div>
 
         {/* ── T14(b): HERO BAND: "Earn ₹500 per referral" ── */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-6 sm:p-10 shadow-xl">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-5 sm:p-10 shadow-md">
           {/* Ambient Glow Orbs */}
           <div className="absolute -top-12 -right-12 w-64 h-64 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -180,7 +180,7 @@ export default function ReferralDashboard() {
               <span>Travelytrips Referral Program</span>
             </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-3xl sm:text-4xl lg:text-5xl font-black font-sans tracking-tight leading-tight">
               Earn ₹500 per referral
             </h1>
 
@@ -193,7 +193,7 @@ export default function ReferralDashboard() {
         {/* ── T14(b): 3-STEP HOW IT WORKS ── */}
         <section className="space-y-4">
           <div className="text-center sm:text-left">
-            <h2 className="text-xl font-black font-heading tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-xl font-black font-sans tracking-tight text-slate-900 dark:text-white">
               How It Works
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -356,7 +356,7 @@ export default function ReferralDashboard() {
               <Wallet className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-2xl font-black font-heading text-slate-900 dark:text-white">
+              <p className="text-2xl font-black font-sans text-slate-900 dark:text-white">
                 {formatINR(totalEarned)}
               </p>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
@@ -371,7 +371,7 @@ export default function ReferralDashboard() {
               <Clock className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-2xl font-black font-heading text-slate-900 dark:text-white">
+              <p className="text-2xl font-black font-sans text-slate-900 dark:text-white">
                 {formatINR(pendingRewards)}
               </p>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
@@ -386,7 +386,7 @@ export default function ReferralDashboard() {
               <Users className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-2xl font-black font-heading text-slate-900 dark:text-white">
+              <p className="text-2xl font-black font-sans text-slate-900 dark:text-white">
                 {successfulReferrals.length}
               </p>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">

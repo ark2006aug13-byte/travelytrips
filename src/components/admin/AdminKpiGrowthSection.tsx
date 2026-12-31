@@ -568,7 +568,7 @@ export function AdminKpiGrowthSection({
       {/* ───────────────────────────────────────────────────────────────────── */}
       {/* SECTION 2: EXECUTIVE KPI STRIP (5 COMPACT CARDS, ZERO DEAD SPACE)     */}
       {/* ───────────────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
         {/* CARD 1: Total Platform GMV */}
         <div
           role="button"
@@ -799,9 +799,9 @@ export function AdminKpiGrowthSection({
       {/* ───────────────────────────────────────────────────────────────────── */}
       {/* SECTION 3: GROWTH, MARKETING & MERCHANDISING ROW (12-COL GRID)         */}
       {/* ───────────────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-5">
         {/* ── LEFT CARD (7 COLS): REVENUE & BOOKING VELOCITY ── */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div className="xl:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
           <div>
             {/* Header + Segmented Tabs */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -861,7 +861,7 @@ export function AdminKpiGrowthSection({
             {activeVelocityTab === "revenue" && (
               <div className="mt-4 space-y-4">
                 {/* Micro metrics header */}
-                <div className="grid grid-cols-3 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Total Platform GMV
@@ -1168,7 +1168,7 @@ export function AdminKpiGrowthSection({
         </div>
 
         {/* ── RIGHT CARD (5 COLS): MARKETING & SUPPLY-DEMAND INTELLIGENCE ── */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
+        <div className="xl:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
           <div>
             {/* Header */}
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800">

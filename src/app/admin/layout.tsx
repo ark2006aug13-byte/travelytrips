@@ -1,3 +1,4 @@
+import portal from "@/components/admin/Portal.module.css"
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import AdminTopBar from "@/components/admin/AdminTopBar"
@@ -63,12 +64,12 @@ export default async function AdminLayout({
       {/* ── DEDICATED ADMIN TOP BAR (60px Sticky Header) ── */}
       <AdminTopBar user={session.user} />
 
-      <div className="flex flex-1 relative">
+      <div className="flex flex-col md:flex-row flex-1 relative">
         {/* ── FIXED LEFT SIDEBAR (240px) & MOBILE RESPONSIVE STRIP ── */}
         <AdminSidebar counts={sidebarCounts} />
 
         {/* ── MAIN CONTENT CONTAINER (High-craft Enterprise Surface) ── */}
-        <main className="flex-1 md:ml-[240px] p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-60px)] bg-[var(--bg)]">
+        <main className={`${portal.workspace} min-w-0 flex-1 bg-linear-to-b from-blue-50/80 to-transparent to-[18rem] dark:from-blue-950/25 md:ml-[240px] p-4 sm:p-6 lg:p-8 min-h-[calc(100vh-60px)] bg-[var(--bg)]`}>
           {children}
         </main>
       </div>

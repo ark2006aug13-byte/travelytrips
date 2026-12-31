@@ -1,5 +1,7 @@
 "use client"
 
+import TravelHeader from "@/components/ui/TravelHeader"
+
 import { useState } from "react"
 import Image from "next/image"
 import { signOut, useSession } from "next-auth/react"
@@ -116,21 +118,18 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24">
-      <div className="max-w-2xl mx-auto px-6 py-8 space-y-6">
+    <div className="min-h-screen bg-[var(--bg)] pt-4">
+      <div className="max-w-2xl mx-auto px-3 sm:px-6 py-2 space-y-6">
 
-        <div>
-          <h1 className="text-4xl font-bold text-[var(--text)] font-heading">Profile</h1>
-          <p className="text-[var(--text-secondary)] mt-1">Manage your account details</p>
-        </div>
+        <TravelHeader title="My profile" caption="Manage your account details" photo="1506744038136-46273834b3fb" />
 
         {/* Avatar */}
-        <div className="flex items-center gap-4 p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+        <div className="flex items-center gap-4 p-5 wrap-anywhere rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
           <div className="w-16 h-16 rounded-full bg-[var(--accent-soft)] border-2 border-[color:var(--accent-border-strong)] flex items-center justify-center overflow-hidden flex-shrink-0">
             {session?.user?.image ? (
               <Image src={session.user.image} alt="" width={64} height={64} unoptimized className="w-full h-full object-cover" />
             ) : (
-              <span className="text-[var(--accent)] text-2xl font-bold font-heading">
+              <span className="text-[var(--accent)] text-2xl font-bold font-sans">
                 {session?.user?.name?.[0]?.toUpperCase() ?? "U"}
               </span>
             )}

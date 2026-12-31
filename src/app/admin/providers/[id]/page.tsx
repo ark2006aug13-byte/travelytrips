@@ -105,7 +105,6 @@ export default async function AdminProviderDetailPage({
 
   return (
     <div className="space-y-8 max-w-5xl">
-      <div className="h-2"></div>
 
       {/* Back */}
       <div>

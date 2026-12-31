@@ -27,8 +27,7 @@ export default async function ProviderStoriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="h-5"></div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-y-3">
         <div>
           <h1 className="text-3xl font-bold text-[var(--text)] font-heading flex items-center gap-2">
             <BookText className="w-7 h-7 text-[var(--accent)]" />
@@ -56,12 +55,12 @@ export default async function ProviderStoriesPage() {
         <div className="space-y-4">
           {stories.map((story) => (
             <div key={story.id} className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] transition-all">
-              <div className="flex gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[var(--surface-2)] flex-shrink-0">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <div className="relative w-full h-36 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[var(--surface-2)] flex-shrink-0">
                   <Image src={story.coverImage} alt={story.title} fill unoptimized className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <h3 className="text-[var(--text)] font-semibold font-heading mb-1">{story.title}</h3>
                       <p className="text-[var(--accent)] text-xs font-medium flex items-center gap-1">
@@ -79,12 +78,12 @@ export default async function ProviderStoriesPage() {
 
                   <p className="text-[var(--text-secondary)] text-sm mt-2 line-clamp-1">{story.excerpt}</p>
 
-                  <div className="flex items-center gap-4 mt-3 text-[var(--text-muted)] text-xs">
+                  <div className="flex flex-wrap items-center gap-4 mt-3 text-[var(--text-muted)] text-xs">
                     <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {story.views} views</span>
                     <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {formatDate(story.createdAt)}</span>
                   </div>
 
-                  <div className="flex items-center gap-4 mt-3 pt-3 border-t border-[var(--border)]">
+                  <div className="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-[var(--border)]">
                     <Link href={`/stories/${story.slug}`} target="_blank"
                       className="flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text)] text-xs transition-colors">
                       <Eye className="w-3 h-3" /> View live

@@ -232,11 +232,11 @@ export default function AccountDashboardClient({
   return (
     <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans pb-16">
       {/* Top Banner Header */}
-      <div className="border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="border-b border-blue-100 dark:border-slate-800 bg-linear-to-r from-sky-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="relative">
+              <div className="relative shrink-0">
                 <Image
                   src={user.image}
                   alt={user.name}
@@ -249,7 +249,7 @@ export default function AccountDashboardClient({
                   {currentRole}
                 </span>
               </div>
-              <div>
+              <div className="min-w-0 wrap-anywhere">
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                   {user.name}
                 </h1>
@@ -304,10 +304,10 @@ export default function AccountDashboardClient({
 
       {/* Main Content Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-8">
           {/* Left Sidebar Navigation */}
-          <div className="lg:col-span-1 space-y-4">
-            <div className="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
+          <div className="contents lg:block lg:col-span-1 lg:space-y-4">
+            <div className="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex overflow-x-auto gap-1 lg:block lg:space-y-1">
               {[
                 { id: "bookings", label: "My Bookings", icon: Calendar, count: bookings.length },
                 { id: "wishlist", label: "Saved Bucket List", icon: Heart, count: wishlist.length },
@@ -329,7 +329,7 @@ export default function AccountDashboardClient({
                       setActiveTab(tab.id)
                       router.push(`/account?tab=${tab.id}`, { scroll: false })
                     }}
-                    className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all ${
+                    className={`shrink-0 lg:w-full flex gap-2 items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all ${
                       isActive
                         ? "bg-blue-600 text-white shadow-sm"
                         : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
@@ -365,7 +365,7 @@ export default function AccountDashboardClient({
                 )
               })}
 
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 mt-2">
+              <div className="shrink-0 lg:pt-2 lg:border-t border-slate-100 dark:border-slate-800 lg:mt-2">
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
                   className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
@@ -514,7 +514,7 @@ export default function AccountDashboardClient({
           </div>
 
           {/* Right Viewport Content */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 row-start-2 lg:row-auto lg:col-span-3">
             {/* ──────────────── TAB 1: MY BOOKINGS ──────────────── */}
             {activeTab === "bookings" && (
               <div className="space-y-6">
@@ -525,7 +525,7 @@ export default function AccountDashboardClient({
                   </div>
 
                   {/* Filter Pills */}
-                  <div className="flex p-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 self-start">
+                  <div className="flex max-w-full overflow-x-auto p-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 self-start">
                     {(["ALL", "CONFIRMED", "COMPLETED", "CANCELLED"] as const).map((filter) => (
                       <button
                         key={filter}

@@ -83,7 +83,6 @@ export default function NewStoryPage() {
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <div className="h-5"></div>
       <div>
         <Link href="/provider/stories"
           className="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] text-sm mb-4 transition-colors">

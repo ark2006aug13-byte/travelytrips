@@ -1,5 +1,7 @@
 "use client"
 
+import TravelHeader from "@/components/ui/TravelHeader"
+
 import { useState } from "react"
 import Link from "next/link"
 import {
@@ -134,7 +136,7 @@ export default function BecomeProviderClient({
                 </span>
                 <span className="text-xs text-slate-400">Zero paperwork or waiting</span>
               </div>
-              <h2 className="text-sm sm:text-base font-bold text-white mt-1 font-heading">
+              <h2 className="text-sm sm:text-base font-bold text-white mt-1 font-sans">
                 ✨ Looking to test or demo the Tour Operator Portal for friends?
               </h2>
               <p className="text-xs text-slate-300 mt-0.5">
@@ -270,16 +272,10 @@ export default function BecomeProviderClient({
   // Unauthenticated gate
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[var(--bg)] pt-24 px-6 pb-16">
-        <div className="max-w-2xl mx-auto py-8 space-y-8">
-          <div>
-            <h1 className="text-4xl font-bold text-[var(--text)] font-heading mb-2">
-              Become a Provider
-            </h1>
-            <p className="text-[var(--text-secondary)]">
-              List your travel packages and reach thousands of travelers on Travelytrips.
-            </p>
-          </div>
+      <div className="min-h-screen bg-[var(--bg)] pt-4 px-3 sm:px-6 pb-12">
+        <div className="max-w-4xl mx-auto py-2 space-y-5">
+          <TravelHeader title="Become a provider" photo="1626621341517-bbf3d9990a23"
+            caption="List your travel packages and reach travellers on Travelytrips." />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
@@ -302,7 +298,7 @@ export default function BecomeProviderClient({
             <div className="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] border border-[color:var(--accent-border)] flex items-center justify-center mx-auto">
               <LogIn className="w-6 h-6 text-[var(--accent)]" />
             </div>
-            <h2 className="text-xl font-bold text-[var(--text)] font-heading">
+            <h2 className="text-xl font-bold text-[var(--text)] font-sans">
               Sign in to start onboarding
             </h2>
             <p className="text-[var(--text-secondary)] text-sm max-w-md mx-auto">
@@ -323,7 +319,7 @@ export default function BecomeProviderClient({
   // Verified state
   if (provider?.status === "VERIFIED") {
     return (
-      <div className="min-h-screen bg-[var(--bg)] pt-24 flex items-center justify-center px-6 pb-16">
+      <div className="min-h-screen bg-[var(--bg)] pt-4 flex items-center justify-center px-3 sm:px-6 pb-12">
         <div className="max-w-lg w-full p-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-center space-y-5">
           <div className="w-16 h-16 rounded-2xl bg-[var(--success-soft)] border border-[color:var(--success-border)] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8 text-[var(--success)]" />
@@ -332,7 +328,7 @@ export default function BecomeProviderClient({
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--success-soft)] border border-[color:var(--success-border)] text-[var(--success)] text-xs font-medium mb-3">
               Verified Provider
             </span>
-            <h1 className="text-2xl font-bold text-[var(--text)] font-heading">
+            <h1 className="text-2xl font-bold text-[var(--text)] font-sans">
               {provider.businessName}
             </h1>
             <p className="text-[var(--text-secondary)] text-sm mt-2 leading-relaxed">
@@ -361,14 +357,14 @@ export default function BecomeProviderClient({
   // Suspended state
   if (provider?.status === "SUSPENDED") {
     return (
-      <div className="min-h-screen bg-[var(--bg)] pt-24 flex items-center justify-center px-6 pb-16">
+      <div className="min-h-screen bg-[var(--bg)] pt-4 flex items-center justify-center px-3 sm:px-6 pb-12">
         <div className="max-w-lg w-full p-8 rounded-2xl border border-[color:var(--danger-border)] bg-[var(--surface)] space-y-5">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-2xl bg-[var(--danger-soft)] border border-[color:var(--danger-border)] flex items-center justify-center flex-shrink-0">
               <XCircle className="w-6 h-6 text-[var(--danger)]" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-[var(--text)] font-heading">
+              <h1 className="text-xl font-bold text-[var(--text)] font-sans">
                 Provider Account Suspended
               </h1>
               <p className="text-[var(--text-secondary)] text-xs mt-0.5">
@@ -454,8 +450,8 @@ export default function BecomeProviderClient({
     ]
 
     return (
-      <div className="min-h-screen bg-[var(--bg)] pt-24 px-6 pb-16">
-        <div className="max-w-2xl mx-auto py-8 space-y-6">
+      <div className="min-h-screen bg-[var(--bg)] pt-4 px-3 sm:px-6 pb-12">
+        <div className="max-w-2xl mx-auto py-2 space-y-6">
           {renderDemoBanner()}
           <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -467,7 +463,7 @@ export default function BecomeProviderClient({
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[var(--warning-soft)] border border-[color:var(--warning-border)] text-[var(--warning)] text-xs font-medium">
                     Verification Pending
                   </span>
-                  <h1 className="text-2xl font-bold text-[var(--text)] font-heading mt-1">
+                  <h1 className="text-2xl font-bold text-[var(--text)] font-sans mt-1">
                     {provider.businessName}
                   </h1>
                 </div>
@@ -488,7 +484,7 @@ export default function BecomeProviderClient({
 
             {/* Verification Tracker Checklist */}
             <div className="space-y-3 pt-2 font-sans">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] font-heading">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] font-sans">
                 Application Verification Tracker
               </h2>
               {checklist.map((item) => (
@@ -531,12 +527,12 @@ export default function BecomeProviderClient({
   const isUpdatingPending = provider?.status === "PENDING" && editingExisting
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24 px-6 pb-16">
-      <div className="max-w-3xl mx-auto py-8">
+    <div className="min-h-screen bg-[var(--bg)] pt-4 px-3 sm:px-6 pb-12">
+      <div className="max-w-3xl mx-auto py-2">
         {renderDemoBanner()}
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-6 rounded-3xl bg-blue-50 dark:bg-slate-900 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-bold text-[var(--text)] font-heading mb-2">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text)] font-sans mb-2">
               {isRejected
                 ? "Update & Resubmit Application"
                 : isUpdatingPending
@@ -563,7 +559,7 @@ export default function BecomeProviderClient({
           <div className="mb-6 p-5 rounded-2xl bg-[var(--danger-soft)] border border-[color:var(--danger-border)] flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-[var(--danger)] flex-shrink-0 mt-0.5" />
             <div>
-              <h2 className="text-sm font-semibold text-[var(--danger)] font-heading">
+              <h2 className="text-sm font-semibold text-[var(--danger)] font-sans">
                 Application Changes Requested by Admin
               </h2>
               <p className="text-sm text-[var(--text)] mt-1 leading-relaxed">
@@ -655,7 +651,7 @@ export default function BecomeProviderClient({
           <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-5">
             {step === 1 && (
               <>
-                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-heading">
+                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-sans">
                   <Building2 className="w-4 h-4 text-[var(--accent)]" />
                   Step 1: Business Info &amp; Capabilities
                 </h2>
@@ -670,7 +666,7 @@ export default function BecomeProviderClient({
 
             {step === 2 && (
               <>
-                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-heading">
+                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-sans">
                   <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
                   Step 2: KYC &amp; Tax Verification
                 </h2>
@@ -685,7 +681,7 @@ export default function BecomeProviderClient({
 
             {step === 3 && (
               <>
-                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-heading">
+                <h2 className="text-[var(--text)] font-semibold flex items-center gap-2 font-sans">
                   <Landmark className="w-4 h-4 text-[var(--accent)]" />
                   Step 3: Bank &amp; Payout Setup
                 </h2>

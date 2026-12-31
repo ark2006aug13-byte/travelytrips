@@ -214,8 +214,8 @@ export default function AdminCouponsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pt-24 pb-20">
-      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
+    <div className="pb-10">
+      <div className="max-w-6xl mx-auto space-y-5 sm:space-y-8">
         
         {/* Header */}
         <div className="space-y-4">
@@ -229,7 +229,7 @@ export default function AdminCouponsPage() {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-[var(--border)] gap-6">
+        <div className="flex overflow-x-auto border-b border-[var(--border)] gap-5">
           {[
             { id: "coupons", label: "Campaign Coupons", icon: Tag },
             { id: "commissions", label: "Commission Audits", icon: FileText },
@@ -238,7 +238,7 @@ export default function AdminCouponsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as "coupons" | "commissions" | "settings")}
-              className={`pb-4 text-sm font-semibold transition-all flex items-center gap-2 border-b-2 cursor-pointer ${
+              className={`shrink-0 py-3 text-sm font-semibold transition-all flex items-center gap-2 border-b-2 cursor-pointer ${
                 activeTab === tab.id
                   ? "border-[var(--accent)] text-[var(--accent)]"
                   : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text)]"
@@ -264,15 +264,15 @@ export default function AdminCouponsPage() {
 
         {/* TAB 1: Coupons list & Create form */}
         {activeTab === "coupons" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             
             {/* Create form */}
-            <form onSubmit={handleCreateCoupon} className="lg:col-span-5 p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm space-y-4">
+            <form onSubmit={handleCreateCoupon} className="xl:col-span-5 p-4 sm:p-6 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm space-y-4">
               <h2 className="text-base font-bold text-[var(--text)] font-heading flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[var(--accent)]" /> Create Admin Coupon
               </h2>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs text-[var(--text-secondary)] font-medium">Coupon Code</label>
                   <input
@@ -308,7 +308,7 @@ export default function AdminCouponsPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs text-[var(--text-secondary)] font-medium">Type</label>
                   <select
@@ -333,7 +333,7 @@ export default function AdminCouponsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs text-[var(--text-secondary)] font-medium">Min Order Value (₹)</label>
                   <input
@@ -356,7 +356,7 @@ export default function AdminCouponsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs text-[var(--text-secondary)] font-medium">Start Date</label>
                   <input
@@ -379,7 +379,7 @@ export default function AdminCouponsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs text-[var(--text-secondary)] font-medium">Total Limit</label>
                   <input
@@ -435,7 +435,7 @@ export default function AdminCouponsPage() {
             </form>
 
             {/* List */}
-            <div className="lg:col-span-7 space-y-4">
+            <div className="xl:col-span-7 min-w-0 space-y-4">
               <h2 className="text-base font-bold text-[var(--text)] font-heading">Active Coupons</h2>
               {coupons.length === 0 ? (
                 <div className="p-12 text-center rounded-3xl border border-[var(--border)] bg-[var(--surface)]">
@@ -507,7 +507,7 @@ export default function AdminCouponsPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[680px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[var(--border)] text-[10px] uppercase font-bold text-[var(--text-secondary)] tracking-wider">
                       <th className="py-3 px-4">Booking ID</th>

@@ -1,3 +1,4 @@
+import TravelHeader from "@/components/ui/TravelHeader"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Phone, Mail, Clock, MapPin } from "lucide-react"
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-6 pb-20">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-6">
+    <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pt-4 pb-10">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 font-medium mb-3">
           <Link href="/" className="hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
             Home
           </Link>
@@ -36,22 +37,14 @@ export default function ContactPage() {
           <span className="text-slate-700 dark:text-slate-200 font-semibold">Contact &amp; Support</span>
         </nav>
 
-        <div className="mb-10">
-          <span className="text-blue-600 dark:text-blue-400 text-[11px] font-semibold tracking-wide uppercase mb-2 inline-block">
-            24/7 Traveler Concierge
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading">
-            Contact Travelytrips Support
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-            Have a question about an upcoming batch, custom family trip, or refund status? Send us a message below and receive an instant reference code.
-          </p>
-        </div>
+        <TravelHeader title="How can we help?" photo="1593693397690-362cb9666fc2"
+          caption="Ask about your trip, a custom itinerary or a refund. We’ll give you a reference code to track your request." />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 mt-4 sm:-mt-5 sm:mx-5">
           {/* Contact Form */}
-          <div className="lg:col-span-2 p-6 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white font-heading mb-4">
+          <div className="lg:col-span-2 p-4 sm:p-8 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white font-sans mb-4">
               Send Us a Message
             </h2>
             <ContactFormClient />
@@ -59,7 +52,7 @@ export default function ContactPage() {
 
           {/* Support Info Sidebar */}
           <div className="space-y-4">
-            <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-4">
+            <div className="p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4" />
@@ -106,7 +99,7 @@ export default function ContactPage() {
             </div>
 
             <div className="p-5 rounded-2xl border border-blue-100 dark:border-slate-800 bg-blue-50/50 dark:bg-slate-900 space-y-2">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white font-sans">
                 Quick Policy Links
               </h3>
               <div className="flex flex-col gap-1.5 text-xs">

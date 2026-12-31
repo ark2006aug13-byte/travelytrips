@@ -174,7 +174,7 @@ function SidebarContent({ counts }: { counts?: AdminSidebarCounts }) {
       {/* ── MOBILE HORIZONTAL SCROLL STRIP (< md) ── */}
       <nav
         aria-label="Admin mobile quick navigation"
-        className="md:hidden sticky top-[60px] z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        className="md:hidden sticky top-[60px] z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar shadow-[0_4px_14px_rgba(17,55,120,0.05)]"
       >
         {NAV_GROUPS.flatMap((g) => g.items).map((item) => {
           const active = isItemActive(item)
@@ -184,9 +184,10 @@ function SidebarContent({ counts }: { counts?: AdminSidebarCounts }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors tabular-nums ${
+              aria-current={active ? "page" : undefined}
+              className={`shrink-0 inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors tabular-nums ${
                 active
-                  ? "bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-900/60"
+                  ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
                   : "bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -251,10 +252,11 @@ function SidebarContent({ counts }: { counts?: AdminSidebarCounts }) {
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={active ? "page" : undefined}
                       className={`group flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition-all ${
                         active
-                          ? "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-bold shadow-2xs border border-blue-100/80 dark:border-blue-900/40"
-                          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/60 font-medium"
+                          ? "bg-linear-to-r from-blue-100/80 to-sky-50 dark:from-blue-950 dark:to-slate-800 text-blue-700 dark:text-blue-300 font-bold shadow-2xs border border-blue-100/80 dark:border-blue-900/40"
+                          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-blue-50/60 dark:hover:bg-blue-950/40 font-medium"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
